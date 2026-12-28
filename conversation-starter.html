@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversation Starter | Rochuk</title>
+<meta name="description" content="Questions to ask in your next client meeting.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FFFFFF;
+  --bg-alt: #F6F8F5;
+  --surface: #FFFFFF;
+  --text: #12261D;
+  --text-muted: #46564E;
+  --text-faint: #63736A;
+  --brand-dark: #12261D;
+  --brand-deep: #0B3D2E; --brand-mid: #14563F; --brand-light: #1B7A55;
+  --shimmer: #6FB493;
+  --white: #ffffff;
+  --border: rgba(18,38,29,0.10); --border-hi: rgba(18,38,29,0.16);
+  --green: #186A44; --green-bg: rgba(31,127,82,0.08);
+  --blue: #2F6F8F; --blue-bg: rgba(47,111,143,0.08);
+  --amber: #9A5200; --red: #B3261E;
+  --radius: 16px; --radius-sm: 10px;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #FFFFFF;
+  color: #12261D;
+  line-height: 1.75;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+.tool-wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px 96px; }
+.tool-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #14563F; background: rgba(20,86,63,0.08); display: inline-block; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; }
+.tool-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 40px); color: #12261D; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.025em; }
+.tool-intro { font-size: 1rem; color: #46564E; margin-bottom: 48px; max-width: 520px; line-height: 1.75; }
+
+.progress-bar-wrap { height: 3px; background: rgba(18,38,29,0.10); border-radius: 99px; margin-bottom: 40px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, #14563F, #1B7A55); border-radius: 99px; transition: width 0.4s ease; }
+
+.step { display: none; }
+.step.active { display: block; }
+
+.q-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(20px, 3vw, 26px); font-weight: 800; color: #12261D; margin-bottom: 28px; line-height: 1.25; letter-spacing: -0.025em; }
+.options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+.opt {
+  display: flex; align-items: center; gap: 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 16px rgba(18,38,29,0.06);
+  padding: 16px 20px; cursor: pointer; transition: all 0.2s ease; user-select: none;
+}
+.opt:hover { border-color: rgba(20,86,63,0.25); box-shadow: 0 4px 24px rgba(18,38,29,0.10); }
+.opt.selected { border-color: #14563F; background: rgba(20,86,63,0.06); }
+.opt-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(18,38,29,0.20); flex-shrink: 0; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; }
+.opt.selected .opt-radio { border-color: var(--brand-mid); background: var(--brand-mid); }
+.opt.selected .opt-radio::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF; }
+.opt-label { font-size: 15px; font-weight: 500; color: #12261D; }
+.opt-sub { font-size: 12px; color: #46564E; display: block; margin-top: 2px; }
+.opt.selected .opt-label { color: #12261D; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%);
+  box-shadow: 0 2px 12px rgba(11,61,46,0.28);
+  color: white; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600; font-size: 15px; padding: 13px 28px;
+  border-radius: var(--radius-sm); border: none; cursor: pointer; transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0F4A37 0%, #1B7A55 100%);
+  box-shadow: 0 4px 20px rgba(11,61,46,0.38);
+  transform: translateY(-1px);
+}
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.btn-ghost {
+  background: transparent; color: #46564E;
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; font-size: 15px;
+  padding: 13px 20px; border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(18,38,29,0.20); cursor: pointer; transition: all 0.2s ease;
+}
+.btn-ghost:hover { color: #12261D; border-color: rgba(18,38,29,0.30); }
+
+/* Results */
+#results { display: none; }
+
+.results-intro { margin-bottom: 32px; }
+.results-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #14563F; margin-bottom: 10px; }
+.results-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(22px, 3.5vw, 30px); font-weight: 800; color: #12261D; line-height: 1.25; letter-spacing: -0.025em; margin-bottom: 8px; }
+.results-subtitle { font-size: 14px; color: #46564E; line-height: 1.75; }
+
+.question-group { margin-bottom: 28px; }
+.group-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+  color: #63736A; margin-bottom: 12px;
+  display: flex; align-items: center; gap: 8px;
+}
+.group-title::after { content: ''; flex: 1; height: 1px; background: rgba(18,38,29,0.10); }
+
+.q-card {
+  background: #F6F8F5;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-left: 3px solid #14563F;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 16px rgba(18,38,29,0.06);
+  padding: 20px;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+}
+.q-text { font-size: 15px; color: #12261D; font-weight: 500; margin-bottom: 8px; line-height: 1.75; }
+.q-listen { font-size: 13px; color: #46564E; line-height: 1.65; }
+.q-listen strong { color: #14563F; font-weight: 500; }
+
+.tip-card {
+  background: rgba(20,86,63,0.06);
+  border: 1px solid rgba(20,86,63,0.20);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 28px;
+}
+.tip-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #14563F; margin-bottom: 8px; }
+.tip-text { font-size: 14px; color: #12261D; line-height: 1.75; }
+
+.cta-card {
+  background: #F6F8F5;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 16px rgba(18,38,29,0.06);
+  padding: 32px; text-align: center; margin-top: 32px;
+}
+.cta-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: #12261D; margin-bottom: 8px; letter-spacing: -0.025em; }
+.cta-card p { font-size: 14px; color: #46564E; margin-bottom: 24px; max-width: 380px; margin-left: auto; margin-right: auto; line-height: 1.75; }
+.email-row { display: flex; gap: 10px; max-width: 440px; margin: 0 auto 8px; }
+.email-row input {
+  flex: 1; background: #F6F8F5; border: 1px solid rgba(18,38,29,0.14);
+  border-radius: var(--radius-sm); padding: 12px 16px; font-size: 14px;
+  color: #12261D; font-family: 'DM Sans', sans-serif; outline: none;
+  transition: all 0.2s ease;
+}
+.email-row input::placeholder { color: #63736A; }
+.email-row input:focus { border-color: rgba(20,86,63,0.50); box-shadow: 0 0 0 3px rgba(20,86,63,0.10); background: #FFFFFF; }
+.micro-text { font-size: 12px; color: #63736A; }
+.retake-link {
+  display: block; text-align: center; margin-top: 20px;
+  color: #14563F; font-size: 14px; text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer; background: none;
+  border: none; font-family: 'DM Sans', sans-serif; transition: color 0.2s ease;
+}
+.retake-link:hover { color: #0B3D2E; }
+
+@media (max-width: 600px) { .email-row { flex-direction: column; } }
+
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="rk-demo">Demo site. Rochuk is a fictional company, and nothing you enter is sent anywhere.</div>
+<header class="rk-header">
+  <div class="rk-bar">
+    <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+    <button class="rk-menu" aria-label="Menu" aria-expanded="false"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    <nav class="rk-links" aria-label="Main">
+      <a href="start-here.html">Start Here</a>
+      <a href="features.html">Features</a>
+      <a href="academy.html">Learn</a>
+      <a href="resources.html">Resources</a>
+      <a href="tools.html" aria-current="page">Free Tools</a>
+      <a class="rk-cta" href="book-a-call.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="tool-wrap">
+ <div id="quiz">
+   <div class="tool-label">Conversation Starter · 4 Questions</div>
+   <h1 class="tool-title">Know what to ask before you walk in.</h1>
+   <p class="tool-intro">Four questions about the client. You get a set of things to ask, and what to listen for in the answers.</p>
+
+   <div class="progress-bar-wrap">
+     <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+   </div>
+
+   <!-- Q1 -->
+    <div class="step active" id="step-0">
+     <div class="q-title">What does the client do?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Professional services<span class="opt-sub">Law, accounting, consulting, recruitment</span></span><input type="radio" name="q0" value="professional" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Retail or e-commerce<span class="opt-sub">Shops, online stores, wholesale</span></span><input type="radio" name="q0" value="retail" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Trade or construction<span class="opt-sub">Builders, plumbers, electricians, contractors</span></span><input type="radio" name="q0" value="trade" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Healthcare or allied health<span class="opt-sub">Clinics, practitioners, health services</span></span><input type="radio" name="q0" value="health" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Technology or SaaS<span class="opt-sub">Software companies and start-ups</span></span><input type="radio" name="q0" value="tech" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Other / General SMB</span><input type="radio" name="q0" value="other" hidden></label>
+     </div>
+     <div class="nav-btns"><button class="btn-primary" onclick="next(0)" id="btn-0" disabled>Next →</button></div>
+   </div>
+
+   <!-- Q2 -->
+    <div class="step" id="step-1">
+     <div class="q-title">How many people work there?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">1–10 people<span class="opt-sub">Just the owner, or close to it</span></span><input type="radio" name="q1" value="micro" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">11–50 people<span class="opt-sub">Probably no IT person</span></span><input type="radio" name="q1" value="small" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">51–200 people<span class="opt-sub">Perhaps one IT person</span></span><input type="radio" name="q1" value="mid" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">200+ people<span class="opt-sub">Probably has an IT team</span></span><input type="radio" name="q1" value="large" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(1)">← Back</button>
+       <button class="btn-primary" onclick="next(1)" id="btn-1" disabled>Next →</button>
+     </div>
+   </div>
+
+   <!-- Q3 -->
+    <div class="step" id="step-2">
+     <div class="q-title">How well do you know them?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">New prospect<span class="opt-sub">This is a first meeting</span></span><input type="radio" name="q2" value="prospect" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Existing client, first talk about software<span class="opt-sub">You work together, but not on this</span></span><input type="radio" name="q2" value="first" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Existing advisory client<span class="opt-sub">You already advise them on software</span></span><input type="radio" name="q2" value="ongoing" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(2)">← Back</button>
+       <button class="btn-primary" onclick="next(2)" id="btn-2" disabled>Next →</button>
+     </div>
+   </div>
+
+   <!-- Q4 -->
+    <div class="step" id="step-3">
+     <div class="q-title">What is on their mind?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Cost: the bills keep going up<span class="opt-sub"></span></span><input type="radio" name="q3" value="cost" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Visibility: they don't know what they have<span class="opt-sub"></span></span><input type="radio" name="q3" value="visibility" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Efficiency: the tools aren't helping people work<span class="opt-sub"></span></span><input type="radio" name="q3" value="efficiency" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Not sure yet</span><input type="radio" name="q3" value="unknown" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(3)">← Back</button>
+       <button class="btn-primary" onclick="showResults()" id="btn-3" disabled>Generate questions →</button>
+     </div>
+   </div>
+ </div>
+
+ <!-- RESULTS -->
+  <div id="results">
+   <div class="results-intro">
+     <div class="results-label">Your conversation guide</div>
+     <div class="results-title" id="resultsTitle"></div>
+     <div class="results-subtitle" id="resultsSubtitle"></div>
+   </div>
+
+   <div id="tipCard"></div>
+   <div id="questionsContainer"></div>
+
+   <div class="cta-card">
+     <h3>Follow the talk with real figures.</h3>
+     <p>Rochuk is designed to pull the app list from the client's books, so your next meeting starts with facts.</p>
+     <div class="email-row">
+       <input type="email" id="emailInput" placeholder="your@email.com">
+       <button class="btn-primary" onclick="submitEmail()">Try the form</button>
+     </div>
+     <p class="micro-text">This is a demo. Nothing you type is sent.</p>
+   </div>
+   <button class="retake-link" onclick="retake()">← Start again with another client</button>
+ </div></div>
+
+<script>
+let answers = {};
+let currentStep = 0;
+const totalSteps = 4;
+
+document.querySelectorAll('.opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const radio = opt.querySelector('input[type="radio"]');
+    const name = radio.name;
+    const idx = parseInt(name.replace('q', ''));
+    document.querySelectorAll(`[name="${name}"]`).forEach(r => r.closest('.opt').classList.remove('selected'));
+    opt.classList.add('selected');
+    radio.checked = true;
+    answers[name] = radio.value;
+    const btn = document.getElementById(`btn-${idx}`);
+    if (btn) btn.disabled = false;
+  });
+});
+
+function updateProgress() {
+  document.getElementById('progressFill').style.width = ((currentStep / totalSteps) * 100) + '%';
+}
+function next(idx) {
+  if (!answers[`q${idx}`]) return;
+  document.getElementById(`step-${idx}`).classList.remove('active');
+  currentStep = idx + 1;
+  document.getElementById(`step-${currentStep}`).classList.add('active');
+  updateProgress();
+}
+function back(idx) {
+  document.getElementById(`step-${idx}`).classList.remove('active');
+  currentStep = idx - 1;
+  document.getElementById(`step-${currentStep}`).classList.add('active');
+  updateProgress();
+}
+
+const INDUSTRY_CONTEXT = {
+  professional: { label: 'Professional services', note: 'Partners and staff tend to pick their own apps. Look at time tracking, billing and client records first.' },
+  retail: { label: 'Retail', note: 'Tills, stock, online store and marketing often come from different suppliers. Check where they overlap.' },
+  trade: { label: 'Trade / Construction', note: 'There may be fewer apps than you expect. Quoting and job scheduling are where most of the friction is.' },
+  health: { label: 'Healthcare', note: 'Privacy rules limit which apps they can use. Ask about the practice system before suggesting changes.' },
+  tech: { label: 'Technology', note: 'Expect plenty of apps, many bought by single teams. Developer and analytics tools are a good place to start.' },
+  other: { label: 'SMB', note: 'Forgotten subscriptions, doubled-up apps and unplanned renewals are the usual three. Start there.' }
+};
+
+const RELATIONSHIP_TIPS = {
+  prospect: 'Ask more than you tell. If they describe the problem in their own words, you won\'t have to sell the answer.',
+  first: 'They know your work, so link it to something you already do for them. A line like "I noticed the software costs while doing your accounts" is enough.',
+  ongoing: 'Skip the basics. Go straight to what has changed since you last spoke.'
+};
+
+function buildQuestions(industry, size, relationship, concern) {
+  const questions = [];
+
+  // Opening / inventory
+  questions.push({
+    group: 'Where things stand',
+    items: [
+      {
+        q: 'If I asked for a list of all the software you pay for, how complete would it be?',
+        listen: '<strong>Listen for:</strong> a pause, or "most of it, I think". Offer to help them build the list.'
+      },
+      {
+        q: size === 'micro' || size === 'small'
+          ? 'Who decides when to buy a new app, and who else gets told?'
+          : 'What happens when a team wants to buy a new app? Does anyone have to approve it?',
+        listen: '<strong>Listen for:</strong> "people just sign up". That tells you nobody owns the list.'
+      }
+    ]
+  });
+
+  // Cost / spend
+  if (concern === 'cost' || concern === 'unknown') {
+    questions.push({
+      group: 'Costs',
+      items: [
+        {
+          q: 'Roughly what do you spend on software in a month?',
+          listen: '<strong>Listen for:</strong> a guess, or a wide range. Write it down and compare it with the books later.'
+        },
+        {
+          q: industry === 'tech'
+            ? 'Is anything still running from a past project that nobody needs now?'
+            : 'Is there anything you still pay for that people have stopped using?',
+          listen: '<strong>Listen for:</strong> a name that comes out straight away. That is your first saving.'
+        }
+      ]
+    });
+  }
+
+  // Renewals
+  if (concern === 'cost' || concern === 'visibility' || concern === 'unknown') {
+    questions.push({
+      group: 'Renewals',
+      items: [
+        {
+          q: 'When a contract comes up for renewal, who looks at it?',
+          listen: '<strong>Listen for:</strong> "it renews by itself". Ask which one renewed last.'
+        },
+        {
+          q: size === 'large'
+            ? 'In the past year, how many contracts renewed without a review?'
+            : 'Has a yearly subscription ever renewed when you would have cancelled it?',
+          listen: '<strong>Listen for:</strong> a yes with a price attached. They will remember that number.'
+        }
+      ]
+    });
+  }
+
+  // Efficiency / adoption
+  if (concern === 'efficiency' || concern === 'unknown') {
+    questions.push({
+      group: 'Use',
+      items: [
+        {
+          q: 'Which tools did you roll out that people quietly gave up on?',
+          listen: '<strong>Listen for:</strong> the reason. It may be the tool, or it may be the training.'
+        },
+        {
+          q: 'When someone leaves, how do you close their accounts?',
+          listen: '<strong>Listen for:</strong> "we try to remember". That is a security gap as well as a cost.'
+        }
+      ]
+    });
+  }
+
+  // Closing / appetite
+  questions.push({
+    group: relationship === 'prospect' ? 'Are they ready?' : 'Next steps',
+    items: [
+      {
+        q: relationship === 'prospect'
+          ? 'If you had the full list tomorrow, what would you do with it first?'
+          : 'If I brought you a list of what to keep, cut and combine, would you want to go through it together?',
+        listen: '<strong>Listen for:</strong> a date. "Next week" means yes. "Sometime" means they need a smaller first step.'
+      }
+    ]
+  });
+
+  return questions;
+}
+
+function showResults() {
+  if (!answers.q3) return;
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+
+  const { q0: industry, q1: size, q2: relationship, q3: concern } = answers;
+  const ctx = INDUSTRY_CONTEXT[industry];
+
+  const sizeLabels = { micro: '1–10 person', small: '11–50 person', mid: '51–200 person', large: '200+ person' };
+  const relLabels = { prospect: 'prospect', first: 'existing client (first talk about software)', ongoing: 'ongoing advisory client' };
+
+  document.getElementById('resultsTitle').textContent = `Questions for your ${sizeLabels[size]} ${ctx.label} ${relLabels[relationship]}.`;
+  document.getElementById('resultsSubtitle').textContent = `${ctx.note}`;
+
+  document.getElementById('tipCard').innerHTML = `
+    <div class="tip-card">
+      <div class="tip-label">How to approach it</div>
+      <div class="tip-text">${RELATIONSHIP_TIPS[relationship]}</div>
+    </div>
+  `;
+
+  const qGroups = buildQuestions(industry, size, relationship, concern);
+  document.getElementById('questionsContainer').innerHTML = qGroups.map(group => `
+    <div class="question-group">
+      <div class="group-title">${group.group}</div>
+      ${group.items.map(item => `
+        <div class="q-card">
+          <div class="q-text">"${item.q}"</div>
+          <div class="q-listen">${item.listen}</div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function submitEmail() {
+  const input = document.getElementById('emailInput');
+  if (!input.value.includes('@')) { input.style.borderColor = 'var(--red)'; input.focus(); return; }
+  // Demo: nothing is sent or stored.
+  input.value = '';
+  demoNote('This is a demo, so nothing was sent or stored.');
+}
+
+function retake() {
+  answers = {}; currentStep = 0;
+  document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.btn-primary[id^="btn-"]').forEach(b => b.disabled = true);
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  document.getElementById('step-0').classList.add('active');
+  for (let i = 1; i < totalSteps; i++) {
+    const s = document.getElementById(`step-${i}`);
+    if (s) s.classList.remove('active');
+  }
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</main>
+<footer class="rk-footer">
+  <div class="rk-foot">
+    <div>
+      <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+      <p>A demo customer success centre for a made-up software cost product, built for accountants, bookkeepers and the businesses they advise.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="start-here.html">Start Here</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="academy.html">Courses</a></li>
+        <li><a href="resources.html">Guides and templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do</h2>
+      <ul>
+        <li><a href="tools.html">Free tools</a></li>
+        <li><a href="book-a-call.html">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rk-legal">Demo project, 2026. Rochuk is not a real company. Product names mentioned belong to their owners.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

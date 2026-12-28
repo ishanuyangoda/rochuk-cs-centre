@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stack Health Score | Rochuk</title>
+<meta name="description" content="Grade a software stack from A to D.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #FFFFFF;
+  --bg-alt:       #F6F8F5;
+  --surface:      #FFFFFF;
+  --text:         #12261D;
+  --text-muted:   #46564E;
+  --text-faint:   #63736A;
+  --brand-dark:   #12261D;
+  --brand-deep:   #0B3D2E;
+  --brand-mid:    #14563F;
+  --brand-light:  #1B7A55;
+  --shimmer:      #6FB493;
+  --pink:         #A9DCC0;
+  --pink-dim:     rgba(111,180,147,0.10);
+  --pink-border:  rgba(111,180,147,0.22);
+  --white:        #ffffff;
+  --border:       rgba(18,38,29,0.10);
+  --border-hi:    rgba(18,38,29,0.16);
+  --green:        #186A44;
+  --green-bg:     rgba(31,127,82,0.08);
+  --teal:         #2A7F7A;
+  --blue:         #2F6F8F;
+  --blue-bg:      rgba(47,111,143,0.08);
+  --amber:        #9A5200;
+  --amber-bg:     rgba(217,119,6,0.08);
+  --red:          #B3261E;
+  --red-bg:       rgba(220,38,38,0.08);
+  --radius:       16px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #FFFFFF;
+  color: #12261D;
+  line-height: 1.75;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+.tool-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 64px 24px 96px;
+}
+
+.tool-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #14563F;
+  margin-bottom: 12px;
+}
+
+.tool-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 40px);
+  color: #12261D;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  letter-spacing: -0.025em;
+}
+
+.tool-intro {
+  font-size: 1rem;
+  color: #46564E;
+  margin-bottom: 48px;
+  max-width: 520px;
+  line-height: 1.75;
+}
+
+/* Progress */
+.progress-bar-wrap {
+  height: 3px;
+  background: rgba(18,38,29,0.10);
+  border-radius: 99px;
+  margin-bottom: 40px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #14563F, #1B7A55);
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* Steps */
+.step { display: none; }
+.step.active { display: block; }
+
+.dimension-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(20,86,63,0.08);
+  border: 1px solid rgba(20,86,63,0.15);
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #14563F;
+  margin-bottom: 20px;
+  letter-spacing: 0.1em;
+}
+.dimension-badge .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+}
+.dot-overlap { background: var(--shimmer); }
+.dot-security { background: #B3261E; }
+.dot-renewal { background: #9A5200; }
+.dot-adoption { background: #3BB37F; }
+
+.q-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 800;
+  color: #12261D;
+  margin-bottom: 28px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #FFFFFF;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 16px rgba(18,38,29,0.06);
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+.opt:hover { border-color: rgba(20,86,63,0.25); box-shadow: 0 4px 24px rgba(18,38,29,0.10); transform: translateY(-2px); }
+.opt.selected { border-color: #14563F; background: rgba(20,86,63,0.06); }
+
+.opt-radio {
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(18,38,29,0.20);
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.opt.selected .opt-radio {
+  border-color: var(--brand-mid);
+  background: var(--brand-mid);
+}
+.opt.selected .opt-radio::after {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #FFFFFF;
+}
+
+.opt-label { font-size: 15px; font-weight: 500; color: #12261D; }
+.opt.selected .opt-label { color: #12261D; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%);
+  box-shadow: 0 2px 12px rgba(11,61,46,0.30);
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 13px 28px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #0F4A37 0%, #1B7A55 100%);
+  box-shadow: 0 4px 20px rgba(11,61,46,0.38);
+  transform: translateY(-1px);
+}
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+.btn-ghost {
+  background: transparent;
+  color: #46564E;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+  font-size: 15px;
+  padding: 13px 20px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(18,38,29,0.20);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-ghost:hover { color: #12261D; border-color: rgba(18,38,29,0.30); }
+
+/* Results */
+#results { display: none; }
+
+.grade-hero {
+  text-align: center;
+  padding: 48px 0 40px;
+}
+
+.grade-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  border: 3px solid;
+  display: inline-flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+}
+.grade-letter {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1;
+}
+.grade-A .grade-circle { border-color: var(--green); }
+.grade-A .grade-letter { color: var(--green); }
+.grade-B .grade-circle { border-color: #186A44; }
+.grade-B .grade-letter { color: #186A44; }
+.grade-C .grade-circle { border-color: var(--amber); }
+.grade-C .grade-letter { color: var(--amber); }
+.grade-D .grade-circle { border-color: var(--red); }
+.grade-D .grade-letter { color: var(--red); }
+
+.grade-summary {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #12261D;
+  margin-bottom: 8px;
+  letter-spacing: -0.025em;
+}
+.grade-desc { font-size: 15px; color: #46564E; max-width: 420px; margin: 0 auto; line-height: 1.75; }
+
+.dimensions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 32px 0;
+}
+
+.dim-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 16px rgba(18,38,29,0.06);
+  padding: 20px;
+  transition: all 0.2s ease;
+}
+.dim-card.dim-A { border-left: 3px solid var(--green); }
+.dim-card.dim-B { border-left: 3px solid var(--green); }
+.dim-card.dim-C { border-left: 3px solid var(--amber); }
+.dim-card.dim-D { border-left: 3px solid var(--red); }
+
+.dim-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.dim-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; color: #63736A; text-transform: uppercase; letter-spacing: 0.18em; }
+.dim-grade {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+.dim-A .dim-grade, .dim-B .dim-grade { color: var(--green); }
+.dim-C .dim-grade { color: var(--amber); }
+.dim-D .dim-grade { color: var(--red); }
+
+.dim-insight { font-size: 13px; color: #46564E; line-height: 1.75; }
+
+.findings-block {
+  background: #FFFFFF;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 16px rgba(18,38,29,0.06);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+.findings-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #63736A;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  margin-bottom: 16px;
+}
+.finding-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(18,38,29,0.08);
+}
+.finding-row:last-child { border-bottom: none; padding-bottom: 0; }
+.finding-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.finding-text { font-size: 14px; color: #12261D; line-height: 1.75; }
+
+.cta-card {
+  background: #F6F8F5;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  margin-top: 32px;
+}
+.cta-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #12261D;
+  margin-bottom: 8px;
+  letter-spacing: -0.025em;
+}
+.cta-card p { font-size: 14px; color: #46564E; margin-bottom: 24px; max-width: 380px; margin-left: auto; margin-right: auto; line-height: 1.75; }
+.cta-card p + p { margin-top: -16px; }
+
+.email-row { display: flex; gap: 10px; max-width: 440px; margin: 0 auto 8px; }
+.email-row input {
+  flex: 1; background: #F6F8F5; border: 1px solid rgba(18,38,29,0.14);
+  border-radius: 10px; padding: 12px 16px; font-size: 14px;
+  color: #12261D; font-family: 'DM Sans', sans-serif; outline: none;
+  transition: all 0.2s ease;
+}
+.email-row input::placeholder { color: #63736A; }
+.email-row input:focus { border-color: rgba(20,86,63,0.50); box-shadow: 0 0 0 3px rgba(20,86,63,0.10); background: #FFFFFF; }
+.micro-text { font-size: 12px; color: #63736A; }
+
+.retake-link {
+  display: block; text-align: center; margin-top: 20px;
+  color: #14563F; font-size: 14px; text-decoration: underline;
+  cursor: pointer; background: none; border: none; font-family: inherit;
+}
+
+@media (max-width: 600px) {
+  .dimensions-grid { grid-template-columns: 1fr; }
+  .email-row { flex-direction: column; }
+}
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="rk-demo">Demo site. Rochuk is a fictional company, and nothing you enter is sent anywhere.</div>
+<header class="rk-header">
+  <div class="rk-bar">
+    <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+    <button class="rk-menu" aria-label="Menu" aria-expanded="false"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    <nav class="rk-links" aria-label="Main">
+      <a href="start-here.html">Start Here</a>
+      <a href="features.html">Features</a>
+      <a href="academy.html">Learn</a>
+      <a href="resources.html">Resources</a>
+      <a href="tools.html" aria-current="page">Free Tools</a>
+      <a class="rk-cta" href="book-a-call.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="tool-wrap">
+ <div id="quiz">
+   <div class="tool-label">Health Score · 7 Questions</div>
+   <h1 class="tool-title">What grade would this stack get?</h1>
+   <p class="tool-intro">Seven questions on overlap, security, renewals and use. You get a grade for each, plus what to fix.</p>
+
+   <div class="progress-bar-wrap">
+     <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+   </div>
+
+   <!-- Q1 -->
+    <div class="step active" id="step-0">
+     <div class="dimension-badge"><span class="dot dot-overlap"></span> Tool Overlap</div>
+     <div class="q-title">Does the client have more than one app for the same job, such as two chat apps?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">No, one app per job</span><input type="radio" name="q0" value="3" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">One or two cases</span><input type="radio" name="q0" value="2" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Yes, in several areas</span><input type="radio" name="q0" value="1" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Yes, and nobody is sure what is in use</span><input type="radio" name="q0" value="0" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-primary" onclick="next(0)" id="btn-0" disabled>Next →</button>
+     </div>
+   </div>
+
+   <!-- Q2 -->
+    <div class="step" id="step-1">
+     <div class="dimension-badge"><span class="dot dot-overlap"></span> Tool Overlap</div>
+     <div class="q-title">Is the client paying for apps that nobody opens?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">No, they all get used</span><input type="radio" name="q1" value="3" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Perhaps one or two</span><input type="radio" name="q1" value="2" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Yes, several have been dropped</span><input type="radio" name="q1" value="1" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Nobody knows</span><input type="radio" name="q1" value="0" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(1)">← Back</button>
+       <button class="btn-primary" onclick="next(1)" id="btn-1" disabled>Next →</button>
+     </div>
+   </div>
+
+   <!-- Q3 -->
+    <div class="step" id="step-2">
+     <div class="dimension-badge"><span class="dot dot-security"></span> Security Risk</div>
+     <div class="q-title">Do people share logins?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">No, everyone has their own</span><input type="radio" name="q2" value="3" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Only for one or two older apps</span><input type="radio" name="q2" value="2" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Yes, for several apps</span><input type="radio" name="q2" value="1" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Yes, that is how most of them work</span><input type="radio" name="q2" value="0" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(2)">← Back</button>
+       <button class="btn-primary" onclick="next(2)" id="btn-2" disabled>Next →</button>
+     </div>
+   </div>
+
+   <!-- Q4 -->
+    <div class="step" id="step-3">
+     <div class="dimension-badge"><span class="dot dot-security"></span> Security Risk</div>
+     <div class="q-title">When someone leaves, how soon do they lose access?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">The same day, from a checklist</span><input type="radio" name="q3" value="3" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Within about a week</span><input type="radio" name="q3" value="2" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">It depends who remembers</span><input type="radio" name="q3" value="1" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">There is no set process</span><input type="radio" name="q3" value="0" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(3)">← Back</button>
+       <button class="btn-primary" onclick="next(3)" id="btn-3" disabled>Next →</button>
+     </div>
+   </div>
+
+   <!-- Q5 -->
+    <div class="step" id="step-4">
+     <div class="dimension-badge"><span class="dot dot-renewal"></span> Renewal Exposure</div>
+     <div class="q-title">What happens when a subscription is due to renew?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">It's on a calendar and someone reviews it first</span><input type="radio" name="q4" value="3" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Some are tracked, some aren't</span><input type="radio" name="q4" value="2" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">They find out from the invoice</span><input type="radio" name="q4" value="1" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">It renews and no one notices</span><input type="radio" name="q4" value="0" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(4)">← Back</button>
+       <button class="btn-primary" onclick="next(4)" id="btn-4" disabled>Next →</button>
+     </div>
+   </div>
+
+   <!-- Q6 -->
+    <div class="step" id="step-5">
+     <div class="dimension-badge"><span class="dot dot-adoption"></span> Adoption</div>
+     <div class="q-title">How many of the paid seats get used?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Most of them, 80% or more</span><input type="radio" name="q5" value="3" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">About half, 50 to 79%</span><input type="radio" name="q5" value="2" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Fewer than half</span><input type="radio" name="q5" value="1" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">No one can say</span><input type="radio" name="q5" value="0" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(5)">← Back</button>
+       <button class="btn-primary" onclick="next(5)" id="btn-5" disabled>Next →</button>
+     </div>
+   </div>
+
+   <!-- Q7 -->
+    <div class="step" id="step-6">
+     <div class="dimension-badge"><span class="dot dot-adoption"></span> Adoption</div>
+     <div class="q-title">Has the client ever gone through the full list and cut it down?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Yes, on a regular schedule</span><input type="radio" name="q6" value="3" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Once or twice</span><input type="radio" name="q6" value="2" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">No, but they would</span><input type="radio" name="q6" value="1" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">No, and they don't want to yet</span><input type="radio" name="q6" value="0" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(6)">← Back</button>
+       <button class="btn-primary" onclick="showResults()" id="btn-6" disabled>See health score →</button>
+     </div>
+   </div>
+ </div>
+
+ <!-- RESULTS -->
+  <div id="results">
+   <div class="grade-hero" id="gradeHero">
+     <div class="grade-circle"><span class="grade-letter" id="gradeLetter"></span></div>
+     <div class="grade-summary" id="gradeSummary"></div>
+     <p class="grade-desc" id="gradeDesc"></p>
+   </div>
+
+   <div class="dimensions-grid" id="dimensionsGrid"></div>
+
+   <div class="findings-block" id="findingsBlock">
+     <div class="findings-title">Key findings</div>
+     <div id="findingsList"></div>
+   </div>
+
+   <div class="cta-card">
+     <h3>Want to check this against the books?</h3>
+     <p>Rochuk is designed to read the client's supplier payments and build the list for you.</p>
+     <div class="email-row">
+       <input type="email" id="emailInput" placeholder="your@email.com">
+       <button class="btn-primary" onclick="submitEmail()">Try the form</button>
+     </div>
+     <p class="micro-text">This is a demo. Nothing you type is sent.</p>
+   </div>
+
+   <button class="retake-link" onclick="retake()">← Start again with another client</button>
+ </div></div>
+
+<script>
+const totalSteps = 7;
+let answers = {};
+let currentStep = 0;
+
+// Handle option selection
+document.querySelectorAll('.opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const radio = opt.querySelector('input[type="radio"]');
+    const name = radio.name;
+    const stepIdx = parseInt(name.replace('q', ''));
+    document.querySelectorAll(`[name="${name}"]`).forEach(r => r.closest('.opt').classList.remove('selected'));
+    opt.classList.add('selected');
+    radio.checked = true;
+    answers[`q${stepIdx}`] = parseInt(radio.value);
+    document.getElementById(`btn-${stepIdx}`).disabled = false;
+  });
+});
+
+function updateProgress() {
+  const pct = (currentStep / totalSteps) * 100;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+function next(stepIdx) {
+  if (answers[`q${stepIdx}`] === undefined) return;
+  document.getElementById(`step-${stepIdx}`).classList.remove('active');
+  currentStep = stepIdx + 1;
+  if (currentStep < totalSteps) {
+    document.getElementById(`step-${currentStep}`).classList.add('active');
+    updateProgress();
+  }
+}
+
+function back(stepIdx) {
+  document.getElementById(`step-${stepIdx}`).classList.remove('active');
+  currentStep = stepIdx - 1;
+  document.getElementById(`step-${currentStep}`).classList.add('active');
+  updateProgress();
+}
+
+function getDimScore(keys) {
+  let total = 0;
+  keys.forEach(k => { total += (answers[k] || 0); });
+  const max = keys.length * 3;
+  return Math.round((total / max) * 100);
+}
+
+function scoreToGrade(score) {
+  if (score >= 80) return 'A';
+  if (score >= 60) return 'B';
+  if (score >= 40) return 'C';
+  return 'D';
+}
+
+function showResults() {
+  if (answers['q6'] === undefined) return;
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+
+  const overlapScore = getDimScore(['q0', 'q1']);
+  const secScore = getDimScore(['q2', 'q3']);
+  const renewalScore = getDimScore(['q4']);
+  const adoptionScore = getDimScore(['q5', 'q6']);
+  const overall = Math.round((overlapScore + secScore + renewalScore + adoptionScore) / 4);
+  const grade = scoreToGrade(overall);
+
+  // Grade hero
+  const hero = document.getElementById('gradeHero');
+  hero.className = `grade-hero grade-${grade}`;
+  document.getElementById('gradeLetter').textContent = grade;
+
+  const summaries = {
+    A: ['Well looked after', 'The basics are looked after. Keep the regular reviews going and look for small gains.'],
+    B: ['Good, with a few fixes', 'Mostly good, with one or two things to put right. They should be quick.'],
+    C: ['Needs a proper review', 'Several gaps are showing. Set aside a proper review and fix the worst one first.'],
+    D: ['Needs attention now', 'There are problems in most areas. Start with access and renewals, since those can cost the most.']
+  };
+  document.getElementById('gradeSummary').textContent = summaries[grade][0];
+  document.getElementById('gradeDesc').textContent = summaries[grade][1];
+
+  // Dimensions
+  const dims = [
+    { name: 'Overlap', score: overlapScore },
+    { name: 'Security', score: secScore },
+    { name: 'Renewals', score: renewalScore },
+    { name: 'Adoption', score: adoptionScore },
+  ];
+  const insights = {
+    Overlap: { A: 'One app per job, near enough.', B: 'One or two apps double up. Take a look.', C: 'Some jobs have two apps, and both are being paid for.', D: 'Many apps do the same job. Start cutting here.' },
+    Security: { A: 'Logins are personal and leavers are removed quickly.', B: 'Mostly tidy, with a gap or two.', C: 'Shared logins or slow offboarding leave doors open.', D: 'People who have left may still be able to log in. Fix this first.' },
+    Renewals: { A: 'Renewals are planned and reviewed.', B: 'Most are planned. A few get through.', C: 'Most renewals are only noticed once they are paid.', D: 'Nobody is watching renewals.' },
+    Adoption: { A: 'Seats are used and the list gets reviewed.', B: 'Most seats are used. A few could go.', C: 'Plenty of paid seats are sitting idle.', D: 'Few people use what is being paid for.' },
+  };
+  const grid = document.getElementById('dimensionsGrid');
+  grid.innerHTML = dims.map(d => {
+    const g = scoreToGrade(d.score);
+    return `<div class="dim-card dim-${g}">
+      <div class="dim-top">
+        <span class="dim-name">${d.name}</span>
+        <span class="dim-grade">${g}</span>
+      </div>
+      <div class="dim-insight">${insights[d.name][g]}</div>
+    </div>`;
+  }).join('');
+
+  // Findings
+  const findings = [];
+  if (answers.q0 <= 1) findings.push({ icon: '<span class="rk-dot red"></span>', text: 'More than one app is doing the same job' });
+  if (answers.q1 <= 1) findings.push({ icon: '<span class="rk-dot red"></span>', text: 'Some paid apps are no longer used' });
+  if (answers.q2 <= 1) findings.push({ icon: '<span class="rk-dot red"></span>', text: 'People are sharing logins' });
+  if (answers.q3 <= 1) findings.push({ icon: '<span class="rk-dot red"></span>', text: 'Leavers may still have access' });
+  if (answers.q4 <= 1) findings.push({ icon: '<span class="rk-dot amber"></span>', text: 'Renewals go through without a decision' });
+  if (answers.q5 <= 1) findings.push({ icon: '<span class="rk-dot amber"></span>', text: 'Too many paid seats sit unused' });
+  if (answers.q6 <= 1) findings.push({ icon: '<span class="rk-dot blue"></span>', text: 'The full list has never had a proper review' });
+  if (findings.length === 0) findings.push({ icon: '<span class="rk-dot green"></span>', text: 'Nothing urgent. This stack is well looked after' });
+
+  document.getElementById('findingsList').innerHTML = findings.map(f =>
+    `<div class="finding-row"><span class="finding-icon">${f.icon}</span><span class="finding-text">${f.text}</span></div>`
+  ).join('');
+}
+
+function submitEmail() {
+  const input = document.getElementById('emailInput');
+  if (!input.value.includes('@')) { input.style.borderColor = 'var(--red)'; input.focus(); return; }
+  // Demo: nothing is sent or stored.
+  input.value = '';
+  demoNote('This is a demo, so nothing was sent or stored.');
+}
+
+function retake() {
+  answers = {};
+  currentStep = 0;
+  document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.btn-primary[id^="btn-"]').forEach(b => b.disabled = true);
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  document.getElementById('step-0').classList.add('active');
+  for (let i = 1; i < totalSteps; i++) document.getElementById(`step-${i}`).classList.remove('active');
+  updateProgress();
+}
+</script>
+</main>
+<footer class="rk-footer">
+  <div class="rk-foot">
+    <div>
+      <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+      <p>A demo customer success centre for a made-up software cost product, built for accountants, bookkeepers and the businesses they advise.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="start-here.html">Start Here</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="academy.html">Courses</a></li>
+        <li><a href="resources.html">Guides and templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do</h2>
+      <ul>
+        <li><a href="tools.html">Free tools</a></li>
+        <li><a href="book-a-call.html">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rk-legal">Demo project, 2026. Rochuk is not a real company. Product names mentioned belong to their owners.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

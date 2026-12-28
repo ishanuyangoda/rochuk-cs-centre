@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a Call | Rochuk</title>
+<meta name="description" content="Choose a customer success session.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #FFFFFF;
+  --bg-alt:       #F6F8F5;
+  --surface:      #FFFFFF;
+  --surface-alt:  #F6F8F5;
+  --text:         #12261D;
+  --text-muted:   #46564E;
+  --text-faint:   #63736A;
+  --brand-dark:   #12261D;
+  --brand-deep:   #0B3D2E;
+  --brand-mid:    #14563F;
+  --brand-light:  #1B7A55;
+  --shimmer:      #6FB493;
+  --pink:         #A9DCC0;
+  --pink-dim:     rgba(111,180,147,0.10);
+  --pink-border:  rgba(111,180,147,0.22);
+  --white:        #ffffff;
+  --border:       rgba(18,38,29,0.10);
+  --border-hi:    rgba(18,38,29,0.16);
+  --green:        #186A44;
+  --green-bg:     rgba(31,127,82,0.08);
+  --teal:         #2A7F7A;
+  --blue:         #2F6F8F;
+  --blue-bg:      rgba(47,111,143,0.08);
+  --amber:        #9A5200;
+  --red:          #B3261E;
+  --radius:       16px;
+  --radius-sm:    10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: #12261D;
+  background: #FFFFFF;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+/* ─── PAGE CONTENT ─── */
+.page-content {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding: 80px 0 72px;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 900px; height: 400px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #14563F;
+  border: 1px solid rgba(20,86,63,0.15);
+  background: rgba(20,86,63,0.08);
+  padding: 6px 16px;
+  border-radius: 99px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #12261D;
+  margin-bottom: 20px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 20px;
+  line-height: 1.75;
+}
+
+.trust-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13.5px;
+  color: var(--green);
+  font-weight: 500;
+}
+
+.trust-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(59,179,127,0.20);
+  flex-shrink: 0;
+}
+
+/* ─── SECTION ─── */
+.section {
+  padding: 72px 0;
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(18,38,29,0.10), transparent);
+}
+
+.section-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #1B7A55;
+  margin-bottom: 12px;
+}
+
+.section-h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: #12261D;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin-bottom: 48px;
+  line-height: 1.75;
+}
+
+/* ─── GLASS CARD ─── */
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 16px rgba(18,38,29,0.06);
+  transition: all 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(20,86,63,0.25);
+  box-shadow: 0 4px 24px rgba(18,38,29,0.10);
+  transform: translateY(-2px);
+}
+
+/* ─── CALL TYPE CARDS ─── */
+.call-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 72px;
+}
+
+.call-card {
+  padding: 36px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.call-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #0B3D2E, #1B7A55);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.call-card:hover::before { opacity: 1; }
+
+.call-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.call-icon-wrap {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(11,61,46,0.18) 0%, rgba(20,86,63,0.12) 100%);
+  border: 1px solid rgba(27,122,85,0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.call-duration {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: #63736A;
+  background: #F6F8F5;
+  border: 1px solid rgba(18,38,29,0.10);
+  padding: 4px 10px;
+  border-radius: 99px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.call-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #12261D;
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.call-card > p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 20px;
+  flex: 1;
+}
+
+.expect-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 10px;
+}
+
+.expect-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.expect-list li {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  line-height: 1.55;
+}
+
+.expect-list li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand-light);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.best-for {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12.5px;
+  color: var(--text-faint);
+  font-style: italic;
+  margin-bottom: 24px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(18,38,29,0.08);
+}
+
+.best-for span {
+  color: #1B7A55;
+  font-style: normal;
+}
+
+.btn-book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%);
+  box-shadow: 0 2px 12px rgba(11,61,46,0.30);
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  padding: 12px 22px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  margin-top: auto;
+}
+.btn-book:hover { background: linear-gradient(135deg, #0F4A37 0%, #1B7A55 100%); box-shadow: 0 4px 20px rgba(11,61,46,0.40); transform: translateY(-1px); }
+
+/* ─── BEFORE CALL STEPS ─── */
+.before-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.before-step {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.before-step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(11,61,46,0.30) 0%, rgba(20,86,63,0.20) 100%);
+  border: 1px solid rgba(27,122,85,0.30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #1B7A55;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+}
+
+.before-step h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #12261D;
+  letter-spacing: -0.015em;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.before-step p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ─── FAQ ACCORDION ─── */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(18,38,29,0.08);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  cursor: pointer;
+  background: #FFFFFF;
+  transition: background 0.15s ease;
+  user-select: none;
+}
+
+.faq-question:hover {
+  background: #F6F8F5;
+}
+
+.faq-question h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #12261D;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.faq-toggle {
+  font-size: 20px;
+  color: #1B7A55;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: transform 0.25s ease;
+  font-weight: 300;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.faq-item.open .faq-toggle {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, padding 0.3s ease;
+  padding: 0 24px;
+}
+
+.faq-item.open .faq-answer {
+  max-height: 300px;
+  padding: 0 24px 20px;
+}
+
+.faq-answer {
+  background: #F6F8F5;
+}
+
+.faq-answer p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: #46564E;
+  line-height: 1.75;
+}
+
+/* ─── OTHER WAYS TO HELP ─── */
+.help-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.help-card {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+.help-card:hover {
+  border-color: rgba(20,86,63,0.25);
+  box-shadow: 0 4px 24px rgba(18,38,29,0.10);
+  transform: translateY(-2px);
+}
+
+.help-icon {
+  font-size: 28px;
+  margin-bottom: 14px;
+}
+
+.help-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #12261D;
+  letter-spacing: -0.015em;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.help-card p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  flex: 1;
+  margin-bottom: 14px;
+}
+
+.help-link {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1B7A55;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .call-cards-grid { grid-template-columns: 1fr; }
+  .before-steps-grid { grid-template-columns: 1fr; }
+  .help-cards-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .page-content { padding: 0 20px; }
+  .hero { padding: 48px 0 56px; }
+  .section { padding: 56px 0; }
+  .call-cards-grid { grid-template-columns: 1fr; }
+  .before-steps-grid { grid-template-columns: 1fr; }
+  .help-cards-grid { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="rk-demo">Demo site. Rochuk is a fictional company, and nothing you enter is sent anywhere.</div>
+<header class="rk-header">
+  <div class="rk-bar">
+    <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+    <button class="rk-menu" aria-label="Menu" aria-expanded="false"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    <nav class="rk-links" aria-label="Main">
+      <a href="start-here.html">Start Here</a>
+      <a href="features.html">Features</a>
+      <a href="academy.html">Learn</a>
+      <a href="resources.html">Resources</a>
+      <a href="tools.html">Free Tools</a>
+      <a class="rk-cta" href="book-a-call.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main>
+<!-- HERO -->
+<div class="page-content">
+ <div class="hero">
+   <div class="eyebrow">Customer success</div>
+   <h1>Talk to someone who can help.</h1>
+   <p class="hero-sub">Choose the session that suits you. The customer success team runs all three, and there is nothing to pay.</p>
+   <div class="trust-line">
+     <div class="trust-dot"></div>
+      Most people get a slot within two working days
+    </div>
+ </div></div>
+<div class="section-divider"></div>
+<!-- CALL TYPE CARDS -->
+<div class="page-content">
+ <div class="section">
+   <div class="call-cards-grid">
+
+     <!-- Card 1: Onboarding Support -->
+      <div class="glass-card call-card">
+       <div class="call-card-top">
+         <div class="call-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></div>
+         <span class="call-duration">30 minutes</span>
+       </div>
+       <h3>Setup Session</h3>
+       <p>New to Rochuk? We set it up with you on the call: link the books, check the first scan and make sure you know what you are looking at.</p>
+       <div class="expect-heading">What we'll cover:</div>
+       <ul class="expect-list">
+         <li>Link your accounting system together</li>
+         <li>Go through the first app list</li>
+         <li>Switch on renewal reminders</li>
+       </ul>
+       <div class="best-for">Good for: <span>Anyone in their first fortnight</span></div>
+       <a href="#" data-demo="Demo site: calls cannot be booked here." class="btn-book">Book this call →</a>
+     </div>
+
+     <!-- Card 2: Optimisation Review -->
+      <div class="glass-card call-card">
+       <div class="call-card-top">
+         <div class="call-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg></div>
+         <span class="call-duration">45 minutes</span>
+       </div>
+       <h3>Tune-up Session</h3>
+       <p>Been using it for a while? We look at how you are set up, what you are missing and what to change first.</p>
+       <div class="expect-heading">What we'll cover:</div>
+       <ul class="expect-list">
+         <li>A look over your current setup</li>
+         <li>Features you have but don't use</li>
+         <li>Two or three changes to make first</li>
+       </ul>
+       <div class="best-for">Good for: <span>Teams with a month or more behind them</span></div>
+       <a href="#" data-demo="Demo site: calls cannot be booked here." class="btn-book">Book this call →</a>
+     </div>
+
+     <!-- Card 3: Renewal Strategy Session -->
+      <div class="glass-card call-card">
+       <div class="call-card-top">
+         <div class="call-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg></div>
+         <span class="call-duration">30 minutes</span>
+       </div>
+       <h3>Renewal Planning Session</h3>
+       <p>Renewals on the way? We go through them one by one and decide what to keep, what to drop and what to haggle over.</p>
+       <div class="expect-heading">What we'll cover:</div>
+       <ul class="expect-list">
+         <li>Go through the next 90 days</li>
+         <li>Put them in order of cost and risk</li>
+         <li>Leave with a one-page plan</li>
+       </ul>
+       <div class="best-for">Good for: <span>Advisors with client renewals on the way</span></div>
+       <a href="#" data-demo="Demo site: calls cannot be booked here." class="btn-book">Book this call →</a>
+     </div>
+
+   </div>
+ </div></div>
+<div class="section-divider"></div>
+<!-- WHAT TO EXPECT BEFORE YOUR CALL -->
+<div class="page-content">
+ <div class="section">
+   <div class="section-label">Before the call</div>
+   <h2 class="section-h2">How booking works.</h2>
+   <p class="section-sub">It takes about a minute to arrange.</p>
+
+   <div class="before-steps-grid">
+     <div class="glass-card before-step">
+       <div class="before-step-num">1</div>
+       <h3>Choose a session</h3>
+       <p>Go with the one closest to what you need. We can change direction on the call.</p>
+     </div>
+     <div class="glass-card before-step">
+       <div class="before-step-num">2</div>
+       <h3>Pick a time</h3>
+       <p>Choose a time that suits you, usually within two working days.</p>
+     </div>
+     <div class="glass-card before-step">
+       <div class="before-step-num">3</div>
+       <h3>Join the call</h3>
+       <p>Bring your questions. A shared screen helps, but isn't required.</p>
+     </div>
+   </div>
+ </div></div>
+<div class="section-divider"></div>
+<!-- FAQ ACCORDION -->
+<div class="page-content">
+ <div class="section">
+   <div class="section-label">Questions</div>
+   <h2 class="section-h2">Good to know.</h2>
+   <p class="section-sub">A few things people ask first.</p>
+
+   <div class="faq-list">
+
+     <div class="faq-item">
+       <div class="faq-question" onclick="toggleFaq(this)">
+         <h3>Is there a cost?</h3>
+         <span class="faq-toggle">+</span>
+       </div>
+       <div class="faq-answer">
+         <p>No. Sessions are included on all plans, and setup calls are open to people on the free plan too.</p>
+       </div>
+     </div>
+
+     <div class="faq-item">
+       <div class="faq-question" onclick="toggleFaq(this)">
+         <h3>Who will be on the call?</h3>
+         <span class="faq-toggle">+</span>
+       </div>
+       <div class="faq-answer">
+         <p>Someone from customer success. They are there to help you use what you have, not to sell you more.</p>
+       </div>
+     </div>
+
+     <div class="faq-item">
+       <div class="faq-question" onclick="toggleFaq(this)">
+         <h3>What if one call isn't enough?</h3>
+         <span class="faq-toggle">+</span>
+       </div>
+       <div class="faq-answer">
+         <p>Say so on the call and we will agree a regular slot, monthly or quarterly.</p>
+       </div>
+     </div>
+
+     <div class="faq-item">
+       <div class="faq-question" onclick="toggleFaq(this)">
+         <h3>Can a colleague or client join?</h3>
+         <span class="faq-toggle">+</span>
+       </div>
+       <div class="faq-answer">
+         <p>Yes. Forward the invite. It often saves you explaining it all again afterwards.</p>
+       </div>
+     </div>
+
+   </div>
+ </div></div>
+<div class="section-divider"></div>
+<!-- OTHER WAYS TO GET HELP -->
+<div class="page-content">
+ <div class="section">
+   <div class="section-label">OTHER WAYS TO GET HELP</div>
+   <h2 class="section-h2">Prefer not to talk?</h2>
+   <p class="section-sub">That's fine. Try one of these.</p>
+
+   <div class="help-cards-grid">
+     <a href="#" data-demo="Demo site: this link is not connected." class="glass-card help-card">
+       <div class="help-icon"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg></div>
+       <h3>Live Chat</h3>
+       <p>Send us a message from inside the app.</p>
+       <span class="help-link">Weekdays, office hours →</span>
+     </a>
+     <a href="#" data-demo="Demo site: this link is not connected." class="glass-card help-card">
+       <div class="help-icon"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6 4 14" /><path d="M12 6v14" /><path d="M8 8v12" /><path d="M4 4v16" /></svg></div>
+       <h3>Help Centre</h3>
+       <p>Written guides for each part of Rochuk.</p>
+       <span class="help-link">Browse the guides →</span>
+     </a>
+     <a href="#" data-demo="Demo site: this link is not connected." class="glass-card help-card">
+       <div class="help-icon"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></div>
+       <h3>Status Page</h3>
+       <p>See whether anything is down right now.</p>
+       <span class="help-link">View status →</span>
+     </a>
+   </div>
+ </div></div>
+
+<script>
+// ─── FAQ ACCORDION ───
+function toggleFaq(questionEl) {
+  const item = questionEl.parentElement;
+  const isOpen = item.classList.contains('open');
+
+  // Close all
+  document.querySelectorAll('.faq-item').forEach(function(fi) {
+    fi.classList.remove('open');
+  });
+
+  // Open this one if it was closed
+  if (!isOpen) {
+    item.classList.add('open');
+  }
+}
+
+</script>
+</main>
+<footer class="rk-footer">
+  <div class="rk-foot">
+    <div>
+      <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+      <p>A demo customer success centre for a made-up software cost product, built for accountants, bookkeepers and the businesses they advise.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="start-here.html">Start Here</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="academy.html">Courses</a></li>
+        <li><a href="resources.html">Guides and templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do</h2>
+      <ul>
+        <li><a href="tools.html">Free tools</a></li>
+        <li><a href="book-a-call.html">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rk-legal">Demo project, 2026. Rochuk is not a real company. Product names mentioned belong to their owners.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

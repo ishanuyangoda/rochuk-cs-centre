@@ -1,0 +1,53 @@
+# Rochuk Customer Success Centre
+
+A demo customer success site for a made-up software cost product. It shows how a customer success team can put onboarding, product education, support content and lead-generating tools in one place.
+
+**Rochuk is a fictional company.** Nothing on the site is a real product, and nothing you type is sent or stored on a server.
+
+## Background
+
+I built a customer success centre while leading customer success at a B2B SaaS company. This is a fresh version for my portfolio, with a different brand, new copy and a new homepage. It contains no customer data.
+
+## What's in it
+
+| Page | What it does |
+|---|---|
+| Home | Sends people to the right place by task, not by feature name |
+| Start Here | Five setup stages, with progress saved in the browser |
+| Features | Two views: one for businesses, one for advisors |
+| Learn | Course outlines and certificates |
+| Resources | Searchable guides, templates, FAQ, release notes and a roadmap |
+| Book a Call | Three session types, each tied to a point in the customer's journey |
+| Free Tools | Seven working tools (below) |
+
+## The tools
+
+- **Software Stack Diagnostic:** six questions, a score out of 100 and a rough savings figure
+- **Stack Health Score:** grades from A to D for overlap, security, renewals and use
+- **Advisory Revenue Calculator:** what a review service could earn
+- **Service Tier Builder:** three service packages based on the user's practice
+- **Renewal Risk Calendar:** 12 months of renewals, with the urgent ones first
+- **Stack Overlap Detector:** shows where several apps do the same job
+- **Conversation Starter:** questions for a client meeting, with notes on what to listen for
+
+The scores and savings come from simple rules in each page. They are examples, not benchmarks.
+
+## Run it
+
+It is plain HTML, CSS and JavaScript with no build step. Open `index.html`, or run:
+
+```
+python3 -m http.server 8000
+```
+
+## Put it online
+
+**GitHub Pages:** Settings, then Pages, then deploy from the `main` branch, root folder.
+
+**Vercel:** import the repository and choose "Other" as the framework.
+
+## Credits
+
+Built with help from Claude. Icons from [Lucide](https://lucide.dev) (ISC licence). Fonts are Plus Jakarta Sans and DM Sans from Google Fonts. Product names mentioned belong to their owners.
+
+Ishan Uyangoda

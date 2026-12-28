@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start Here | Rochuk</title>
+<meta name="description" content="Five stages from linking your books to running client reviews.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #FFFFFF;
+  --bg-alt:       #F6F8F5;
+  --surface:      #FFFFFF;
+  --surface-alt:  #F6F8F5;
+  --text:         #12261D;
+  --text-muted:   #46564E;
+  --text-faint:   #63736A;
+  --brand-dark:   #12261D;
+  --brand-deep:   #0B3D2E;
+  --brand-mid:    #14563F;
+  --brand-light:  #1B7A55;
+  --shimmer:      #6FB493;
+  --pink:         #A9DCC0;
+  --pink-dim:     rgba(111,180,147,0.10);
+  --pink-border:  rgba(111,180,147,0.22);
+  --white:        #ffffff;
+  --border:       rgba(18,38,29,0.10);
+  --border-hi:    rgba(18,38,29,0.16);
+  --green:        #186A44;
+  --green-bg:     rgba(31,127,82,0.08);
+  --teal:         #2A7F7A;
+  --blue:         #2F6F8F;
+  --blue-bg:      rgba(47,111,143,0.08);
+  --amber:        #9A5200;
+  --red:          #B3261E;
+  --radius:       16px;
+  --radius-sm:    10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: #FFFFFF;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+/* ─── PAGE CONTENT ─── */
+.page-content {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding: 80px 0 72px;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 900px; height: 400px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #14563F;
+  border: 1px solid rgba(20,86,63,0.15);
+  background: rgba(20,86,63,0.08);
+  padding: 6px 16px;
+  border-radius: 99px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 20px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 40px;
+  line-height: 1.75;
+}
+
+/* ─── PROGRESS BAR ─── */
+.progress-wrap {
+  max-width: 560px;
+  margin: 0 auto 48px;
+}
+
+.progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  gap: 8px;
+}
+
+.progress-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.progress-pct {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1B7A55;
+}
+
+.progress-bar-outer {
+  width: 100%;
+  height: 5px;
+  background: rgba(18,38,29,0.10);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0B3D2E, #1B7A55);
+  border-radius: 5px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+/* ─── STEP INDICATORS ─── */
+.step-indicators {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 64px;
+}
+
+.step-indicator-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+}
+
+.step-indicator-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: calc(50% + 20px);
+  width: calc(100% - 40px);
+  height: 2px;
+  background: rgba(18,38,29,0.10);
+  z-index: 0;
+}
+
+.step-indicator-item.done:not(:last-child)::after {
+  background: linear-gradient(90deg, #0B3D2E, rgba(11,61,46,0.4));
+}
+
+.step-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid rgba(18,38,29,0.15);
+  background: #F6F8F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-faint);
+  transition: all 0.2s ease;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.step-indicator-item.active .step-circle {
+  background: linear-gradient(135deg, #0B3D2E, #1B7A55);
+  border-color: rgba(27,122,85,0.5);
+  color: white;
+  box-shadow: 0 0 16px rgba(27,122,85,0.40);
+}
+
+.step-indicator-item.done .step-circle {
+  background: rgba(31,127,82,0.08);
+  border-color: rgba(31,127,82,0.35);
+  color: var(--green);
+}
+
+.step-indicator-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: var(--text-faint);
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.step-indicator-item.active .step-indicator-label {
+  color: #14563F;
+  font-weight: 600;
+}
+
+.step-indicator-item.done .step-indicator-label {
+  color: var(--green);
+}
+
+.step-indicators-wrapper {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  position: relative;
+  max-width: 680px;
+  margin: 0 auto 64px;
+}
+
+.step-indicators-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: rgba(18,38,29,0.08);
+  z-index: 0;
+}
+
+/* ─── SECTION ─── */
+.section {
+  padding: 72px 0;
+}
+
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(18,38,29,0.10), transparent);
+}
+
+/* ─── GLASS CARD ─── */
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 16px rgba(18,38,29,0.06);
+}
+
+/* ─── STEP CARD ─── */
+.step-card {
+  padding: 40px 40px 36px;
+  margin-bottom: 28px;
+  position: relative;
+  transition: border-color 0.2s ease;
+}
+
+.step-card.completed {
+  border-color: rgba(31,127,82,0.25);
+}
+
+.step-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.step-number-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0B3D2E, #1B7A55);
+  box-shadow: 0 0 20px rgba(27,122,85,0.30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+}
+
+.step-card.completed .step-number-badge {
+  background: rgba(31,127,82,0.10);
+  box-shadow: none;
+}
+
+.step-title-area {
+  flex: 1;
+  padding-top: 8px;
+}
+
+.step-card h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 0;
+}
+
+.step-card p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  margin-bottom: 20px;
+}
+
+.step-bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.step-bullets li {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.6;
+}
+
+.step-bullets li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-light);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+/* ─── VIDEO PLACEHOLDER ─── */
+.video-placeholder {
+  border-radius: var(--radius-sm);
+  background: #F0F0F0;
+  border: 1px solid rgba(18,38,29,0.10);
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.video-ph-inner {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+}
+
+.video-ph-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.play-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(20,86,63,0.10);
+  border: 2px solid rgba(20,86,63,0.30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #14563F;
+  transition: all 0.2s ease;
+  padding-left: 3px;
+}
+
+.video-ph-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: #46564E;
+  letter-spacing: 0.02em;
+}
+
+.video-ph-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-top: 1px solid rgba(18,38,29,0.08);
+}
+
+.video-ph-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.duration-badge {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: #F6F8F5;
+  border: 1px solid rgba(18,38,29,0.10);
+  padding: 3px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+/* ─── OUTCOME BOX ─── */
+.outcome-box {
+  background: rgba(31,127,82,0.06);
+  border: 1px solid rgba(31,127,82,0.18);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.outcome-icon {
+  font-size: 16px;
+  line-height: 1;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+.outcome-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: #186A44;
+  line-height: 1.6;
+}
+
+.outcome-text strong {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  color: var(--green);
+  display: block;
+  margin-bottom: 2px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ─── MARK COMPLETE BUTTON ─── */
+.btn-complete {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #F6F8F5;
+  border: 1px solid rgba(18,38,29,0.14);
+  color: var(--text-muted);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 11px 22px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-complete:hover {
+  background: rgba(20,86,63,0.08);
+  border-color: rgba(20,86,63,0.30);
+  color: #14563F;
+}
+
+.btn-complete.completed {
+  background: rgba(31,127,82,0.08);
+  border-color: rgba(31,127,82,0.25);
+  color: var(--green);
+  cursor: default;
+}
+
+/* ─── BOTTOM CTA ─── */
+.bottom-cta {
+  padding: 80px 0;
+  text-align: center;
+}
+
+.bottom-cta h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.bottom-cta-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  margin-bottom: 48px;
+}
+
+.cta-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: left;
+}
+
+.cta-card {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.cta-card:hover {
+  background: #F6F8F5;
+  border-color: rgba(20,86,63,0.25);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 24px rgba(18,38,29,0.10);
+}
+
+.cta-card-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #14563F;
+  margin-bottom: 12px;
+}
+
+.cta-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
+  margin-bottom: auto;
+  padding-bottom: 20px;
+}
+
+.cta-card-link {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #14563F;
+  margin-top: auto;
+}
+
+/* ─── BUTTONS ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%);
+  box-shadow: 0 2px 12px rgba(11,61,46,0.30);
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  padding: 11px 22px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.12s;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { background: linear-gradient(135deg, #0F4A37 0%, #1B7A55 100%); box-shadow: 0 4px 20px rgba(11,61,46,0.40); transform: translateY(-1px); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .cta-cards-grid { grid-template-columns: 1fr; }
+  .step-card { padding: 28px 24px; }
+  .step-indicators-wrapper { max-width: 100%; }
+  .step-indicator-label { display: none; }
+}
+
+@media (max-width: 640px) {
+  .page-content { padding: 0 20px; }
+  .hero { padding: 48px 0 56px; }
+  .section { padding: 56px 0; }
+  .step-card { padding: 24px 20px; }
+  .step-card-header { flex-direction: column; gap: 16px; }
+  .step-number-badge { width: 44px; height: 44px; font-size: 17px; }
+  .step-indicators-wrapper { gap: 0; }
+  .cta-cards-grid { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="rk-demo">Demo site. Rochuk is a fictional company, and nothing you enter is sent anywhere.</div>
+<header class="rk-header">
+  <div class="rk-bar">
+    <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+    <button class="rk-menu" aria-label="Menu" aria-expanded="false"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    <nav class="rk-links" aria-label="Main">
+      <a href="start-here.html" aria-current="page">Start Here</a>
+      <a href="features.html">Features</a>
+      <a href="academy.html">Learn</a>
+      <a href="resources.html">Resources</a>
+      <a href="tools.html">Free Tools</a>
+      <a class="rk-cta" href="book-a-call.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main>
+<!-- HERO -->
+<div class="page-content">
+ <div class="hero">
+   <div class="eyebrow">Start here</div>
+   <h1>Set up once. See the first saving the same day.</h1>
+   <p class="hero-sub">Work through five short stages, from linking your books to running reviews for clients.</p>
+
+   <!-- Progress Bar -->
+    <div class="progress-wrap">
+     <div class="progress-meta">
+       <span class="progress-label" id="progressLabel">0 of 5 stages done</span>
+       <span class="progress-pct" id="progressPct">0%</span>
+     </div>
+     <div class="progress-bar-outer">
+       <div class="progress-bar-fill" id="progressFill"></div>
+     </div>
+   </div>
+ </div>
+
+ <!-- STEP INDICATORS -->
+  <div class="step-indicators-wrapper" id="stepIndicators">
+   <div class="step-indicator-item" id="ind-1" onclick="scrollToStep(1)">
+     <div class="step-circle" id="circle-1">1</div>
+     <div class="step-indicator-label">Link books</div>
+   </div>
+   <div class="step-indicator-item" id="ind-2" onclick="scrollToStep(2)">
+     <div class="step-circle" id="circle-2">2</div>
+     <div class="step-indicator-label">List apps</div>
+   </div>
+   <div class="step-indicator-item" id="ind-3" onclick="scrollToStep(3)">
+     <div class="step-circle" id="circle-3">3</div>
+     <div class="step-indicator-label">Organise</div>
+   </div>
+   <div class="step-indicator-item" id="ind-4" onclick="scrollToStep(4)">
+     <div class="step-circle" id="circle-4">4</div>
+     <div class="step-indicator-label">Find savings</div>
+   </div>
+   <div class="step-indicator-item" id="ind-5" onclick="scrollToStep(5)">
+     <div class="step-circle" id="circle-5">5</div>
+     <div class="step-indicator-label">Clients</div>
+   </div>
+ </div></div>
+<div class="section-divider"></div>
+<!-- STEPS -->
+<div class="page-content">
+ <div class="section">
+
+   <!-- STEP 1 -->
+    <div class="glass-card step-card" id="step-1">
+     <div class="step-card-header">
+       <div class="step-number-badge" id="badge-1">1</div>
+       <div class="step-title-area">
+         <h2>Link Your Books</h2>
+       </div>
+     </div>
+     <p>Link the accounting system first. Rochuk looks through supplier payments and picks out the software among them, so nobody has to type a list or involve IT.</p>
+     <ul class="step-bullets">
+       <li>Link Xero, QuickBooks or FreshBooks (about two minutes)</li>
+       <li>Add Google Workspace or Microsoft if you want to see logins too</li>
+       <li>Leave the first scan to run in the background</li>
+     </ul>
+     <div class="video-placeholder">
+       <div class="video-ph-inner">
+         <div class="video-ph-content">
+           <div class="play-btn">▶</div>
+           <div class="video-ph-label">Video placeholder</div>
+         </div>
+       </div>
+       <div class="video-ph-footer">
+         <span class="video-ph-title">Linking Your Accounting System</span>
+         <span class="duration-badge">3 min</span>
+       </div>
+     </div>
+     <div class="outcome-box">
+       <div class="outcome-icon">✓</div>
+       <div class="outcome-text">
+         <strong>What you get</strong>
+          A list of the software being paid for, taken straight from the books.
+        </div>
+     </div>
+     <button class="btn-complete" id="btn-1" onclick="markComplete(1)">Mark as done ✓</button>
+   </div>
+
+   <!-- STEP 2 -->
+    <div class="glass-card step-card" id="step-2">
+     <div class="step-card-header">
+       <div class="step-number-badge" id="badge-2">2</div>
+       <div class="step-title-area">
+         <h2>Build the App List</h2>
+       </div>
+     </div>
+     <p>The first scan fills the inventory for you. Spend a few minutes tidying it: confirm what is real, remove what isn't, and label things the way your team talks about them.</p>
+     <ul class="step-bullets">
+       <li>Accept or reject each app the scan found</li>
+       <li>Type in anything paid for outside the books</li>
+       <li>Make your own categories and tags</li>
+     </ul>
+     <div class="video-placeholder">
+       <div class="video-ph-inner">
+         <div class="video-ph-content">
+           <div class="play-btn">▶</div>
+           <div class="video-ph-label">Video placeholder</div>
+         </div>
+       </div>
+       <div class="video-ph-footer">
+         <span class="video-ph-title">Checking the First Scan</span>
+         <span class="duration-badge">4 min</span>
+       </div>
+     </div>
+     <div class="outcome-box">
+       <div class="outcome-icon">✓</div>
+       <div class="outcome-text">
+         <strong>What you get</strong>
+          One tidy list, with an owner against each app.
+        </div>
+     </div>
+     <button class="btn-complete" id="btn-2" onclick="markComplete(2)">Mark as done ✓</button>
+   </div>
+
+   <!-- STEP 3 -->
+    <div class="glass-card step-card" id="step-3">
+     <div class="step-card-header">
+       <div class="step-number-badge" id="badge-3">3</div>
+       <div class="step-title-area">
+         <h2>Put Things in Order</h2>
+       </div>
+     </div>
+     <p>Match the workspace to the way the business is run. Once apps sit under a team and a budget, the numbers mean something to the person responsible for them.</p>
+     <ul class="step-bullets">
+       <li>Invite people and give them their apps</li>
+       <li>Set a budget for each team</li>
+       <li>Sort apps by team or job</li>
+     </ul>
+     <div class="video-placeholder">
+       <div class="video-ph-inner">
+         <div class="video-ph-content">
+           <div class="play-btn">▶</div>
+           <div class="video-ph-label">Video placeholder</div>
+         </div>
+       </div>
+       <div class="video-ph-footer">
+         <span class="video-ph-title">Teams, Owners and Budgets</span>
+         <span class="duration-badge">3 min</span>
+       </div>
+     </div>
+     <div class="outcome-box">
+       <div class="outcome-icon">✓</div>
+       <div class="outcome-text">
+         <strong>What you get</strong>
+          You can tell which team uses an app, and what that team costs to equip.
+        </div>
+     </div>
+     <button class="btn-complete" id="btn-3" onclick="markComplete(3)">Mark as done ✓</button>
+   </div>
+
+   <!-- STEP 4 -->
+    <div class="glass-card step-card" id="step-4">
+     <div class="step-card-header">
+       <div class="step-number-badge" id="badge-4">4</div>
+       <div class="step-title-area">
+         <h2>Find savings</h2>
+       </div>
+     </div>
+     <p>The setup work pays off here. Rochuk compares cost, use and renewal dates, then points at the few items worth your time this month.</p>
+     <ul class="step-bullets">
+       <li>Read the spend summary from top to bottom</li>
+       <li>Switch on reminders for the next renewals</li>
+       <li>Pick out unused, doubled-up and overpriced apps</li>
+     </ul>
+     <div class="video-placeholder">
+       <div class="video-ph-inner">
+         <div class="video-ph-content">
+           <div class="play-btn">▶</div>
+           <div class="video-ph-label">Video placeholder</div>
+         </div>
+       </div>
+       <div class="video-ph-footer">
+         <span class="video-ph-title">Reading Your Spend Summary</span>
+         <span class="duration-badge">5 min</span>
+       </div>
+     </div>
+     <div class="outcome-box">
+       <div class="outcome-icon">✓</div>
+       <div class="outcome-text">
+         <strong>What you get</strong>
+          A short list of what to fix, in order of value.
+        </div>
+     </div>
+     <button class="btn-complete" id="btn-4" onclick="markComplete(4)">Mark as done ✓</button>
+   </div>
+
+   <!-- STEP 5 -->
+    <div class="glass-card step-card" id="step-5">
+     <div class="step-card-header">
+       <div class="step-number-badge" id="badge-5">5</div>
+       <div class="step-title-area">
+         <h2>Bring in Clients <span style="font-size:14px;font-weight:500;color:var(--text-muted);">(Advisors)</span></h2>
+       </div>
+     </div>
+     <p>This stage is for firms looking after other businesses. Bring your clients into one practice view so every review starts from the same place.</p>
+     <ul class="step-bullets">
+       <li>Create a workspace for each client</li>
+       <li>Choose who manages the account: you or them</li>
+       <li>Open the practice view</li>
+     </ul>
+     <div class="video-placeholder">
+       <div class="video-ph-inner">
+         <div class="video-ph-content">
+           <div class="play-btn">▶</div>
+           <div class="video-ph-label">Video placeholder</div>
+         </div>
+       </div>
+       <div class="video-ph-footer">
+         <span class="video-ph-title">Running Rochuk Across Your Practice</span>
+         <span class="duration-badge">4 min</span>
+       </div>
+     </div>
+     <div class="outcome-box">
+       <div class="outcome-icon">✓</div>
+       <div class="outcome-text">
+         <strong>What you get</strong>
+          One screen for the whole client base, ready for review season.
+        </div>
+     </div>
+     <button class="btn-complete" id="btn-5" onclick="markComplete(5)">Mark as done ✓</button>
+   </div>
+
+ </div></div>
+<div class="section-divider"></div>
+<!-- BOTTOM CTA -->
+<div class="page-content">
+ <div class="bottom-cta">
+   <h2>All set up? Pick what to do next.</h2>
+   <p class="bottom-cta-sub">Three good places to go from here.</p>
+   <div class="cta-cards-grid">
+     <a href="features.html" class="glass-card cta-card">
+       <div class="cta-card-label">Platform</div>
+       <h3>Explore Features</h3>
+       <div class="cta-card-link">Explore Features →</div>
+     </a>
+     <a href="academy.html" class="glass-card cta-card">
+       <div class="cta-card-label">Learning</div>
+       <h3>Start Learning</h3>
+       <div class="cta-card-link">Start Learning →</div>
+     </a>
+     <a href="book-a-call.html" class="glass-card cta-card">
+       <div class="cta-card-label">Customer Success</div>
+       <h3>Book a Session</h3>
+       <div class="cta-card-link">Book a session →</div>
+     </a>
+   </div>
+ </div></div>
+
+<script>
+// ─── STATE ───
+function getCompletedSteps() {
+  const completed = [];
+  for (let i = 1; i <= 5; i++) {
+    if (localStorage.getItem('step-' + i + '-complete') === 'true') {
+      completed.push(i);
+    }
+  }
+  return completed;
+}
+
+function updateUI() {
+  const completed = getCompletedSteps();
+  const count = completed.length;
+
+  // Progress bar
+  const pct = Math.round((count / 5) * 100);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = count + ' of 5 stages done';
+  document.getElementById('progressPct').textContent = pct + '%';
+
+  // Step indicators & cards
+  for (let i = 1; i <= 5; i++) {
+    const ind = document.getElementById('ind-' + i);
+    const circle = document.getElementById('circle-' + i);
+    const card = document.getElementById('step-' + i);
+    const btn = document.getElementById('btn-' + i);
+    const badge = document.getElementById('badge-' + i);
+
+    ind.classList.remove('active', 'done');
+    card.classList.remove('completed');
+
+    if (completed.includes(i)) {
+      ind.classList.add('done');
+      circle.textContent = '✓';
+      card.classList.add('completed');
+      btn.classList.add('completed');
+      btn.textContent = '✓ Done';
+      btn.disabled = true;
+      badge.textContent = '✓';
+      badge.style.fontSize = '20px';
+    } else {
+      circle.textContent = i;
+      btn.classList.remove('completed');
+      btn.textContent = 'Mark as done ✓';
+      btn.disabled = false;
+      badge.textContent = i;
+      badge.style.fontSize = '';
+    }
+  }
+
+  // First incomplete step = active
+  const firstIncomplete = [1,2,3,4,5].find(i => !completed.includes(i));
+  if (firstIncomplete) {
+    document.getElementById('ind-' + firstIncomplete).classList.add('active');
+  }
+}
+
+function markComplete(step) {
+  localStorage.setItem('step-' + step + '-complete', 'true');
+  updateUI();
+}
+
+function scrollToStep(step) {
+  const el = document.getElementById('step-' + step);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+// ─── INIT ───
+updateUI();
+</script>
+</main>
+<footer class="rk-footer">
+  <div class="rk-foot">
+    <div>
+      <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+      <p>A demo customer success centre for a made-up software cost product, built for accountants, bookkeepers and the businesses they advise.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="start-here.html">Start Here</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="academy.html">Courses</a></li>
+        <li><a href="resources.html">Guides and templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do</h2>
+      <ul>
+        <li><a href="tools.html">Free tools</a></li>
+        <li><a href="book-a-call.html">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rk-legal">Demo project, 2026. Rochuk is not a real company. Product names mentioned belong to their owners.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

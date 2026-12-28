@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rochuk | Customer Success Centre (demo)</title>
+<meta name="description" content="A demo customer success centre for a fictional software cost product.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: #12261D; background: #fff; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -.025em; line-height: 1.2; text-wrap: balance; }
+a { color: inherit; text-decoration: none; }
+.w { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.ib { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: #E6F1EA; color: #14563F; flex-shrink: 0; font-size: 16px; }
+
+.hero { position: relative; color: #fff; padding: 84px 0 76px; background:
+  radial-gradient(900px 520px at 8% 0%, #14563F 0%, transparent 65%),
+  radial-gradient(900px 620px at 100% 100%, #11694B 0%, transparent 62%), #071D16; }
+.hero::before { content: ''; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000, transparent 75%); mask-image: radial-gradient(circle at 50% 50%, #000, transparent 75%); }
+.hero .w { position: relative; }
+.for { display: table; margin: 0 auto 24px; padding: 7px 18px; border: 1px solid rgba(169,220,192,.35); border-radius: 99px; color: #A9DCC0; font-size: 14px; font-weight: 600; }
+.hero h1 { font-size: clamp(34px, 5vw, 54px); font-weight: 800; text-align: center; max-width: 17ch; margin: 0 auto 18px; }
+.hero h1 span { color: #A9DCC0; }
+.hero .lead { text-align: center; color: rgba(255,255,255,.78); font-size: 18px; max-width: 56ch; margin: 0 auto 44px; }
+.qcs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.qc { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 14px; background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.13); font-size: 14px; line-height: 1.5; color: rgba(255,255,255,.76); transition: background .18s, border-color .18s; }
+.qc:hover { background: rgba(255,255,255,.1); border-color: rgba(169,220,192,.5); }
+.qc .ib { background: rgba(169,220,192,.14); color: #A9DCC0; margin-bottom: 4px; }
+.qc strong { font: 700 16px/1.3 'Plus Jakarta Sans', sans-serif; color: #fff; }
+.qc em { font-style: normal; font-weight: 600; color: #A9DCC0; margin-top: auto; padding-top: 6px; }
+.hero .rows { margin-top: 34px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 36px; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; }
+.chips span { color: rgba(255,255,255,.66); margin-right: 4px; }
+.chips a { padding: 5px 13px; border-radius: 8px; border: 1px solid rgba(255,255,255,.17); color: #fff; }
+.chips a:hover { border-color: #A9DCC0; }
+
+section.s { padding: 88px 0; }
+section.alt { background: #F1F5F1; }
+.sh { text-align: center; max-width: 720px; margin: 0 auto 40px; }
+.sh h2 { font-size: clamp(27px, 3.4vw, 38px); font-weight: 700; margin-bottom: 12px; }
+.sh p { color: #46564E; font-size: 17px; }
+.seg { display: flex; width: max-content; margin: 26px auto 14px; padding: 4px; background: #E9EFEA; border-radius: 11px; }
+.seg button { border: 0; background: none; cursor: pointer; padding: 10px 22px; border-radius: 8px; font: 600 14px/1 'DM Sans', sans-serif; color: #46564E; }
+.seg button[aria-selected=true] { background: #fff; color: #0B3D2E; box-shadow: 0 1px 4px rgba(18,38,29,.16); }
+.sh .who { font-size: 15px; min-height: 26px; }
+.steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.step { position: relative; display: flex; flex-direction: column; padding: 26px 22px 22px; border: 1px solid #DCE5DE; border-radius: 16px; background: #fff; overflow: hidden; }
+.step .num { position: absolute; top: 4px; right: 14px; font: 800 62px/1 'Plus Jakarta Sans', sans-serif; color: #EDF3EE; }
+.step small { position: relative; font-size: 13px; color: #63736A; margin-bottom: 14px; }
+.step h3 { position: relative; display: flex; align-items: center; gap: 12px; font-size: 18px; min-height: 44px; margin-bottom: 12px; }
+.step p { font-weight: 600; color: #14563F; font-size: 15px; margin-bottom: 14px; }
+.step ul { padding-left: 17px; font-size: 15px; color: #46564E; margin-bottom: 20px; }
+.step li { margin-bottom: 7px; }
+.step > a { margin-top: auto; font-weight: 600; font-size: 15px; color: #14563F; }
+.step > a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.flows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.flow { padding: 28px; border: 1px solid #DCE5DE; border-radius: 16px; background: #fff; }
+.flow h3 { font-size: 19px; margin: 18px 0 8px; }
+.flow p { color: #46564E; }
+.grp { display: grid; grid-template-columns: 270px 1fr; gap: 32px; padding: 28px; background: #fff; border-radius: 16px; margin-bottom: 16px; }
+.grp h3 { font-size: 20px; color: #0B3D2E; margin-bottom: 8px; }
+.grp p { font-size: 15px; color: #46564E; }
+.tiles { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 14px; }
+.tiles a { display: flex; flex-direction: column; gap: 5px; padding: 18px; border: 1px solid #DFE7E1; border-radius: 12px; font-size: 14px; line-height: 1.5; color: #46564E; transition: border-color .18s; }
+.tiles a:hover { border-color: #1B7A55; }
+.tiles strong { font: 700 15px/1.3 'Plus Jakarta Sans', sans-serif; color: #12261D; margin-top: 8px; }
+.end { background: radial-gradient(800px 400px at 85% 100%, #14563F, transparent 70%), #0A2A20; color: #fff; text-align: center; padding: 84px 24px; }
+.end h2 { font-size: clamp(27px, 3.6vw, 40px); margin-bottom: 12px; }
+.end p { color: rgba(255,255,255,.76); font-size: 17px; margin-bottom: 28px; }
+.end a { display: inline-block; background: #A9DCC0; color: #0A2A20; font: 700 16px/1 'Plus Jakarta Sans', sans-serif; padding: 17px 28px; border-radius: 10px; }
+.end a:hover { background: #C4EBD5; }
+@media (max-width: 1080px) { .qcs { grid-template-columns: repeat(6, 1fr); } .qc { grid-column: span 2; } .qc:nth-child(n+4) { grid-column: span 3; } .steps { grid-template-columns: 1fr 1fr; } .grp { grid-template-columns: 1fr; gap: 20px; } }
+@media (max-width: 700px) { .hero { padding: 56px 0; } section.s { padding: 60px 0; } .qcs, .steps, .flows { grid-template-columns: 1fr; } .qc, .qc:nth-child(n+4) { grid-column: auto; } .step h3 { min-height: 0; } .tiles { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } .tiles a { padding: 14px; } .grp { padding: 20px; } }
+@media (max-width: 420px) { .tiles { grid-template-columns: 1fr; } .seg button { padding: 10px 15px; } }
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="rk-demo">Demo site. Rochuk is a fictional company, and nothing you enter is sent anywhere.</div>
+<header class="rk-header">
+  <div class="rk-bar">
+    <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+    <button class="rk-menu" aria-label="Menu" aria-expanded="false"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    <nav class="rk-links" aria-label="Main">
+      <a href="start-here.html">Start Here</a>
+      <a href="features.html">Features</a>
+      <a href="academy.html">Learn</a>
+      <a href="resources.html">Resources</a>
+      <a href="tools.html">Free Tools</a>
+      <a class="rk-cta" href="book-a-call.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero"><div class="w">
+    <span class="for">For accountants and bookkeepers</span>
+    <h1>Know what your clients <span>pay for.</span></h1>
+    <p class="lead">Everything you need to set up Rochuk, go through a client's software and walk into the next meeting with something useful to say.</p>
+    <div class="qcs">
+      <a class="qc" href="start-here.html"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" /><path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></span><strong>Get set up</strong><span>Link your own books, or a client's, and run the first scan.</span><em>Start setup <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></em></a>
+      <a class="qc" href="features.html#apps"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="14" y="3" rx="1" /><rect width="7" height="7" x="14" y="14" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /></svg></span><strong>Go through the apps</strong><span>See what is in use, what it costs and who owns it.</span><em>See the app list <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></em></a>
+      <a class="qc" href="features.html#monitor"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3" /><path d="M8.12 8.12 12 12" /><path d="M20 4 8.12 15.88" /><circle cx="6" cy="18" r="3" /><path d="M14.8 14.8 20 20" /></svg></span><strong>Find savings</strong><span>Look for unused seats, doubled-up apps and price rises.</span><em>Look for savings <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></em></a>
+      <a class="qc" href="resources.html"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><strong>Write the report</strong><span>Turn what you found into one page the client will read.</span><em>Get report guides <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></em></a>
+      <a class="qc" href="book-a-call.html"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m4.93 4.93 4.24 4.24" /><path d="m14.83 9.17 4.24-4.24" /><path d="m14.83 14.83 4.24 4.24" /><path d="m9.17 14.83-4.24 4.24" /><circle cx="12" cy="12" r="4" /></svg></span><strong>Ask for help</strong><span>Spend half an hour with someone who knows the product.</span><em>Book a call <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></em></a>
+    </div>
+    <div class="rows"><div class="chips"><span>Books</span><a href="features.html#integrations">Xero</a><a href="features.html#integrations">QuickBooks</a><a href="features.html#integrations">FreshBooks</a></div><div class="chips"><span>Logins</span><a href="features.html#integrations">Google Workspace</a><a href="features.html#integrations">Microsoft</a></div></div>
+  </div></section>
+
+  <section class="s"><div class="w">
+    <div class="sh"><h2>From first login to first review</h2><p>Four steps. Most people get through the first two in one sitting.</p>
+      <div class="seg" role="tablist" aria-label="Who are you setting up for?"><button role="tab" aria-selected="true" data-t="practice">My practice</button><button role="tab" aria-selected="false" data-t="clients">My clients</button><button role="tab" aria-selected="false" data-t="both">Both</button></div>
+      <p class="who" id="who" role="status">Start with your own firm's software. It is the quickest way to learn how Rochuk works.</p>
+    </div>
+    <ol class="steps">
+      <li class="step"><span class="num" aria-hidden="true">01</span><small>Step 1 of 4</small><h3><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5" /><path d="M15 8V2" /><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /><path d="M9 8V2" /></svg></span>Link the books</h3><p>See apps and costs together.</p><ul><li>Link Xero, QuickBooks or FreshBooks</li><li>Add Google or Microsoft logins if you like</li><li>Let the first scan run</li></ul><a href="start-here.html">Link your books <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+      <li class="step"><span class="num" aria-hidden="true">02</span><small>Step 2 of 4</small><h3><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 5h8" /><path d="M13 12h8" /><path d="M13 19h8" /><path d="m3 17 2 2 4-4" /><path d="m3 7 2 2 4-4" /></svg></span>Tidy the list</h3><p>Make the list match real life.</p><ul><li>Confirm what the scan found</li><li>Give each app an owner and a team</li><li>Mark the ones nobody uses</li></ul><a href="features.html#organise">See how it works <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+      <li class="step"><span class="num" aria-hidden="true">03</span><small>Step 3 of 4</small><h3><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 11 2 2 4-4" /><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></span>Spot the waste</h3><p>Find what to cut or question.</p><ul><li>Compare apps that do the same job</li><li>Check paid seats against used seats</li><li>See which renewals are close</li></ul><a href="features.html#monitor">Find savings <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+      <li class="step"><span class="num" aria-hidden="true">04</span><small>Step 4 of 4</small><h3><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20" /><path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /><path d="m7 21 5-5 5 5" /></svg></span>Share it</h3><p>Agree what happens next.</p><ul><li>Pick the sections that matter</li><li>Add your firm's logo</li><li>Keep a log of money saved</li></ul><a href="resources.html">Read the report guides <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></li>
+    </ol>
+  </div></section>
+
+  <section class="s alt"><div class="w">
+    <div class="sh"><h2>Three ways to use it with clients</h2><p>Pick one and try it with a client you know well.</p></div>
+    <div class="flows">
+      <div class="flow"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="m9 14 2 2 4-4" /></svg></span><h3>Before a client review</h3><p>Get the app list, the costs and anything that looks odd, so the meeting starts with facts.</p></div>
+      <div class="flow"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></svg></span><h3>When costs go up</h3><p>Trace the rise to an app, a price change or a few extra seats, then suggest what to do.</p></div>
+      <div class="flow"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="m14 20 2 2 4-4" /></svg></span><h3>At the end of the quarter</h3><p>Send one page showing what changed, what was saved and what comes next.</p></div>
+    </div>
+  </div></section>
+
+  <section class="s"><div class="w">
+    <div class="sh"><h2>Find a feature by the job</h2><p>Start with what you are trying to do.</p></div>
+    <div style="background:#F1F5F1;border-radius:22px;padding:16px 16px 1px">
+      <div class="grp"><div><h3>Know what a client has</h3><p>Start here with a new client.</p></div><div class="tiles"><a href="features.html#integrations"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><circle cx="12" cy="12" r="3" /><path d="m16 16-1.9-1.9" /></svg></span><strong>Accounting Links</strong><span>Software found in supplier payments</span></a><a href="features.html#apps"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1" /><rect width="7" height="7" x="3" y="14" rx="1" /><path d="M14 4h7" /><path d="M14 9h7" /><path d="M14 15h7" /><path d="M14 20h7" /></svg></span><strong>App List</strong><span>What is in use, and what isn't</span></a><a href="features.html#organise"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></span><strong>Teams and Budgets</strong><span>Owners, seats and limits</span></a></div></div>
+      <div class="grp"><div><h3>Keep track of cost</h3><p>For monthly check-ins.</p></div><div class="tiles"><a href="features.html#spend"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg></span><strong>Spend Overview</strong><span>Cost by supplier, type and month</span></a><a href="features.html#renewals"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v3" /><path d="M17 15.5v1.7l1 .625" /><path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935" /><path d="M3 9h9.873" /><path d="M8 2v3" /><circle cx="17" cy="17" r="5" /></svg></span><strong>Renewals</strong><span>What is due, and when</span></a><a href="renewal-risk-calendar.html"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg></span><strong>Renewal Calendar</strong><span>A free tool to try now</span></a></div></div>
+      <div class="grp"><div><h3>Cut what isn't needed</h3><p>For clients who want to save.</p></div><div class="tiles"><a href="stack-overlap-detector.html"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 15 2 2 4-4" /><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg></span><strong>Overlap Detector</strong><span>Two apps, one job</span></a><a href="features.html#report"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z" /><path d="M16 10h.01" /><path d="M2 8v1a2 2 0 0 0 2 2h1" /></svg></span><strong>Savings Log</strong><span>Proof of what you saved</span></a><a href="features.html#feedback"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg></span><strong>Surveys</strong><span>What staff think of their tools</span></a></div></div>
+      <div class="grp"><div><h3>Grow your service</h3><p>For firms that charge for this.</p></div><div class="tiles"><a href="advisory-calculator.html"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></svg></span><strong>Revenue Calculator</strong><span>What it could bring in</span></a><a href="advisor-tier-builder.html"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></svg></span><strong>Tier Builder</strong><span>Three packages to sell</span></a><a href="features.html?view=advisor#reporting"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><strong>Client Reports</strong><span>In your own branding</span></a></div></div>
+    </div>
+  </div></section>
+
+  <section class="end"><h2>First client review coming up?</h2><p>Go through it with someone from customer success beforehand.</p><a href="book-a-call.html">Book a call</a></section>
+</main>
+<footer class="rk-footer">
+  <div class="rk-foot">
+    <div>
+      <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+      <p>A demo customer success centre for a made-up software cost product, built for accountants, bookkeepers and the businesses they advise.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="start-here.html">Start Here</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="academy.html">Courses</a></li>
+        <li><a href="resources.html">Guides and templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do</h2>
+      <ul>
+        <li><a href="tools.html">Free tools</a></li>
+        <li><a href="book-a-call.html">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rk-legal">Demo project, 2026. Rochuk is not a real company. Product names mentioned belong to their owners.</div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+const WHO = {
+  practice: "Start with your own firm's software. It is the quickest way to learn how Rochuk works.",
+  clients: "Begin with one client whose books you know well. Add the others once you have done a full review.",
+  both: "Set up your own firm first, then add a client. You will know what to expect when they ask."
+};
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.getElementById('who').textContent = WHO[b.dataset.t];
+}));
+</script>
+</body>
+</html>

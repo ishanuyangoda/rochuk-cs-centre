@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Stack Diagnostic | Rochuk</title>
+<meta name="description" content="Six questions and a score for how software is managed.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:           #FFFFFF;
+    --bg-alt:       #F6F8F5;
+    --surface:      #FFFFFF;
+    --text:         #12261D;
+    --text-muted:   #46564E;
+    --text-faint:   #63736A;
+    --brand-dark:   #12261D;
+    --brand-deep:   #0B3D2E;
+    --brand-mid:    #14563F;
+    --brand-light:  #1B7A55;
+    --shimmer:      #6FB493;
+    --pink:         #1B7A55;
+    --pink-dim:     rgba(27,122,85,0.08);
+    --pink-border:  rgba(27,122,85,0.20);
+    --white:        #ffffff;
+    --border:       rgba(18,38,29,0.10);
+    --border-hi:    rgba(18,38,29,0.16);
+    --green:        #186A44;
+    --green-bg:     rgba(31,127,82,0.08);
+    --teal:         #2A7F7A;
+    --blue:         #2F6F8F;
+    --blue-bg:      rgba(47,111,143,0.08);
+    --amber:        #9A5200;
+    --red:          #B3261E;
+    --red-bg:       rgba(220,38,38,0.08);
+    --amber-bg:     rgba(217,119,6,0.08);
+    --radius:       16px;
+    --radius-sm:    10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #FFFFFF;
+    color: #12261D;
+    line-height: 1.75;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    font-size: 16px;
+  }
+
+  /* ── Nav ── */
+
+  /* ── Container ── */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 24px 72px;
+  }
+
+  /* ── Header ── */
+  .header {
+    text-align: center;
+    padding: 44px 0 36px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #14563F;
+    background: rgba(20,86,63,0.08);
+    border: 1px solid rgba(20,86,63,0.15);
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .header h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: clamp(26px, 4.5vw, 36px);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    color: #12261D;
+    margin-bottom: 12px;
+  }
+
+  .header p {
+    font-size: 1rem;
+    color: #46564E;
+    max-width: 440px;
+    margin: 0 auto;
+    line-height: 1.75;
+  }
+
+  /* ── Progress ── */
+  .progress-wrap {
+    margin: 28px 0;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #46564E;
+    margin-bottom: 8px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 2px;
+    background: rgba(18,38,29,0.10);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #14563F, #1B7A55);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── Question cards ── */
+  .question-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(18,38,29,0.10);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgba(18,38,29,0.06);
+    padding: 32px 28px;
+    display: none;
+    transition: all 0.2s ease;
+  }
+
+  .question-card.active { display: block; }
+
+  .question-card h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.025em;
+    color: #12261D;
+    line-height: 1.25;
+  }
+
+  .question-card .subtext {
+    font-size: 0.875rem;
+    color: #46564E;
+    margin-bottom: 24px;
+    line-height: 1.75;
+  }
+
+  /* ── Options ── */
+  .options { display: flex; flex-direction: column; gap: 8px; }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1.5px solid rgba(18,38,29,0.12);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 14px;
+    background: #FFFFFF;
+    color: #12261D;
+  }
+
+  .option:hover { border-color: rgba(20,86,63,0.35); background: rgba(20,86,63,0.03); }
+  .option.selected { border-color: #14563F; background: rgba(20,86,63,0.06); color: #12261D; }
+
+  .option .radio {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid rgba(18,38,29,0.20);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+  }
+
+  .option.selected .radio {
+    border-color: var(--brand-mid);
+    background: var(--brand-mid);
+  }
+
+  .option.selected .radio::after {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #FFFFFF;
+  }
+
+  /* ── Slider ── */
+  .slider-group { margin-top: 8px; }
+
+  .slider-group input[type="range"] {
+    width: 100%;
+    margin: 16px 0 10px;
+    accent-color: var(--brand-mid);
+    height: 4px;
+    cursor: pointer;
+  }
+
+  .slider-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #46564E;
+  }
+
+  .slider-value {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: #14563F;
+    text-align: center;
+    margin-bottom: 4px;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .slider-value span {
+    font-size: 16px;
+    font-weight: 400;
+    color: #46564E;
+    letter-spacing: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── Navigation buttons ── */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+  }
+
+  .btn {
+    padding: 11px 26px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%);
+    box-shadow: 0 2px 12px rgba(11,61,46,0.28);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #0F4A37 0%, #1B7A55 100%);
+    box-shadow: 0 4px 20px rgba(11,61,46,0.38);
+    transform: translateY(-1px);
+  }
+  .btn-primary:disabled { opacity: 0.3; cursor: not-allowed; transform: none; }
+
+  .btn-back {
+    background: none;
+    color: #46564E;
+    padding: 11px 0;
+    font-size: 13px;
+    box-shadow: none;
+  }
+
+  .btn-back:hover { color: #12261D; transform: none; }
+
+  /* ══════════════════════════════
+     RESULTS
+  ══════════════════════════════ */
+  .results-screen { display: none; }
+  .results-screen.active { display: block; }
+
+  /* Results header */
+  .results-header {
+    text-align: center;
+    padding: 8px 0 32px;
+  }
+
+  .grade-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #F6F8F5;
+    border: 1px solid rgba(18,38,29,0.10);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #46564E;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .grade-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .results-header h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(24px, 4vw, 32px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: #12261D;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .results-header p {
+    font-size: 14px;
+    color: #46564E;
+  }
+
+  /* Score card */
+  .score-card {
+    background: #FFFFFF;
+    border: 1px solid rgba(18,38,29,0.10);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgba(18,38,29,0.06);
+    padding: 40px 32px;
+    text-align: center;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .score-card::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(27,122,85,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .score-ring {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 24px;
+    position: relative;
+  }
+
+  .score-ring svg { transform: rotate(-90deg); }
+
+  .score-ring .score-number {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: #12261D;
+    letter-spacing: -0.025em;
+  }
+
+  .score-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    color: #12261D;
+    margin-bottom: 10px;
+    letter-spacing: -0.025em;
+  }
+
+  .score-summary {
+    font-size: 14px;
+    color: #46564E;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.75;
+  }
+
+  /* Section label */
+  .section-label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #14563F;
+    margin: 24px 0 10px;
+  }
+
+  /* Finding cards */
+  .finding {
+    background: #F6F8F5;
+    border: 1px solid rgba(18,38,29,0.10);
+    border-left: 3px solid #14563F;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgba(18,38,29,0.06);
+    padding: 20px 20px 20px 24px;
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .finding-accent {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    border-radius: 3px 0 0 3px;
+  }
+
+  .finding-accent.red  { background: var(--red); }
+  .finding-accent.amber { background: var(--amber); }
+  .finding-accent.green { background: var(--green); }
+
+  .finding-tag {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    padding: 3px 9px;
+    border-radius: 20px;
+    margin-bottom: 7px;
+  }
+
+  .finding-tag.red   { background: var(--red-bg);   color: var(--red); }
+  .finding-tag.amber { background: var(--amber-bg); color: var(--amber); }
+  .finding-tag.green { background: var(--green-bg); color: var(--green); }
+
+  .finding h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #12261D;
+    margin-bottom: 5px;
+  }
+
+  .finding p {
+    font-size: 0.875rem;
+    color: #46564E;
+    line-height: 1.75;
+  }
+
+  /* Cost block */
+  .cost-block {
+    background: #FFFFFF;
+    border: 1px solid rgba(18,38,29,0.10);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgba(18,38,29,0.06);
+    padding: 28px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .cost-icon {
+    width: 48px;
+    height: 48px;
+    background: #F6F8F5;
+    border: 1px solid rgba(18,38,29,0.10);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .cost-amount {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--green);
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .cost-label {
+    font-size: 13px;
+    color: #46564E;
+    line-height: 1.5;
+  }
+
+  /* Next steps */
+  .next-steps {
+    background: #FFFFFF;
+    border: 1px solid rgba(18,38,29,0.10);
+    border-radius: var(--radius);
+    box-shadow: 0 2px 12px rgba(18,38,29,0.06);
+    padding: 24px 28px;
+    margin-bottom: 8px;
+  }
+
+  .next-steps-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #12261D;
+    margin-bottom: 18px;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+
+  .step-item:last-child { margin-bottom: 0; }
+
+  .step-num {
+    width: 22px;
+    height: 22px;
+    background: rgba(20,86,63,0.08);
+    border: 1px solid rgba(20,86,63,0.30);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: #14563F;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-text {
+    font-size: 0.875rem;
+    color: #46564E;
+    line-height: 1.75;
+  }
+
+  .step-text strong { color: #12261D; font-weight: 600; }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: rgba(18,38,29,0.10);
+    margin: 28px 0;
+  }
+
+  /* CTA card */
+  .cta-card {
+    background: #F6F8F5;
+    border: 1px solid rgba(18,38,29,0.12);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-eyebrow {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: #14563F;
+    margin-bottom: 10px;
+  }
+
+  .cta-card h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #12261D;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  .cta-card > p {
+    color: #46564E;
+    font-size: 14px;
+    margin-bottom: 28px;
+    max-width: 380px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.75;
+  }
+
+  .email-row {
+    display: flex;
+    gap: 8px;
+    max-width: 420px;
+    margin: 0 auto 12px;
+  }
+
+  .email-row input {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid rgba(18,38,29,0.14);
+    background: #F6F8F5;
+    font-size: 14px;
+    outline: none;
+    color: #12261D;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s ease;
+  }
+
+  .email-row input::placeholder { color: #63736A; }
+  .email-row input:focus { border-color: rgba(20,86,63,0.50); outline: none; box-shadow: 0 0 0 3px rgba(20,86,63,0.10); background: #FFFFFF; }
+
+  .email-row .btn-cta {
+    background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%);
+    box-shadow: 0 2px 12px rgba(11,61,46,0.28);
+    color: white;
+    white-space: nowrap;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: var(--radius-sm);
+    border: none;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .email-row .btn-cta:hover {
+    background: linear-gradient(135deg, #0F4A37 0%, #1B7A55 100%);
+    box-shadow: 0 4px 20px rgba(11,61,46,0.38);
+    transform: translateY(-1px);
+  }
+
+  .cta-note {
+    color: #46564E;
+    font-size: 12px;
+  }
+
+  /* Success state */
+  .success-msg {
+    display: none;
+    padding: 20px 0;
+  }
+
+  .success-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--green-bg);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 14px;
+    font-size: 20px;
+    color: var(--green);
+  }
+
+  .success-msg h4 {
+    color: #12261D;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .success-msg p {
+    color: #46564E;
+    font-size: 14px;
+  }
+
+  .restart-link {
+    display: inline-block;
+    margin-top: 28px;
+    color: #46564E;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .restart-link:hover { color: #12261D; }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .container { padding: 24px 16px 56px; }
+    .header { padding: 32px 0 28px; }
+    .question-card { padding: 24px 20px; }
+    .score-card { padding: 32px 20px; }
+    .cost-block { flex-direction: column; gap: 12px; }
+    .email-row { flex-direction: column; }
+    .email-row .btn-cta { width: 100%; }
+    .cta-card { padding: 28px 20px; }
+  }
+
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="rk-demo">Demo site. Rochuk is a fictional company, and nothing you enter is sent anywhere.</div>
+<header class="rk-header">
+  <div class="rk-bar">
+    <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+    <button class="rk-menu" aria-label="Menu" aria-expanded="false"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    <nav class="rk-links" aria-label="Main">
+      <a href="start-here.html">Start Here</a>
+      <a href="features.html">Features</a>
+      <a href="academy.html">Learn</a>
+      <a href="resources.html">Resources</a>
+      <a href="tools.html" aria-current="page">Free Tools</a>
+      <a class="rk-cta" href="book-a-call.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="container">
+
+ <!-- Header -->
+  <div class="header" id="mainHeader">
+   <div class="eyebrow">Free tool · 2 minutes</div>
+   <h1>How well is this software stack being run?</h1>
+   <p>Six questions. You get a score, the likely weak spots and a rough savings figure.</p>
+ </div>
+
+ <!-- Progress -->
+  <div class="progress-wrap" id="progressWrap">
+   <div class="progress-meta">
+     <span id="stepLabel">Question 1 of 6</span>
+     <span id="pctLabel">0% complete</span>
+   </div>
+   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+ </div>
+
+ <!-- Q1 -->
+  <div class="question-card active" data-step="1">
+   <h2>How many apps does the business pay for?</h2>
+   <p class="subtext">Count them all: accounts, sales, projects, chat, design, storage.</p>
+   <div class="slider-group">
+     <div class="slider-value" id="appCountDisplay">25 <span>apps</span></div>
+     <input type="range" id="appCount" min="5" max="100" value="25" step="5">
+     <div class="slider-labels"><span>5</span><span>50</span><span>100+</span></div>
+   </div>
+   <div class="nav-row">
+     <div></div>
+     <button class="btn btn-primary" onclick="nextStep()">Next →</button>
+   </div>
+ </div>
+
+ <!-- Q2 -->
+  <div class="question-card" data-step="2">
+   <h2>What does it all cost each month?</h2>
+   <p class="subtext">A rough figure will do. Include anything that repeats.</p>
+   <div class="options">
+     <div class="option" onclick="selectOption(this,'spend','under2k')"><div class="radio"></div>Under $2,000 / month</div>
+     <div class="option" onclick="selectOption(this,'spend','2k-5k')"><div class="radio"></div>$2,000 – $5,000 / month</div>
+     <div class="option" onclick="selectOption(this,'spend','5k-15k')"><div class="radio"></div>$5,000 – $15,000 / month</div>
+     <div class="option" onclick="selectOption(this,'spend','15k-plus')"><div class="radio"></div>$15,000+ / month</div>
+   </div>
+   <div class="nav-row">
+     <button class="btn btn-back" onclick="prevStep()">← Back</button>
+     <button class="btn btn-primary" id="btn2" disabled onclick="nextStep()">Next →</button>
+   </div>
+ </div>
+
+ <!-- Q3 -->
+  <div class="question-card" data-step="3">
+   <h2>Who keeps track of subscriptions, and how?</h2>
+   <p class="subtext">Pick what happens in practice, not what is meant to happen.</p>
+   <div class="options">
+     <div class="option" onclick="selectOption(this,'tracking','not-tracked')"><div class="radio"></div>Nobody does, really</div>
+     <div class="option" onclick="selectOption(this,'tracking','spreadsheet')"><div class="radio"></div>There's a spreadsheet someone updates</div>
+     <div class="option" onclick="selectOption(this,'tracking','accounting')"><div class="radio"></div>We look in the accounts when we need to</div>
+     <div class="option" onclick="selectOption(this,'tracking','tool')"><div class="radio"></div>We have a tool for it</div>
+   </div>
+   <div class="nav-row">
+     <button class="btn btn-back" onclick="prevStep()">← Back</button>
+     <button class="btn btn-primary" id="btn3" disabled onclick="nextStep()">Next →</button>
+   </div>
+ </div>
+
+ <!-- Q4 -->
+  <div class="question-card" data-step="4">
+   <h2>Could you list the next renewals?</h2>
+   <p class="subtext">Take the next three months: dates and amounts.</p>
+   <div class="options">
+     <div class="option" onclick="selectOption(this,'renewals','no-idea')"><div class="radio"></div>No, we find out when the money leaves</div>
+     <div class="option" onclick="selectOption(this,'renewals','some')"><div class="radio"></div>The big ones, yes. The small ones, no</div>
+     <div class="option" onclick="selectOption(this,'renewals','mostly')"><div class="radio"></div>Most of them, but there are gaps</div>
+     <div class="option" onclick="selectOption(this,'renewals','yes')"><div class="radio"></div>Yes, all of them with dates and costs</div>
+   </div>
+   <div class="nav-row">
+     <button class="btn btn-back" onclick="prevStep()">← Back</button>
+     <button class="btn btn-primary" id="btn4" disabled onclick="nextStep()">Next →</button>
+   </div>
+ </div>
+
+ <!-- Q5 -->
+  <div class="question-card" data-step="5">
+   <h2>Do any apps double up?</h2>
+   <p class="subtext">Two chat apps, two project boards, two places to store files.</p>
+   <div class="options">
+     <div class="option" onclick="selectOption(this,'overlap','definitely')"><div class="radio"></div>Yes, and we know which ones</div>
+     <div class="option" onclick="selectOption(this,'overlap','probably')"><div class="radio"></div>Probably, but no one has looked</div>
+     <div class="option" onclick="selectOption(this,'overlap','unlikely')"><div class="radio"></div>Not much, we keep things lean</div>
+     <div class="option" onclick="selectOption(this,'overlap','no')"><div class="radio"></div>No, each one has its own job</div>
+   </div>
+   <div class="nav-row">
+     <button class="btn btn-back" onclick="prevStep()">← Back</button>
+     <button class="btn btn-primary" id="btn5" disabled onclick="nextStep()">Next →</button>
+   </div>
+ </div>
+
+ <!-- Q6 -->
+  <div class="question-card" data-step="6">
+   <h2>Who are you checking this for?</h2>
+   <p class="subtext">We'll word the next steps to suit.</p>
+   <div class="options">
+     <div class="option" onclick="selectOption(this,'role','advisor')"><div class="radio"></div>A client of mine</div>
+     <div class="option" onclick="selectOption(this,'role','founder')"><div class="radio"></div>My own business</div>
+     <div class="option" onclick="selectOption(this,'role','finance')"><div class="radio"></div>My company, and I look after the money</div>
+     <div class="option" onclick="selectOption(this,'role','it')"><div class="radio"></div>My company, and I look after the systems</div>
+   </div>
+   <div class="nav-row">
+     <button class="btn btn-back" onclick="prevStep()">← Back</button>
+     <button class="btn btn-primary" id="btn6" disabled onclick="showResults()">See my results →</button>
+   </div>
+ </div>
+
+ <!-- ══ RESULTS ══ -->
+  <div class="results-screen" id="resultsScreen">
+
+   <div class="results-header">
+     <div class="grade-badge">
+       <div class="grade-dot" id="gradeDot"></div>
+       <span id="gradeText">Stack Diagnostic</span>
+     </div>
+     <h1>Your stack report</h1>
+     <p>Here is what your answers point to.</p>
+   </div>
+
+   <!-- Score -->
+    <div class="score-card">
+     <div class="score-ring">
+       <svg width="130" height="130" viewBox="0 0 130 130">
+         <circle cx="65" cy="65" r="56" fill="none" stroke="#E3EBE5" stroke-width="8"/>
+         <circle id="scoreArc" cx="65" cy="65" r="56" fill="none" stroke-width="8" stroke-linecap="round"
+            stroke-dasharray="351.9" stroke-dashoffset="351.9"/>
+       </svg>
+       <div class="score-number" id="scoreNumber">0</div>
+     </div>
+     <div class="score-label" id="scoreLabel"></div>
+     <div class="score-summary" id="scoreSummary"></div>
+   </div>
+
+   <!-- Findings -->
+    <div class="section-label">What we found</div>
+   <div id="findingsContainer"></div>
+
+   <!-- Cost estimate -->
+    <div class="section-label">Estimated opportunity</div>
+   <div class="cost-block">
+     <div class="cost-icon"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg></div>
+     <div>
+       <div class="cost-amount" id="costAmount"></div>
+       <div class="cost-label" id="costLabel"></div>
+     </div>
+   </div>
+
+   <!-- Next steps -->
+    <div class="section-label">Where to focus first</div>
+   <div class="next-steps" id="nextStepsBlock"></div>
+
+   <div class="divider"></div>
+
+   <!-- CTA -->
+    <div class="cta-card">
+     <div class="cta-eyebrow">Rochuk</div>
+     <h3 id="ctaHeadline"></h3>
+     <p id="ctaSubtext"></p>
+     <div id="ctaForm">
+       <div class="email-row">
+         <input type="email" id="emailInput" placeholder="your@email.com" autocomplete="email">
+         <button class="btn-cta" onclick="submitEmail()">Try the form</button>
+       </div>
+       <div class="cta-note">This is a demo. Nothing you type is sent.</div>
+     </div>
+     <div class="success-msg" id="successMsg">
+       <div class="success-icon">✓</div>
+       <h4>Thanks for trying it.</h4>
+       <p>This is a demo, so nothing was sent or stored.</p>
+     </div>
+   </div>
+
+   <div style="text-align:center;">
+     <span class="restart-link" onclick="restart()">← Retake the diagnostic</span>
+   </div>
+
+ </div></div>
+
+<script>
+  let currentStep = 1;
+  const totalSteps = 6;
+  const answers = {};
+
+  const appSlider = document.getElementById('appCount');
+  const appDisplay = document.getElementById('appCountDisplay');
+
+  appSlider.addEventListener('input', () => {
+    const v = parseInt(appSlider.value);
+    appDisplay.innerHTML = v >= 100 ? '100+ <span>apps</span>' : v + ' <span>apps</span>';
+  });
+
+  function selectOption(el, key, value) {
+    const card = el.closest('.question-card');
+    card.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    answers[key] = value;
+    const btn = card.querySelector('.btn-primary');
+    if (btn) btn.disabled = false;
+  }
+
+  function updateProgress() {
+    const pct = Math.round(((currentStep - 1) / totalSteps) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('stepLabel').textContent = 'Question ' + currentStep + ' of ' + totalSteps;
+    document.getElementById('pctLabel').textContent = pct + '% complete';
+  }
+
+  function showStep(n) {
+    document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+    document.querySelector('[data-step="' + n + '"]').classList.add('active');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextStep() {
+    if (currentStep === 1) answers.appCount = parseInt(appSlider.value);
+    if (currentStep < totalSteps) { currentStep++; showStep(currentStep); }
+  }
+
+  function prevStep() {
+    if (currentStep > 1) { currentStep--; showStep(currentStep); }
+  }
+
+  function calcScore() {
+    let score = 100;
+    if (answers.appCount >= 60) score -= 20;
+    else if (answers.appCount >= 35) score -= 12;
+    else if (answers.appCount >= 20) score -= 6;
+    if (answers.spend === '15k-plus') score -= 10;
+    else if (answers.spend === '5k-15k') score -= 6;
+    else if (answers.spend === '2k-5k') score -= 3;
+    if (answers.tracking === 'not-tracked') score -= 25;
+    else if (answers.tracking === 'spreadsheet') score -= 15;
+    else if (answers.tracking === 'accounting') score -= 8;
+    if (answers.renewals === 'no-idea') score -= 20;
+    else if (answers.renewals === 'some') score -= 12;
+    else if (answers.renewals === 'mostly') score -= 5;
+    if (answers.overlap === 'definitely') score -= 18;
+    else if (answers.overlap === 'probably') score -= 12;
+    else if (answers.overlap === 'unlikely') score -= 3;
+    return Math.max(10, Math.min(100, score));
+  }
+
+  function getSpendMonthly() {
+    return { 'under2k': 1500, '2k-5k': 3500, '5k-15k': 10000, '15k-plus': 22000 }[answers.spend] || 3500;
+  }
+
+  function buildFindings(score) {
+    const f = [];
+    if (answers.tracking === 'not-tracked' || answers.tracking === 'spreadsheet') {
+      f.push({ severity: 'red', tag: 'High Risk', title: 'Nobody has a reliable list',
+        desc: answers.tracking === 'not-tracked'
+          ? 'With nobody keeping a list, small subscriptions pile up. Expect the real number to be higher than the guess.'
+          : 'A spreadsheet is only right on the day it is updated. New sign-ups and price rises slip past it.' });
+    } else if (answers.tracking === 'accounting') {
+      f.push({ severity: 'amber', tag: 'Opportunity', title: 'The answer is already in the books',
+        desc: 'The payments are already recorded in the books. They just need turning into a list someone looks at.' });
+    }
+    if (answers.renewals === 'no-idea' || answers.renewals === 'some') {
+      f.push({ severity: 'red', tag: 'High Risk', title: 'Renewals nobody is watching',
+        desc: answers.renewals === 'no-idea'
+          ? 'Subscriptions are renewing without anyone deciding they should. That is usually the easiest place to save money.'
+          : 'The small ones slip through, and they add up. Five forgotten apps at $60 a month come to $3,600 a year.' });
+    } else if (answers.renewals === 'mostly') {
+      f.push({ severity: 'amber', tag: 'Moderate Risk', title: 'Some renewals are missing',
+        desc: 'You know about most renewals. The ones missing from the list are the ones likely to catch you out.' });
+    }
+    if (answers.overlap === 'definitely' || answers.overlap === 'probably') {
+      f.push({ severity: answers.overlap === 'definitely' ? 'red' : 'amber',
+        tag: answers.overlap === 'definitely' ? 'High Risk' : 'Moderate Risk',
+        title: 'Apps that double up',
+        desc: answers.overlap === 'definitely'
+          ? 'You already know which apps double up, so you can act now. One spare app at $150 a month costs $1,800 a year.'
+          : 'It is worth an hour to check. Chat, project and file storage apps are the usual places to look.' });
+    }
+    if (answers.appCount >= 35) {
+      f.push({ severity: 'amber', tag: 'Complexity', title: 'That is a lot of apps',
+        desc: answers.appCount + ' apps is a lot to keep an eye on. Give each one an owner, or it will be nobody\'s job.' });
+    }
+    if (score >= 70) {
+      f.push({ severity: 'green', tag: 'Positive', title: 'The basics are in place',
+        desc: 'Someone is paying attention, which is half the work. Next, make it a regular habit with a date in the diary.' });
+    }
+    return f;
+  }
+
+  function buildNextSteps() {
+    const isAdvisor = answers.role === 'advisor';
+    if (isAdvisor) {
+      return [
+        { title: 'Build the list from the books', text: 'Use the client\'s supplier payments to list the software they pay for.' },
+        { title: 'Find the renewals due in the next 90 days', text: 'Put them on a calendar and decide on each one before it renews.' },
+        { title: 'Turn it into a short review', text: 'One page: what is wasted, what is at risk and what you would do first.' }
+      ];
+    }
+    return [
+      { title: 'Make the full list', text: 'Go through a year of supplier payments and write down each app, including the ones you forgot.' },
+      { title: 'Check the next 90 days', text: 'For each renewal, ask whether you would buy it again today.' },
+      { title: 'Cut the doubles', text: 'Where two apps do one job, pick the one people prefer and cancel the other.' }
+    ];
+  }
+
+  function showResults() {
+    const score = calcScore();
+    const monthly = getSpendMonthly();
+    const findings = buildFindings(score);
+    const steps = buildNextSteps();
+
+    document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+    document.getElementById('progressWrap').style.display = 'none';
+    document.getElementById('mainHeader').style.display = 'none';
+
+    // Grade badge
+    const gradeColor = score >= 70 ? '#3BB37F' : score >= 45 ? '#9A5200' : '#B3261E';
+    const gradeLabel = score >= 70 ? 'Moderate Risk' : score >= 45 ? 'Significant Risk' : 'High Risk';
+    document.getElementById('gradeDot').style.background = gradeColor;
+    document.getElementById('gradeText').textContent = gradeLabel;
+
+    // Score ring
+    const arc = document.getElementById('scoreArc');
+    const ringColor = score >= 70 ? '#A9DCC0' : score >= 45 ? '#9A5200' : '#B3261E';
+    arc.style.stroke = ringColor;
+    const offset = 351.9 - (score / 100) * 351.9;
+    setTimeout(() => {
+      arc.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1)';
+      arc.style.strokeDashoffset = offset;
+    }, 80);
+
+    const scoreEl = document.getElementById('scoreNumber');
+    let counter = 0;
+    const interval = setInterval(() => {
+      counter++;
+      scoreEl.textContent = counter;
+      if (counter >= score) clearInterval(interval);
+    }, 18);
+
+    // Labels
+    const labels = {
+      high: ['High Risk', 'Nobody is really in charge of this stack. Expect to find apps that are unused, doubled up or priced above what you agreed.'],
+      mid:  ['Significant Risk', 'Some parts are looked after and some are not. Costs are growing in the gaps.'],
+      low:  ['Moderate Risk', 'This is in fair shape, with a few gaps to close. A short review should find some savings.']
+    };
+    const lv = score >= 70 ? labels.low : score >= 45 ? labels.mid : labels.high;
+    document.getElementById('scoreLabel').textContent = lv[0];
+    document.getElementById('scoreSummary').textContent = lv[1];
+
+    // Findings
+    const container = document.getElementById('findingsContainer');
+    container.innerHTML = findings.map(f => `
+      <div class="finding">
+        <div class="finding-accent ${f.severity}"></div>
+        <div class="finding-tag ${f.severity}">${f.tag}</div>
+        <h3>${f.title}</h3>
+        <p>${f.desc}</p>
+      </div>`).join('');
+
+    // Cost
+    const wasteRate = score >= 70 ? 0.12 : score >= 45 ? 0.22 : 0.32;
+    const annualWaste = Math.round(monthly * 12 * wasteRate);
+    document.getElementById('costAmount').textContent = '$' + annualWaste.toLocaleString();
+    document.getElementById('costLabel').textContent = 'A rough yearly figure, worked out from your spend and your score. Treat it as a reason to look, not a promise.';
+
+    // Next steps
+    const nsBlock = document.getElementById('nextStepsBlock');
+    nsBlock.innerHTML = steps.map((s, i) => `
+      <div class="step-item">
+        <div class="step-num">${i + 1}</div>
+        <div class="step-text"><strong>${s.title}.</strong> ${s.text}</div>
+      </div>`).join('');
+
+    // CTA
+    if (answers.role === 'advisor') {
+      document.getElementById('ctaHeadline').textContent = 'Take this to your client';
+      document.getElementById('ctaSubtext').textContent = 'Rochuk is designed to build this from the client\'s books, so you can spend the meeting on decisions.';
+    } else {
+      document.getElementById('ctaHeadline').textContent = 'Now try it with real numbers';
+      document.getElementById('ctaSubtext').textContent = 'These are estimates. Rochuk is designed to work from your actual supplier payments.';
+    }
+
+    document.getElementById('resultsScreen').classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+
+
+  function submitEmail() {
+    const input = document.getElementById('emailInput');
+    if (!input.value.includes('@')) { input.style.borderColor = '#C2413A'; input.focus(); return; }
+    input.style.borderColor = '';
+    // Demo: nothing is sent or stored.
+    document.getElementById('ctaForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  function restart() {
+    currentStep = 1;
+    Object.keys(answers).forEach(k => delete answers[k]);
+    document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+    document.querySelectorAll('.btn-primary[id]').forEach(b => b.disabled = true);
+    appSlider.value = 25;
+    appDisplay.innerHTML = '25 <span>apps</span>';
+    document.getElementById('resultsScreen').classList.remove('active');
+    document.getElementById('progressWrap').style.display = '';
+    document.getElementById('mainHeader').style.display = '';
+    document.getElementById('ctaForm').style.display = '';
+    document.getElementById('successMsg').style.display = 'none';
+    const arc = document.getElementById('scoreArc');
+    arc.style.transition = 'none';
+    arc.style.strokeDashoffset = '351.9';
+    showStep(1);
+  }
+
+  updateProgress();
+</script>
+</main>
+<footer class="rk-footer">
+  <div class="rk-foot">
+    <div>
+      <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+      <p>A demo customer success centre for a made-up software cost product, built for accountants, bookkeepers and the businesses they advise.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="start-here.html">Start Here</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="academy.html">Courses</a></li>
+        <li><a href="resources.html">Guides and templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do</h2>
+      <ul>
+        <li><a href="tools.html">Free tools</a></li>
+        <li><a href="book-a-call.html">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rk-legal">Demo project, 2026. Rochuk is not a real company. Product names mentioned belong to their owners.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

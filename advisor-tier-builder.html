@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Tier Builder | Rochuk</title>
+<meta name="description" content="Build three service packages for your practice.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #FFFFFF;
+  --bg-alt: #F6F8F5;
+  --surface: #FFFFFF;
+  --text: #12261D;
+  --text-muted: #46564E;
+  --text-faint: #63736A;
+  --brand-dark: #12261D;
+  --brand-deep: #0B3D2E; --brand-mid: #14563F; --brand-light: #1B7A55;
+  --shimmer: #6FB493; --pink: #A9DCC0;
+  --pink-dim: rgba(111,180,147,0.10); --pink-border: rgba(111,180,147,0.22);
+  --white: #ffffff;
+  --border: rgba(18,38,29,0.10); --border-hi: rgba(18,38,29,0.16);
+  --green: #186A44; --green-bg: rgba(31,127,82,0.08);
+  --teal: #2A7F7A; --blue: #2F6F8F; --blue-bg: rgba(47,111,143,0.08);
+  --amber: #9A5200; --red: #B3261E; --radius: 16px; --radius-sm: 10px;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: #FFFFFF; color: #12261D; line-height: 1.75; min-height: 100vh; -webkit-font-smoothing: antialiased; font-size: 16px; }
+
+.tool-wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px 96px; }
+.tool-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #14563F; background: rgba(20,86,63,0.08); display: inline-block; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; }
+.tool-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(28px, 5vw, 40px); color: #12261D; line-height: 1.15; margin-bottom: 14px; letter-spacing: -0.025em; }
+.tool-intro { font-size: 1rem; color: #46564E; margin-bottom: 48px; max-width: 520px; line-height: 1.75; }
+
+.progress-bar-wrap { height: 3px; background: rgba(18,38,29,0.10); border-radius: 99px; margin-bottom: 40px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, #14563F, #1B7A55); border-radius: 99px; transition: width 0.4s ease; }
+
+.step { display: none; }
+.step.active { display: block; }
+
+.q-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(20px, 3vw, 26px); font-weight: 800; color: #12261D; margin-bottom: 28px; line-height: 1.25; letter-spacing: -0.025em; }
+.options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+.opt { display: flex; align-items: center; gap: 14px; background: #FFFFFF; border: 1px solid rgba(18,38,29,0.10); border-radius: var(--radius); box-shadow: 0 2px 16px rgba(18,38,29,0.06); padding: 16px 20px; cursor: pointer; transition: all 0.2s ease; user-select: none; }
+.opt:hover { border-color: rgba(20,86,63,0.25); box-shadow: 0 4px 24px rgba(18,38,29,0.10); transform: translateY(-2px); }
+.opt.selected { border-color: #14563F; background: rgba(20,86,63,0.06); }
+.opt-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(18,38,29,0.20); flex-shrink: 0; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; }
+.opt.selected .opt-radio { border-color: var(--brand-mid); background: var(--brand-mid); }
+.opt.selected .opt-radio::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #FFFFFF; }
+.opt-label { font-size: 15px; font-weight: 500; color: #12261D; }
+.opt.selected .opt-label { color: #12261D; }
+
+.btn-primary { background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%); box-shadow: 0 2px 12px rgba(11,61,46,0.30); color: white; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 15px; padding: 13px 28px; border-radius: 10px; border: none; cursor: pointer; transition: all 0.2s ease; }
+.btn-primary:hover { background: linear-gradient(135deg, #0F4A37 0%, #1B7A55 100%); box-shadow: 0 4px 20px rgba(11,61,46,0.38); transform: translateY(-1px); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.btn-ghost { background: transparent; color: #46564E; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; font-size: 15px; padding: 13px 20px; border-radius: 10px; border: 1.5px solid rgba(18,38,29,0.20); cursor: pointer; transition: all 0.2s ease; }
+.btn-ghost:hover { color: #12261D; border-color: rgba(18,38,29,0.30); }
+
+/* Results */
+#results { display: none; }
+.results-header { margin-bottom: 32px; }
+.results-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #14563F; margin-bottom: 10px; }
+.results-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(24px, 4vw, 34px); font-weight: 800; color: #12261D; line-height: 1.2; letter-spacing: -0.025em; }
+
+.tiers-grid { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+
+.tier-card { background: #FFFFFF; border: 1px solid rgba(18,38,29,0.10); border-radius: var(--radius); box-shadow: 0 2px 16px rgba(18,38,29,0.06); padding: 28px; position: relative; overflow: hidden; transition: all 0.2s ease; }
+.tier-card:hover { border-color: rgba(20,86,63,0.25); box-shadow: 0 4px 24px rgba(18,38,29,0.10); transform: translateY(-2px); }
+.tier-card.tier-featured { border-color: rgba(20,86,63,0.25); }
+.tier-card.tier-featured::before { content: 'Recommended'; position: absolute; top: 16px; right: 16px; background: rgba(20,86,63,0.08); border: 1px solid rgba(20,86,63,0.20); color: #14563F; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; }
+
+.tier-top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.tier-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; font-weight: 700; color: #12261D; letter-spacing: -0.025em; }
+.tier-cadence { font-size: 13px; color: #63736A; }
+.tier-positioning { font-size: 14px; color: #14563F; font-weight: 500; margin-bottom: 16px; }
+.tier-deliverables { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.tier-deliverables li { font-size: 14px; color: #12261D; display: flex; align-items: flex-start; gap: 8px; line-height: 1.75; }
+.tier-deliverables li::before { content: '→'; color: #63736A; flex-shrink: 0; }
+
+.context-card { background: #F6F8F5; border: 1px solid rgba(18,38,29,0.10); border-radius: var(--radius); box-shadow: 0 2px 16px rgba(18,38,29,0.06); padding: 24px; margin-bottom: 24px; }
+.context-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11px; font-weight: 700; color: #63736A; text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 12px; }
+.context-text { font-size: 14px; color: #12261D; line-height: 1.75; }
+
+/* Rochuk plan badge on tier cards */
+.plan-banner {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #F6F8F5; border: 1px solid rgba(18,38,29,0.10);
+  border-radius: 10px; padding: 11px 14px; margin-top: 20px;
+}
+.plan-banner-left { display: flex; flex-direction: column; gap: 2px; }
+.plan-banner-label { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; color: #63736A; }
+.plan-banner-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 600; color: #12261D; }
+.plan-banner-price { font-size: 13px; color: #46564E; }
+.plan-banner-price strong { color: #12261D; font-weight: 700; }
+.plan-banner-price .save-badge { background: rgba(31,127,82,0.08); color: #186A44; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 99px; margin-left: 6px; }
+.plan-banner-link {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 600; color: #14563F;
+  text-decoration: none; white-space: nowrap;
+  border: 1px solid rgba(20,86,63,0.25); border-radius: 6px;
+  padding: 5px 10px; transition: all 0.2s ease;
+}
+.plan-banner-link:hover { background: rgba(20,86,63,0.06); }
+
+.cta-card { background: #F6F8F5; border: 1px solid rgba(18,38,29,0.10); border-radius: var(--radius); padding: 32px; text-align: center; margin-top: 32px; }
+.cta-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 22px; font-weight: 800; color: #12261D; margin-bottom: 8px; letter-spacing: -0.025em; }
+.cta-card p { font-size: 14px; color: #46564E; margin-bottom: 24px; max-width: 380px; margin-left: auto; margin-right: auto; line-height: 1.75; }
+.email-row { display: flex; gap: 10px; max-width: 440px; margin: 0 auto 8px; }
+.email-row input { flex: 1; background: #F6F8F5; border: 1px solid rgba(18,38,29,0.14); border-radius: 10px; padding: 12px 16px; font-size: 14px; color: #12261D; font-family: 'DM Sans', sans-serif; outline: none; transition: all 0.2s ease; }
+.email-row input::placeholder { color: #63736A; }
+.email-row input:focus { border-color: rgba(20,86,63,0.50); box-shadow: 0 0 0 3px rgba(20,86,63,0.10); background: #FFFFFF; }
+.micro-text { font-size: 12px; color: #63736A; }
+.retake-link { display: block; text-align: center; margin-top: 20px; color: #14563F; font-size: 14px; text-decoration: underline; cursor: pointer; background: none; border: none; font-family: inherit; }
+
+@media (max-width: 600px) {
+  .email-row { flex-direction: column; }
+  .tier-card.tier-featured::before { position: static; display: inline-block; margin-bottom: 12px; }
+}
+
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="rk-demo">Demo site. Rochuk is a fictional company, and nothing you enter is sent anywhere.</div>
+<header class="rk-header">
+  <div class="rk-bar">
+    <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+    <button class="rk-menu" aria-label="Menu" aria-expanded="false"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    <nav class="rk-links" aria-label="Main">
+      <a href="start-here.html">Start Here</a>
+      <a href="features.html">Features</a>
+      <a href="academy.html">Learn</a>
+      <a href="resources.html">Resources</a>
+      <a href="tools.html" aria-current="page">Free Tools</a>
+      <a class="rk-cta" href="book-a-call.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="tool-wrap">
+ <div id="quiz">
+   <div class="tool-label">Service Tier Builder · 5 Questions</div>
+   <h1 class="tool-title">What would you sell, and to whom?</h1>
+   <p class="tool-intro">Five questions about your practice. You get three service packages to edit and use.</p>
+
+   <div class="progress-bar-wrap">
+     <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+   </div>
+
+   <!-- Q1 -->
+    <div class="step active" id="step-0">
+     <div class="q-title">What kind of practice do you run?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Accountant or bookkeeper</span><input type="radio" name="q0" value="accountant" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Technology consultant or advisor</span><input type="radio" name="q0" value="tech" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Managed service provider (MSP)</span><input type="radio" name="q0" value="msp" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Business or operations consultant</span><input type="radio" name="q0" value="consultant" hidden></label>
+     </div>
+     <div class="nav-btns"><button class="btn-primary" onclick="next(0)" id="btn-0" disabled>Next →</button></div>
+   </div>
+
+   <!-- Q2 -->
+    <div class="step" id="step-1">
+     <div class="q-title">How many clients do you have today?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Fewer than 10</span><input type="radio" name="q1" value="small" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">10–30 clients</span><input type="radio" name="q1" value="mid" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">30–60 clients</span><input type="radio" name="q1" value="large" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">60+ clients</span><input type="radio" name="q1" value="xlarge" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(1)">← Back</button>
+       <button class="btn-primary" onclick="next(1)" id="btn-1" disabled>Next →</button>
+     </div>
+   </div>
+
+   <!-- Q3 -->
+    <div class="step" id="step-2">
+     <div class="q-title">Do you already give advice on software?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Yes, as a paid service</span><input type="radio" name="q2" value="yes" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Now and then, when clients ask</span><input type="radio" name="q2" value="informal" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">No, this would be new</span><input type="radio" name="q2" value="no" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(2)">← Back</button>
+       <button class="btn-primary" onclick="next(2)" id="btn-2" disabled>Next →</button>
+     </div>
+   </div>
+
+   <!-- Q4 -->
+    <div class="step" id="step-3">
+     <div class="q-title">How much time could you give each client in a month?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Under half an hour</span><input type="radio" name="q3" value="low" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">30 to 60 minutes</span><input type="radio" name="q3" value="mid" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">One to two hours</span><input type="radio" name="q3" value="high" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Over two hours</span><input type="radio" name="q3" value="vhigh" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(3)">← Back</button>
+       <button class="btn-primary" onclick="next(3)" id="btn-3" disabled>Next →</button>
+     </div>
+   </div>
+
+   <!-- Q5 -->
+    <div class="step" id="step-4">
+     <div class="q-title">What do you most want from this?</div>
+     <div class="options">
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">A new source of income</span><input type="radio" name="q4" value="revenue" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Clients who stay longer</span><input type="radio" name="q4" value="retention" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">Something other advisors don't offer</span><input type="radio" name="q4" value="differentiation" hidden></label>
+       <label class="opt"><span class="opt-radio"></span><span class="opt-label">All of these</span><input type="radio" name="q4" value="all" hidden></label>
+     </div>
+     <div class="nav-btns">
+       <button class="btn-ghost" onclick="back(4)">← Back</button>
+       <button class="btn-primary" onclick="showResults()" id="btn-4" disabled>Build my service tiers →</button>
+     </div>
+   </div>
+ </div>
+
+ <!-- RESULTS -->
+  <div id="results">
+   <div class="results-header">
+     <div class="results-label">Your advisory service model</div>
+     <div class="results-title" id="resultsTitle"></div>
+   </div>
+
+   <div class="tiers-grid" id="tiersGrid"></div>
+   <div class="context-card" id="contextCard"></div>
+
+   <div class="cta-card">
+     <h3>See what sits behind these packages.</h3>
+     <p>Rochuk is designed to supply the raw material: the app list, the renewal dates and the client report.</p>
+     <div class="email-row">
+       <input type="email" id="emailInput" placeholder="your@email.com">
+       <button class="btn-primary" onclick="submitEmail()">Try the form</button>
+     </div>
+     <p class="micro-text">This is a demo. Nothing you type is sent.</p>
+   </div>
+
+   <button class="retake-link" onclick="retake()">← Start over</button>
+ </div></div>
+
+<script>
+let answers = {};
+let currentStep = 0;
+const totalSteps = 5;
+
+document.querySelectorAll('.opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    const radio = opt.querySelector('input[type="radio"]');
+    const name = radio.name;
+    const idx = parseInt(name.replace('q', ''));
+    document.querySelectorAll(`[name="${name}"]`).forEach(r => r.closest('.opt').classList.remove('selected'));
+    opt.classList.add('selected');
+    radio.checked = true;
+    answers[name] = radio.value;
+    const btn = document.getElementById(`btn-${idx}`);
+    if (btn) btn.disabled = false;
+  });
+});
+
+function updateProgress() {
+  document.getElementById('progressFill').style.width = ((currentStep / totalSteps) * 100) + '%';
+}
+function next(idx) {
+  if (!answers[`q${idx}`]) return;
+  document.getElementById(`step-${idx}`).classList.remove('active');
+  currentStep = idx + 1;
+  document.getElementById(`step-${currentStep}`).classList.add('active');
+  updateProgress();
+}
+function back(idx) {
+  document.getElementById(`step-${idx}`).classList.remove('active');
+  currentStep = idx - 1;
+  document.getElementById(`step-${currentStep}`).classList.add('active');
+  updateProgress();
+}
+
+function showResults() {
+  if (!answers.q4) return;
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+
+  const practiceType = answers.q0;
+  const clientCount = answers.q1;
+  const currentAdvisory = answers.q2;
+  const time = answers.q3;
+  const goal = answers.q4;
+
+  // Title personalisation
+  const practiceNames = { accountant: 'accounting practice', tech: 'tech advisory practice', msp: 'MSP', consultant: 'consultancy' };
+  document.getElementById('resultsTitle').textContent = `Three packages for your ${practiceNames[practiceType]}.`;
+
+  // Example plans, one per package
+  const plans = [
+    { name: 'Starter', price: '<strong>Free</strong>', desc: 'One workspace' },
+    { name: 'Team', price: '<strong>$40</strong> a month, or $400 a year', save: 'Save $80' },
+    { name: 'Practice', price: '<strong>$120</strong> a month, or $1,200 a year', save: 'Save $240' }
+  ];
+
+  // Tier definitions based on inputs
+  const tiers = buildTiers(practiceType, time, goal, clientCount, currentAdvisory);
+  document.getElementById('tiersGrid').innerHTML = tiers.map((t, i) => {
+    const plan = plans[i];
+    const priceHtml = plan.price + (plan.save ? ` <span class="save-badge">${plan.save}</span>` : '');
+    return `<div class="tier-card ${i === 1 ? 'tier-featured' : ''}">
+      <div class="tier-top">
+        <span class="tier-name">${t.name}</span>
+        <span class="tier-cadence">${t.cadence}</span>
+      </div>
+      <div class="tier-positioning">${t.positioning}</div>
+      <ul class="tier-deliverables">${t.deliverables.map(d => `<li>${d}</li>`).join('')}</ul>
+      <div class="plan-banner">
+        <div class="plan-banner-left">
+          <span class="plan-banner-label">Example Rochuk plan</span>
+          <span class="plan-banner-name">${plan.name}</span>
+          <span class="plan-banner-price">${priceHtml}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // Context
+  const contextMessages = {
+    no: 'You have a clean start. Offer the first package to three clients you know well, learn how long it takes, then set your price.',
+    informal: 'You are doing some of this already. Write down what is included, put a price on it and tell clients it exists.',
+    yes: 'You have a service that works. Move the clients who ask for the most into the top package, and keep the rest simple.'
+  };
+  document.getElementById('contextCard').innerHTML = `
+    <div class="context-title">Where to start</div>
+    <div class="context-text">${contextMessages[currentAdvisory]}</div>
+  `;
+}
+
+function buildTiers(type, time, goal, clientCount, existing) {
+  const isAccountant = type === 'accountant';
+  const isMSP = type === 'msp';
+  const isHighTime = time === 'high' || time === 'vhigh';
+
+  return [
+    {
+      name: 'First Look',
+      cadence: 'Annual or one-off',
+      positioning: 'A first look, at a fixed price.',
+      deliverables: [
+        'A list of the software in the client\'s books',
+        'Costs by supplier and type',
+        'Renewals due in the next 90 days',
+        isAccountant ? 'Software costs checked against budget' : 'Apps bought without anyone\'s approval',
+        'A written summary, one or two pages'
+      ]
+    },
+    {
+      name: 'Check-up',
+      cadence: 'Quarterly reviews',
+      positioning: 'Regular check-ups, so costs stay down.',
+      deliverables: [
+        'All of the first package',
+        'A review each quarter',
+        'Paid seats compared with used seats',
+        'Reminders two months before a renewal',
+        isMSP ? 'Where to combine suppliers' : 'A note on apps that do the same job',
+        'A client summary with actions and owners',
+        isHighTime ? 'A 30-minute call each quarter' : 'Written recommendations'
+      ]
+    },
+    {
+      name: 'Software Lead',
+      cadence: 'Monthly, plus a longer quarterly session',
+      positioning: 'You act as the client\'s software lead.',
+      deliverables: [
+        'All of the second package',
+        'A short monthly update on apps and costs',
+        'A plan for the next three to six months',
+        'Help with supplier negotiations',
+        'Comparison with similar clients',
+        isAccountant ? 'Tied into the yearly accounts and budget' : 'Tied into the client\'s technology plans',
+        'A call each month',
+        'A running total of money saved'
+      ]
+    }
+  ];
+}
+
+function submitEmail() {
+  const input = document.getElementById('emailInput');
+  if (!input.value.includes('@')) { input.style.borderColor = 'var(--red)'; input.focus(); return; }
+  // Demo: nothing is sent or stored.
+  input.value = '';
+  demoNote('This is a demo, so nothing was sent or stored.');
+}
+
+function retake() {
+  answers = {}; currentStep = 0;
+  document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.btn-primary[id^="btn-"]').forEach(b => b.disabled = true);
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  document.getElementById('step-0').classList.add('active');
+  for (let i = 1; i < totalSteps; i++) document.getElementById(`step-${i}`).classList.remove('active');
+  updateProgress();
+}
+</script>
+</main>
+<footer class="rk-footer">
+  <div class="rk-foot">
+    <div>
+      <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+      <p>A demo customer success centre for a made-up software cost product, built for accountants, bookkeepers and the businesses they advise.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="start-here.html">Start Here</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="academy.html">Courses</a></li>
+        <li><a href="resources.html">Guides and templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do</h2>
+      <ul>
+        <li><a href="tools.html">Free tools</a></li>
+        <li><a href="book-a-call.html">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rk-legal">Demo project, 2026. Rochuk is not a real company. Product names mentioned belong to their owners.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

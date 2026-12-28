@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advisory Revenue Calculator | Rochuk</title>
+<meta name="description" content="Estimate what a software review service could earn.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #FFFFFF;
+  --bg-alt:       #F6F8F5;
+  --surface:      #FFFFFF;
+  --text:         #12261D;
+  --text-muted:   #46564E;
+  --text-faint:   #63736A;
+  --brand-dark:   #12261D;
+  --brand-deep:   #0B3D2E;
+  --brand-mid:    #14563F;
+  --brand-light:  #1B7A55;
+  --shimmer:      #6FB493;
+  --pink:         #1B7A55;
+  --pink-dim:     rgba(27,122,85,0.08);
+  --pink-border:  rgba(27,122,85,0.20);
+  --white:        #ffffff;
+  --border:       rgba(18,38,29,0.10);
+  --border-hi:    rgba(18,38,29,0.16);
+  --green:        #186A44;
+  --green-bg:     rgba(31,127,82,0.08);
+  --teal:         #2A7F7A;
+  --blue:         #2F6F8F;
+  --blue-bg:      rgba(47,111,143,0.08);
+  --amber:        #9A5200;
+  --red:          #B3261E;
+  --radius:       16px;
+  --radius-sm:    10px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #FFFFFF;
+  color: #12261D;
+  line-height: 1.75;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 48px 0 40px;
+}
+
+.logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  color: #12261D;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #14563F;
+  background: rgba(20,86,63,0.08);
+  border: 1px solid rgba(20,86,63,0.15);
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(28px, 5vw, 44px);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  color: #12261D;
+  margin-bottom: 14px;
+}
+
+.header h1 em {
+  font-style: italic;
+  font-weight: 800;
+  color: #14563F;
+}
+
+.header p {
+  font-size: 1rem;
+  color: #46564E;
+  max-width: 460px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+/* Calculator card */
+.calc-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(18,38,29,0.06);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.calc-body { padding: 32px 28px; }
+
+/* Input group */
+.input-group {
+  margin-bottom: 32px;
+}
+.input-group:last-child { margin-bottom: 0; }
+
+.input-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #12261D;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.input-hint {
+  font-size: 0.875rem;
+  color: #46564E;
+  margin-bottom: 14px;
+}
+
+/* Slider */
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--brand-mid);
+  height: 6px;
+  cursor: pointer;
+}
+
+.slider-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #14563F;
+  min-width: 52px;
+  text-align: right;
+  line-height: 1;
+}
+
+/* Toggle chips */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.chip {
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(18,38,29,0.12);
+  background: #FFFFFF;
+  color: #12261D;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chip:hover { border-color: rgba(20,86,63,0.35); background: rgba(20,86,63,0.03); }
+.chip.active { border-color: #14563F; background: rgba(20,86,63,0.06); color: #12261D; }
+
+/* Divider */
+.divider {
+  height: 1px;
+  background: rgba(18,38,29,0.10);
+  margin: 28px 0;
+}
+
+/* Results panel */
+.results-panel {
+  background: #F6F8F5;
+  border-top: none;
+  padding: 28px;
+  display: none;
+}
+.results-panel.visible { display: block; }
+
+.results-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #14563F;
+  margin-bottom: 20px;
+}
+
+.result-rows { display: flex; flex-direction: column; gap: 14px; }
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(18,38,29,0.08);
+}
+.result-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+.result-row-label { font-size: 14px; color: #46564E; }
+
+.result-row-val {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #12261D;
+  letter-spacing: -0.025em;
+}
+
+.result-row-val.highlight { color: #14563F; }
+.result-row-val.green { color: var(--green); }
+
+/* Main result */
+.main-result {
+  background: #FFFFFF;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(18,38,29,0.06);
+  padding: 28px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.main-result-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #46564E;
+  margin-bottom: 10px;
+}
+
+.main-result-amount {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(44px, 8vw, 64px);
+  font-weight: 900;
+  color: var(--green);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.main-result-sub {
+  font-size: 14px;
+  color: #46564E;
+}
+
+/* Breakdown card */
+.breakdown {
+  background: #FFFFFF;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(18,38,29,0.06);
+  padding: 24px 28px;
+  margin-bottom: 16px;
+}
+
+.breakdown-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #12261D;
+  margin-bottom: 16px;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(18,38,29,0.08);
+}
+.breakdown-row:last-child { border-bottom: none; }
+
+.breakdown-row span:first-child { color: #46564E; }
+.breakdown-row span:last-child { color: #12261D; font-weight: 600; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+/* Context note */
+.context-note {
+  background: rgba(20,86,63,0.06);
+  border: 1px solid rgba(20,86,63,0.20);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+
+.context-note p {
+  font-size: 14px;
+  color: #12261D;
+  line-height: 1.75;
+}
+
+.context-note p + p { margin-top: 8px; }
+
+/* CTA */
+.cta-block {
+  background: #F6F8F5;
+  border: 1px solid rgba(18,38,29,0.12);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  text-align: center;
+}
+
+.cta-block h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: #12261D;
+  margin-bottom: 10px;
+  letter-spacing: -0.025em;
+}
+
+.cta-block p {
+  font-size: 15px;
+  color: #46564E;
+  margin-bottom: 24px;
+  line-height: 1.75;
+}
+
+.email-row {
+  display: flex;
+  gap: 8px;
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.email-row input {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(18,38,29,0.14);
+  background: #F6F8F5;
+  color: #12261D;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.email-row input:focus { border-color: rgba(20,86,63,0.50); box-shadow: 0 0 0 3px rgba(20,86,63,0.10); background: #FFFFFF; }
+.email-row input::placeholder { color: #63736A; }
+
+.btn {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%);
+  box-shadow: 0 2px 12px rgba(11,61,46,0.28);
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+.btn:hover {
+  background: linear-gradient(135deg, #0F4A37 0%, #1B7A55 100%);
+  box-shadow: 0 4px 20px rgba(11,61,46,0.38);
+  transform: translateY(-1px);
+}
+
+.cta-note {
+  font-size: 12px;
+  color: #46564E;
+  margin-top: 12px;
+}
+
+.success-msg {
+  color: var(--green);
+  font-size: 15px;
+  font-weight: 600;
+  display: none;
+  padding: 12px 0;
+}
+
+.secondary-cta {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: none;
+}
+
+.secondary-cta a {
+  font-size: 14px;
+  color: #46564E;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.secondary-cta a:hover { color: #12261D; }
+
+.restart-link {
+  display: inline-block;
+  margin-top: 24px;
+  font-size: 13px;
+  color: #46564E;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.restart-link:hover { color: #12261D; }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .container { padding: 24px 16px 48px; }
+  .calc-body { padding: 24px 20px; }
+  .email-row { flex-direction: column; }
+  .email-row .btn { width: 100%; }
+  .cta-block { padding: 28px 20px; }
+  .breakdown { padding: 20px; }
+}
+
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+@media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; } }
+@media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="rk-demo">Demo site. Rochuk is a fictional company, and nothing you enter is sent anywhere.</div>
+<header class="rk-header">
+  <div class="rk-bar">
+    <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+    <button class="rk-menu" aria-label="Menu" aria-expanded="false"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    <nav class="rk-links" aria-label="Main">
+      <a href="start-here.html">Start Here</a>
+      <a href="features.html">Features</a>
+      <a href="academy.html">Learn</a>
+      <a href="resources.html">Resources</a>
+      <a href="tools.html" aria-current="page">Free Tools</a>
+      <a class="rk-cta" href="book-a-call.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="container">
+
+ <div class="header">
+   <a href="index.html" class="logo" style="display:none;">Rochuk</a>
+   <div class="eyebrow">For advisors</div>
+   <h1>What could software reviews <em>be worth</em> to your practice?</h1>
+   <p>Move the sliders and pick a fee. The estimate uses your own client numbers.</p>
+ </div>
+
+ <!-- Calculator -->
+  <div class="calc-card">
+   <div class="calc-body">
+
+     <!-- Input 1: Client count -->
+      <div class="input-group">
+       <div class="input-label">
+          How many clients do you look after?
+        </div>
+       <div class="input-hint">Count anyone you speak to regularly, whatever the work is.</div>
+       <div class="slider-row">
+         <input type="range" id="clientCount" min="3" max="80" value="20" step="1" oninput="update()">
+         <div class="slider-val" id="clientCountVal">20</div>
+       </div>
+     </div>
+
+     <div class="divider"></div>
+
+     <!-- Input 2: Client size -->
+      <div class="input-group">
+       <div class="input-label">Typical client size</div>
+       <div class="input-hint">For context only. Bigger teams usually have more software to review.</div>
+       <div class="chip-group" id="clientSizeGroup">
+         <button class="chip" data-val="micro" onclick="selectChip('clientSize', this)">1–10 employees</button>
+         <button class="chip active" data-val="small" onclick="selectChip('clientSize', this)">10–50 employees</button>
+         <button class="chip" data-val="medium" onclick="selectChip('clientSize', this)">50–200 employees</button>
+         <button class="chip" data-val="large" onclick="selectChip('clientSize', this)">200+ employees</button>
+       </div>
+     </div>
+
+     <div class="divider"></div>
+
+     <!-- Input 3: Fee model -->
+      <div class="input-group">
+       <div class="input-label">How would you like to charge?</div>
+       <div class="input-hint">Choose the closest match. Nothing here is final.</div>
+       <div class="chip-group" id="feeModelGroup">
+         <button class="chip active" data-val="annual-review" onclick="selectChip('feeModel', this)">Annual review ($500–$1,500)</button>
+         <button class="chip" data-val="quarterly" onclick="selectChip('feeModel', this)">Quarterly retainer ($300–$600/qtr)</button>
+         <button class="chip" data-val="monthly" onclick="selectChip('feeModel', this)">Monthly retainer ($150–$350/mo)</button>
+         <button class="chip" data-val="project" onclick="selectChip('feeModel', this)">One-off project ($1,000–$3,000)</button>
+       </div>
+     </div>
+
+     <div class="divider"></div>
+
+     <!-- Input 4: Uptake -->
+      <div class="input-group">
+       <div class="input-label">
+          How many of them would say yes?
+        </div>
+       <div class="input-hint">Go low if you're not sure. You can always move it up.</div>
+       <div class="slider-row">
+         <input type="range" id="uptake" min="10" max="80" value="30" step="5" oninput="update()">
+         <div class="slider-val" id="uptakeVal">30<span style="font-size:16px;font-weight:400;color:var(--muted)">%</span></div>
+       </div>
+     </div>
+
+   </div>
+
+   <!-- Live results panel -->
+    <div class="results-panel visible" id="resultsPanel">
+     <div class="results-label">Live estimate</div>
+     <div class="result-rows">
+       <div class="result-row">
+         <span class="result-row-label">Clients likely to engage</span>
+         <span class="result-row-val highlight" id="eligibleClients">—</span>
+       </div>
+       <div class="result-row">
+         <span class="result-row-label">Fee per client (midpoint)</span>
+         <span class="result-row-val" id="feePerClient">—</span>
+       </div>
+       <div class="result-row">
+         <span class="result-row-label">Estimated annual revenue</span>
+         <span class="result-row-val green" id="annualRevenue">—</span>
+       </div>
+     </div>
+   </div>
+ </div>
+
+ <!-- Full results (shown after a moment) -->
+  <div id="fullResults" style="display:none">
+
+   <div class="main-result">
+     <div class="main-result-label">What the service could bring in each year</div>
+     <div class="main-result-amount" id="bigNumber">—</div>
+     <div class="main-result-sub" id="bigNumberSub">Based on your inputs</div>
+   </div>
+
+   <div class="breakdown">
+     <div class="breakdown-title">How this is calculated</div>
+     <div class="breakdown-row">
+       <span>Active clients</span>
+       <span id="bClients">—</span>
+     </div>
+     <div class="breakdown-row">
+       <span>Estimated uptake</span>
+       <span id="bUptake">—</span>
+     </div>
+     <div class="breakdown-row">
+       <span>Clients engaging</span>
+       <span id="bEngaging">—</span>
+     </div>
+     <div class="breakdown-row">
+       <span>Fee model</span>
+       <span id="bFeeModel">—</span>
+     </div>
+     <div class="breakdown-row">
+       <span>Fee per client / year</span>
+       <span id="bFeeAnnual">—</span>
+     </div>
+     <div class="breakdown-row" style="border-top: 1px solid rgba(111,180,147,0.2); margin-top: 4px; padding-top: 14px;">
+       <span style="color: var(--text); font-weight: 600;">Annual revenue estimate</span>
+       <span id="bTotal" style="color: var(--green);">—</span>
+     </div>
+   </div>
+
+   <div class="context-note">
+     <p id="contextText">—</p>
+     <p>This is simple arithmetic: clients who say yes, multiplied by the middle of the fee range. The fee ranges are example figures, so swap in your own before you rely on the answer.</p>
+   </div>
+
+   <div class="cta-block">
+     <h3 id="ctaH">—</h3>
+     <p id="ctaP">—</p>
+     <div id="ctaForm">
+       <div class="email-row">
+         <input type="email" id="emailInput" placeholder="you@firm.com">
+         <button class="btn" onclick="submitEmail()">Try the form</button>
+       </div>
+       <div class="cta-note">In a real version, this would email you the estimate.</div>
+     </div>
+     <div class="success-msg" id="successMsg">✓ This is a demo, so nothing was sent or stored.</div>
+     <div class="secondary-cta">
+       <a href="index.html">Or see the sessions on offer →</a>
+     </div>
+   </div>
+
+   <div style="text-align:center">
+     <span class="restart-link" onclick="resetCalc()">Reset the calculator</span>
+   </div>
+
+ </div>
+</div>
+
+<script>
+  const state = {
+    clientSize: 'small',
+    feeModel: 'annual-review',
+  };
+
+  const sizeApps = { micro: 8, small: 22, medium: 45, large: 80 };
+
+  const feeModels = {
+    'annual-review':  { label: 'Annual review',         annualFee: 1000, min: 500,   max: 1500  },
+    'quarterly':      { label: 'Quarterly retainer',     annualFee: 1600, min: 1200,  max: 2400  },
+    'monthly':        { label: 'Monthly retainer',       annualFee: 3000, min: 1800,  max: 4200  },
+    'project':        { label: 'One-off project',        annualFee: 1800, min: 1000,  max: 3000  },
+  };
+
+  let fullResultsShown = false;
+  let revealTimer = null;
+
+  function fmt(n) {
+    return '$' + Math.round(n).toLocaleString();
+  }
+
+  function selectChip(key, el) {
+    const group = el.closest('.chip-group');
+    group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    state[key] = el.dataset.val;
+    update();
+  }
+
+  function update() {
+    const clients = parseInt(document.getElementById('clientCount').value);
+    const uptakePct = parseInt(document.getElementById('uptake').value);
+
+    document.getElementById('clientCountVal').textContent = clients;
+    document.getElementById('uptakeVal').innerHTML = uptakePct + '<span style="font-size:16px;font-weight:400;color:var(--muted)">%</span>';
+
+    const fm = feeModels[state.feeModel];
+    const eligible = Math.round(clients * uptakePct / 100);
+    const annualRevenue = eligible * fm.annualFee;
+
+    // Live panel
+    document.getElementById('eligibleClients').textContent = eligible;
+    document.getElementById('feePerClient').textContent = fmt(fm.annualFee) + '/yr';
+    document.getElementById('annualRevenue').textContent = fmt(annualRevenue);
+
+    // Full results
+    if (fullResultsShown) renderFull(clients, uptakePct, eligible, annualRevenue, fm);
+
+    // Reveal full results after first meaningful interaction
+    clearTimeout(revealTimer);
+    revealTimer = setTimeout(() => {
+      if (!fullResultsShown) {
+        fullResultsShown = true;
+        document.getElementById('fullResults').style.display = 'block';
+        document.getElementById('fullResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      renderFull(clients, uptakePct, eligible, annualRevenue, fm);
+    }, 800);
+  }
+
+  function renderFull(clients, uptakePct, eligible, annualRevenue, fm) {
+    document.getElementById('bigNumber').textContent = fmt(annualRevenue);
+    document.getElementById('bigNumberSub').textContent =
+      eligible + ' clients × ' + fmt(fm.annualFee) + '/yr';
+
+    // Breakdown
+    document.getElementById('bClients').textContent = clients;
+    document.getElementById('bUptake').textContent = uptakePct + '%';
+    document.getElementById('bEngaging').textContent = eligible + ' clients';
+    document.getElementById('bFeeModel').textContent = fm.label;
+    document.getElementById('bFeeAnnual').textContent = fmt(fm.annualFee);
+    document.getElementById('bTotal').textContent = fmt(annualRevenue);
+
+    // Context note
+    const ctxEl = document.getElementById('contextText');
+    if (annualRevenue >= 60000) {
+      ctxEl.textContent = 'At ' + eligible + ' clients on board, this could stand as a service of its own, with its own plan and someone responsible for it.';
+    } else if (annualRevenue >= 20000) {
+      ctxEl.textContent = 'At ' + eligible + ' clients engaging, ' + fmt(annualRevenue) + ' is a useful addition, especially if you already answer software questions without charging for them.';
+    } else {
+      ctxEl.textContent = 'Even a cautious guess adds ' + fmt(annualRevenue) + ' a year. The first few clients take the longest. After that, you are repeating a process.';
+    }
+
+    // CTA
+    const ctaH = document.getElementById('ctaH');
+    const ctaP = document.getElementById('ctaP');
+    if (eligible <= 3) {
+      ctaH.textContent = 'Begin with two or three clients.';
+      ctaP.textContent = 'A small trial will tell you how long the work takes and what clients will pay for it.';
+    } else if (annualRevenue >= 40000) {
+      ctaH.textContent = 'Treat this as a proper service.';
+      ctaP.textContent = fmt(annualRevenue) + ' a year is enough to justify a written offer, a fixed price and a set process.';
+    } else {
+      ctaH.textContent = 'Work out what you would deliver.';
+      ctaP.textContent = 'Try the Service Tier Builder next. It turns a number like this into three packages.';
+    }
+  }
+
+
+
+  function submitEmail() {
+    const input = document.getElementById('emailInput');
+    if (!input.value.includes('@')) { input.style.borderColor = '#C2413A'; input.focus(); return; }
+    input.style.borderColor = '';
+    // Demo: nothing is sent or stored.
+    document.getElementById('ctaForm').style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+  }
+
+  function resetCalc() {
+    document.getElementById('clientCount').value = 20;
+    document.getElementById('uptake').value = 30;
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    document.querySelector('[data-val="small"]').classList.add('active');
+    document.querySelector('[data-val="annual-review"]').classList.add('active');
+    state.clientSize = 'small';
+    state.feeModel = 'annual-review';
+    fullResultsShown = false;
+    document.getElementById('fullResults').style.display = 'none';
+    document.getElementById('ctaForm').style.display = '';
+    document.getElementById('successMsg').style.display = 'none';
+    document.getElementById('emailInput').value = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    update();
+  }
+
+  // Init
+  update();
+</script>
+</main>
+<footer class="rk-footer">
+  <div class="rk-foot">
+    <div>
+      <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+      <p>A demo customer success centre for a made-up software cost product, built for accountants, bookkeepers and the businesses they advise.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="start-here.html">Start Here</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="academy.html">Courses</a></li>
+        <li><a href="resources.html">Guides and templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do</h2>
+      <ul>
+        <li><a href="tools.html">Free tools</a></li>
+        <li><a href="book-a-call.html">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rk-legal">Demo project, 2026. Rochuk is not a real company. Product names mentioned belong to their owners.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

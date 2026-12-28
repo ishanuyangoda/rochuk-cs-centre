@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Features | Rochuk</title>
+<meta name="description" content="Rochuk features grouped by the job they help with.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #FFFFFF;
+  --bg-alt:       #F6F8F5;
+  --surface:      #FFFFFF;
+  --surface-alt:  #F6F8F5;
+  --text:         #12261D;
+  --text-muted:   #46564E;
+  --text-faint:   #63736A;
+  --brand-dark:   #12261D;
+  --brand-deep:   #0B3D2E;
+  --brand-mid:    #14563F;
+  --brand-light:  #1B7A55;
+  --shimmer:      #6FB493;
+  --pink:         #A9DCC0;
+  --pink-dim:     rgba(111,180,147,0.10);
+  --pink-border:  rgba(111,180,147,0.22);
+  --white:        #ffffff;
+  --border:       rgba(18,38,29,0.10);
+  --border-hi:    rgba(18,38,29,0.16);
+  --green:        #186A44;
+  --green-bg:     rgba(31,127,82,0.08);
+  --teal:         #2A7F7A;
+  --blue:         #2F6F8F;
+  --blue-bg:      rgba(47,111,143,0.08);
+  --amber:        #9A5200;
+  --red:          #B3261E;
+  --radius:       16px;
+  --radius-sm:    10px;
+}
+
+@keyframes shimmer { to { background-position: 200% center; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: #FFFFFF;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+/* ─── PAGE WRAP ─── */
+.page-content {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding: 80px 0 72px;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 900px; height: 400px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(27,122,85,0.07) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #14563F;
+  border: 1px solid rgba(20,86,63,0.15);
+  background: rgba(20,86,63,0.08);
+  padding: 6px 16px;
+  border-radius: 99px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin-bottom: 20px;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto 0;
+  line-height: 1.75;
+}
+
+/* ─── VIEW TOGGLE ─── */
+.view-toggle-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 40px 0 64px;
+}
+
+.view-toggle {
+  display: inline-flex;
+  background: #F6F8F5;
+  border: 1px solid rgba(18,38,29,0.12);
+  border-radius: 99px;
+  padding: 5px;
+  gap: 4px;
+}
+
+.toggle-btn {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 28px;
+  border-radius: 99px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  color: var(--text-muted);
+  background: transparent;
+  letter-spacing: -0.01em;
+}
+
+.toggle-btn.active {
+  background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%);
+  color: white;
+  box-shadow: 0 2px 12px rgba(11,61,46,0.30);
+}
+
+.toggle-btn:not(.active):hover {
+  color: #12261D;
+  background: rgba(18,38,29,0.06);
+}
+
+/* ─── SECTION DIVIDER ─── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(18,38,29,0.10), transparent);
+  margin: 0;
+}
+
+/* ─── FEATURE GROUP ─── */
+.feature-group {
+  padding: 64px 0 8px;
+}
+
+.group-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.group-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(27,122,85,0.12);
+  border: 1px solid rgba(27,122,85,0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.group-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #14563F;
+  margin-bottom: 6px;
+}
+
+.group-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+  font-weight: 700;
+  color: #12261D;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.group-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* ─── FEATURES GRID ─── */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin-bottom: 64px;
+}
+
+/* ─── GLASS CARD ─── */
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 16px rgba(18,38,29,0.06);
+  transition: all 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(20,86,63,0.25);
+  box-shadow: 0 4px 24px rgba(18,38,29,0.10);
+  transform: translateY(-2px);
+}
+
+/* ─── FEATURE CARD ─── */
+.feature-card {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.feature-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #12261D;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.feature-desc {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.feature-why {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-faint);
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.feature-usecase {
+  background: #F6F8F5;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+.feature-usecase-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8375rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.feature-usecase-text strong {
+  color: #14563F;
+  font-weight: 500;
+  font-style: normal;
+}
+
+/* ─── VIDEO DEMO TOGGLE ─── */
+.demo-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: #14563F;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.15s;
+  margin-top: 4px;
+}
+.demo-toggle-btn:hover { opacity: 0.75; }
+
+.demo-video-placeholder {
+  display: none;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-top: 4px;
+  position: relative;
+  padding-top: 56.25%;
+  background: #F0F2F5;
+  border: 1px solid rgba(18,38,29,0.10);
+}
+
+.demo-video-placeholder.open { display: block; }
+
+.demo-video-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.demo-play-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(20,86,63,0.10);
+  border: 2px solid rgba(20,86,63,0.30);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: #14563F;
+  padding-left: 3px;
+}
+
+.demo-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--text-faint);
+  letter-spacing: 0.03em;
+}
+
+/* ─── BUTTONS ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%);
+  box-shadow: 0 2px 12px rgba(11,61,46,0.30);
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { background: linear-gradient(135deg, #0F4A37 0%, #1B7A55 100%); box-shadow: 0 4px 20px rgba(11,61,46,0.40); transform: translateY(-1px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1.5px solid rgba(18,38,29,0.20);
+  color: #12261D;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 12px 24px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-ghost:hover {
+  border-color: rgba(20,86,63,0.40);
+  color: #14563F;
+}
+
+/* ─── BOTTOM CTA ─── */
+.bottom-cta {
+  text-align: center;
+  padding: 96px 0 80px;
+  position: relative;
+}
+
+.bottom-cta::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(27,122,85,0.06) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.bottom-cta h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: #12261D;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  margin-bottom: 14px;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bottom-cta p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+
+.cta-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cta-link {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #14563F;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.cta-link:hover { opacity: 0.75; }
+
+/* ─── VIEW SECTIONS ─── */
+#advisor-view { display: none; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .features-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .page-content { padding: 0 20px; }
+  .hero { padding: 48px 0 48px; }
+  .group-header { flex-direction: column; gap: 14px; }
+  .toggle-btn { padding: 10px 18px; font-size: 13px; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="rk-demo">Demo site. Rochuk is a fictional company, and nothing you enter is sent anywhere.</div>
+<header class="rk-header">
+  <div class="rk-bar">
+    <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+    <button class="rk-menu" aria-label="Menu" aria-expanded="false"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    <nav class="rk-links" aria-label="Main">
+      <a href="start-here.html">Start Here</a>
+      <a href="features.html" aria-current="page">Features</a>
+      <a href="academy.html">Learn</a>
+      <a href="resources.html">Resources</a>
+      <a href="tools.html">Free Tools</a>
+      <a class="rk-cta" href="book-a-call.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main>
+<!-- HERO -->
+<div class="page-content">
+ <section class="hero">
+   <div class="eyebrow">Features</div>
+   <h1>Everything Rochuk does, by the job it helps with.</h1>
+   <p class="hero-sub">Pick the business side or the advisor side. Each group starts with the job, then shows the tools for it.</p>
+ </section></div>
+<!-- VIEW TOGGLE -->
+<div class="view-toggle-wrap">
+ <div class="view-toggle">
+   <button class="toggle-btn active" id="btn-business" onclick="switchView('business')"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg> Business View</button>
+   <button class="toggle-btn" id="btn-advisor" onclick="switchView('advisor')"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg> Advisor View</button>
+ </div></div>
+<div class="section-divider"></div>
+<!-- ════════════════════════════════════════
+     BUSINESS VIEW
+════════════════════════════════════════ -->
+<div id="business-view"><div class="page-content">
+
+ <!-- GROUP 1: Understand Spend -->
+  <section class="feature-group" id="spend">
+   <div class="group-header">
+     <div class="group-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg></div>
+     <div>
+       <div class="group-label">Group 1</div>
+       <div class="group-heading">Understand Spend</div>
+       <div class="group-sub">Start with the money. Link the books and see what software really costs.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name"><span id="integrations">Accounting Links</span></div>
+       <div class="feature-desc">Link Xero, QuickBooks or FreshBooks and let Rochuk find the software payments.</div>
+       <div class="feature-why">Why it matters: the list builds itself.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> A bookkeeper links a client's Xero file and finds 31 subscriptions. The client had guessed 15.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Spend Overview</div>
+       <div class="feature-desc">Total software cost on one page, split by supplier, category and month.</div>
+       <div class="feature-why">Why it matters: you can answer "what do we spend?" in one glance.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> An operations lead notices that a quarter of the budget goes on apps used by one person each.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Payment Feed</div>
+       <div class="feature-desc">A running list of software payments, already matched to the right app.</div>
+       <div class="feature-why">Why it matters: each number can be traced back to a payment.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> Before a first meeting, an advisor pulls a year of payments to see how costs have moved.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Rules</div>
+       <div class="feature-desc">Tell Rochuk how to label, group or flag apps, and it does the same thing each time.</div>
+       <div class="feature-why">Why it matters: the system follows your habits, not the other way round.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> Anything above $400 a month without an owner gets flagged for review.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+
+ <div class="section-divider"></div>
+
+ <!-- GROUP 2: Manage Apps -->
+  <section class="feature-group" id="apps">
+   <div class="group-header">
+     <div class="group-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></svg></div>
+     <div>
+       <div class="group-label">Group 2</div>
+       <div class="group-heading">Manage Apps</div>
+       <div class="group-sub">Keep one up-to-date record of each app, who supplies it and what it has cost.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">App List</div>
+       <div class="feature-desc">All the apps in use, with supplier, owner, cost and status.</div>
+       <div class="feature-why">Why it matters: people stop keeping their own versions of the list.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> Three teams turn out to be paying for three different project boards.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">App Page</div>
+       <div class="feature-desc">Open one app to see its past payments, next renewal, users and notes.</div>
+       <div class="feature-why">Why it matters: you are ready for the supplier call in a minute.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> Before a renewal call, an advisor sees the price went up 18% last year without anyone noticing.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+
+ <div class="section-divider"></div>
+
+ <!-- GROUP 3: Organise & Control -->
+  <section class="feature-group" id="organise">
+   <div class="group-header">
+     <div class="group-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z" /><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1" /></svg></div>
+     <div>
+       <div class="group-label">Group 3</div>
+       <div class="group-heading">Organise &amp; Control</div>
+       <div class="group-sub">Give each app an owner, a team and a budget, so there is always someone to ask.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Users</div>
+       <div class="feature-desc">See which apps each person has, and what they cost.</div>
+       <div class="feature-why">Why it matters: unused seats are easy to find.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> A team lead finds nine paid seats belonging to people who have moved on.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Budgets</div>
+       <div class="feature-desc">Give each team a software budget and watch it fill up through the month.</div>
+       <div class="feature-why">Why it matters: you hear about a problem before the invoice does the telling.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> Marketing has $4,000 a month. The team lead gets a nudge at 75%.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Departments</div>
+       <div class="feature-desc">See apps, people and cost by team.</div>
+       <div class="feature-why">Why it matters: you can compare teams fairly.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> Two engineering squads are paying for separate monitoring tools that do the same job.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+
+ <div class="section-divider"></div>
+
+ <!-- GROUP 4: Stay Ahead of Renewals -->
+  <section class="feature-group" id="renewals">
+   <div class="group-header">
+     <div class="group-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v3" /><path d="M16 2v3" /><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18" /><path d="M8 13h.01" /><path d="M12 13h.01" /><path d="M16 13h.01" /><path d="M8 17h.01" /><path d="M12 17h.01" /><path d="M16 17h.01" /></svg></div>
+     <div>
+       <div class="group-label">Group 4</div>
+       <div class="group-heading">Plan for Renewals</div>
+       <div class="group-sub">Know what is about to renew while there is still time to do something about it.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Renewal Management</div>
+       <div class="feature-desc">The year ahead on one calendar, with the costly or doubtful renewals marked.</div>
+       <div class="feature-why">Why it matters: fewer surprises on the card statement.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> Six weeks before a $9,500 renewal, an advisor has time to ask for a better price.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Renewal Alerts</div>
+       <div class="feature-desc">Reminders at 90, 60 and 30 days, sent to the app's owner.</div>
+       <div class="feature-why">Why it matters: the decision reaches the right person in time.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> A reminder lands for an app nobody has opened since spring. It is cancelled that afternoon.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+
+ <div class="section-divider"></div>
+
+ <!-- GROUP 5: Monitor Everything -->
+  <section class="feature-group" id="monitor">
+   <div class="group-header">
+     <div class="group-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /><path d="M18 17V9" /><path d="M13 17V5" /><path d="M8 17v-3" /></svg></div>
+     <div>
+       <div class="group-label">Group 5</div>
+       <div class="group-heading">Watch the Numbers</div>
+       <div class="group-sub">Put the numbers you check most on a single page.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Dashboard</div>
+       <div class="feature-desc">Cost, renewals, usage and risk, laid out the way you like them.</div>
+       <div class="feature-why">Why it matters: Monday morning starts with one page, not five tabs.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> An advisor shares this page on screen at the start of each client call.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Dashboard Tiles</div>
+       <div class="feature-desc">Add, move, resize or remove any tile.</div>
+       <div class="feature-why">Why it matters: a finance lead and an IT lead need different pages.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> A finance director keeps just two tiles: renewals due and unused seats.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+
+ <div class="section-divider"></div>
+
+ <!-- GROUP 6: Report & Act -->
+  <section class="feature-group" id="report">
+   <div class="group-header">
+     <div class="group-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></div>
+     <div>
+       <div class="group-label">Group 6</div>
+       <div class="group-heading">Report &amp; Follow Up</div>
+       <div class="group-sub">Send people something they can read in two minutes, then keep score of what changed.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Business Reports</div>
+       <div class="feature-desc">Spend, renewals, app list and savings, put together for you.</div>
+       <div class="feature-why">Why it matters: the monthly report stops eating a morning.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> The finance lead sends the same report to the board each month with no reformatting.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Savings Log</div>
+       <div class="feature-desc">Record each cancellation, price cut and downgrade, along with what it saved.</div>
+       <div class="feature-why">Why it matters: you can show the work paid for itself.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> Half a year in, an advisor shows a client $6,900 a year in confirmed savings.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+
+ <div class="section-divider"></div>
+
+ <!-- GROUP 7: Gather Feedback -->
+  <section class="feature-group" id="feedback">
+   <div class="group-header">
+     <div class="group-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" /></svg></div>
+     <div>
+       <div class="group-label">Group 7</div>
+       <div class="group-heading">Ask Your People</div>
+       <div class="group-sub">Logins only tell you so much. Ask people what they think of the tools they have.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Surveys</div>
+       <div class="feature-desc">Short surveys that ask staff which tools help and which get in the way.</div>
+       <div class="feature-why">Why it matters: you hear the reason, not just the number.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> Half the team says they would rather use the other design tool, which the company already pays for.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+</div><!-- /page-content business -->
+</div><!-- /business-view -->
+
+<!-- ════════════════════════════════════════
+     ADVISOR VIEW
+════════════════════════════════════════ -->
+<div id="advisor-view"><div class="page-content">
+
+ <!-- GROUP 1: Manage Clients -->
+  <section class="feature-group" id="clients">
+   <div class="group-header">
+     <div class="group-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" /></svg></div>
+     <div>
+       <div class="group-label">Group 1</div>
+       <div class="group-heading">Look After Clients</div>
+       <div class="group-sub">Keep each client in their own workspace and move between them from one place.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Client Accounts</div>
+       <div class="feature-desc">A single login for all your clients, with each one's data kept apart.</div>
+       <div class="feature-why">Why it matters: client number 30 is as easy to look after as client number 3.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> An advisor with 26 clients can see cost, next renewal and last review for each one.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Managed and Shared Clients</div>
+       <div class="feature-desc">Choose which clients you run and which ones log in for themselves.</div>
+       <div class="feature-why">Why it matters: some clients want it handled, others want to join in.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> A consultant runs eight accounts directly and shares access with another four.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+
+ <div class="section-divider"></div>
+
+ <!-- GROUP 2: Standardise Offerings -->
+  <section class="feature-group">
+   <div class="group-header">
+     <div class="group-icon-wrap"><span class="rk-dot green"></span></div>
+     <div>
+       <div class="group-label">Group 2</div>
+       <div class="group-heading">Set a Standard</div>
+       <div class="group-sub">Agree what good looks like, then use it again with the next client.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Recommended Apps</div>
+       <div class="feature-desc">A list of the tools your firm is happy to recommend.</div>
+       <div class="feature-why">Why it matters: advice stays the same whoever gives it.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> A client buys something outside the agreed list, and the account manager gets a note.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Starter Sets</div>
+       <div class="feature-desc">Starter sets of apps for each kind of client you serve.</div>
+       <div class="feature-why">Why it matters: a new client gets a plan on day one.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> A firm keeps a "small practice starter set" and measures new clients against it.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+
+ <div class="section-divider"></div>
+
+ <!-- GROUP 3: Monetise -->
+  <section class="feature-group">
+   <div class="group-header">
+     <div class="group-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect width="20" height="14" x="2" y="6" rx="2" /></svg></div>
+     <div>
+       <div class="group-label">Group 3</div>
+       <div class="group-heading">Resell Software</div>
+       <div class="group-sub">If you buy software for clients, keep the costs, margin and billing in one place.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Client Billing</div>
+       <div class="feature-desc">Record what you buy for each client, what it costs you and what you charge.</div>
+       <div class="feature-why">Why it matters: you can see whether reselling is worth the effort.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> A consultant tracks 11 suppliers across six clients and can see the margin on each.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+
+ <div class="section-divider"></div>
+
+ <!-- GROUP 4: Deliver Insights -->
+  <section class="feature-group">
+   <div class="group-header">
+     <div class="group-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /><path d="m22 7-8.5 8.5-5-5L2 17" /></svg></div>
+     <div>
+       <div class="group-label">Group 4</div>
+       <div class="group-heading">Show Your Work</div>
+       <div class="group-sub">Find the clients who need you this week, and show all of them what you have done.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Practice View</div>
+       <div class="feature-desc">Each client on one page, with cost, risk, renewals and open actions.</div>
+       <div class="feature-why">Why it matters: your time goes to the clients who need it.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> Monday's view shows four renewals and one client whose costs have jumped.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Client Page</div>
+       <div class="feature-desc">A page the client can see, showing the work done and the money saved.</div>
+       <div class="feature-why">Why it matters: clients can see what the fee buys.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> At the quarterly review, the page shows $11,300 saved since the start of the year.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+
+ <div class="section-divider"></div>
+
+ <!-- GROUP 5: Client Reporting -->
+  <section class="feature-group" id="reporting">
+   <div class="group-header">
+     <div class="group-icon-wrap"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></svg></div>
+     <div>
+       <div class="group-label">Group 5</div>
+       <div class="group-heading">Client Reporting</div>
+       <div class="group-sub">Reports that are ready before the meeting is.</div>
+     </div>
+   </div>
+
+   <div class="features-grid">
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">One-Client Reports</div>
+       <div class="feature-desc">A short report for one client, covering cost, renewals and what to do next.</div>
+       <div class="feature-why">Why it matters: preparation drops from hours to minutes.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> Fifteen one-page summaries go out before the monthly calls.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+     <div class="glass-card feature-card">
+       <div class="feature-name">Reports in Your Brand</div>
+       <div class="feature-desc">Put your firm's logo, colours and details on what clients receive.</div>
+       <div class="feature-why">Why it matters: the client sees your firm. Rochuk stays in the background.</div>
+       <div class="feature-usecase">
+         <div class="feature-usecase-text"><strong>Example:</strong> A two-partner firm sends its monthly reports in its own colours.</div>
+       </div>
+       <button class="demo-toggle-btn" onclick="toggleDemo(this)">Watch demo →</button>
+       <div class="demo-video-placeholder">
+         <div class="demo-video-inner">
+           <div class="demo-play-icon">▶</div>
+           <div class="demo-label">Demo coming soon</div>
+         </div>
+       </div>
+     </div>
+
+   </div>
+ </section>
+</div><!-- /page-content advisor -->
+</div><!-- /advisor-view -->
+
+<!-- ─── BOTTOM CTA ─── -->
+<div class="section-divider"></div><div class="page-content">
+ <section class="bottom-cta">
+   <h2>Want to see it with real numbers in it?</h2>
+   <p>Link one set of books and the first list is ready within minutes.</p>
+   <div class="cta-buttons">
+     <a href="book-a-call.html" class="btn-primary">Book a call →</a>
+     <a href="tools.html" class="cta-link">Try the free tools first →</a>
+   </div>
+ </section></div>
+
+<script>
+/* ─── URL PARAM: ?view=business|advisor ─── */
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const view = params.get('view');
+  if (view === 'advisor' || view === 'business') {
+    document.addEventListener('DOMContentLoaded', function() {
+      switchView(view);
+      const hash = window.location.hash;
+      if (hash) {
+        setTimeout(function() {
+          const el = document.querySelector(hash);
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+    });
+  }
+})();
+
+/* ─── VIEW TOGGLE ─── */
+function switchView(view) {
+  const bv = document.getElementById('business-view');
+  const av = document.getElementById('advisor-view');
+  const btnB = document.getElementById('btn-business');
+  const btnA = document.getElementById('btn-advisor');
+
+  if (view === 'business') {
+    bv.style.display = 'block';
+    av.style.display = 'none';
+    btnB.classList.add('active');
+    btnA.classList.remove('active');
+  } else {
+    bv.style.display = 'none';
+    av.style.display = 'block';
+    btnA.classList.add('active');
+    btnB.classList.remove('active');
+  }
+}
+
+/* ─── DEMO TOGGLE ─── */
+function toggleDemo(btn) {
+  const placeholder = btn.nextElementSibling;
+  const isOpen = placeholder.classList.contains('open');
+  placeholder.classList.toggle('open', !isOpen);
+  btn.textContent = isOpen ? 'Watch demo →' : 'Hide demo ↑';
+}
+
+</script>
+</main>
+<footer class="rk-footer">
+  <div class="rk-foot">
+    <div>
+      <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+      <p>A demo customer success centre for a made-up software cost product, built for accountants, bookkeepers and the businesses they advise.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="start-here.html">Start Here</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="academy.html">Courses</a></li>
+        <li><a href="resources.html">Guides and templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do</h2>
+      <ul>
+        <li><a href="tools.html">Free tools</a></li>
+        <li><a href="book-a-call.html">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rk-legal">Demo project, 2026. Rochuk is not a real company. Product names mentioned belong to their owners.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

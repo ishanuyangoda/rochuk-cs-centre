@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn | Rochuk</title>
+<meta name="description" content="Short courses on running software reviews.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #FFFFFF;
+  --bg-alt:       #F6F8F5;
+  --surface:      #FFFFFF;
+  --surface-alt:  #F6F8F5;
+  --text:         #12261D;
+  --text-muted:   #46564E;
+  --text-faint:   #63736A;
+  --brand-dark:   #12261D;
+  --brand-deep:   #0B3D2E;
+  --brand-mid:    #14563F;
+  --brand-light:  #1B7A55;
+  --shimmer:      #6FB493;
+  --pink:         #A9DCC0;
+  --pink-dim:     rgba(111,180,147,0.10);
+  --pink-border:  rgba(111,180,147,0.22);
+  --white:        #ffffff;
+  --border:       rgba(18,38,29,0.10);
+  --border-hi:    rgba(18,38,29,0.16);
+  --green:        #186A44;
+  --green-bg:     rgba(31,127,82,0.08);
+  --teal:         #2A7F7A;
+  --blue:         #2F6F8F;
+  --blue-bg:      rgba(47,111,143,0.08);
+  --amber:        #9A5200;
+  --red:          #B3261E;
+  --radius:       16px;
+  --radius-sm:    10px;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: #12261D;
+  background: #FFFFFF;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+/* ─── PAGE CONTENT ─── */
+.page-content {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0 6%;
+}
+
+/* ─── HERO ─── */
+.hero {
+  padding: 80px 0 72px;
+  text-align: center;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 900px; height: 400px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #14563F;
+  border: 1px solid rgba(20,86,63,0.15);
+  background: rgba(20,86,63,0.08);
+  padding: 6px 16px;
+  border-radius: 99px;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #12261D;
+  margin-bottom: 20px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.75;
+}
+
+/* ─── SECTION DIVIDER ─── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(18,38,29,0.10), transparent);
+  margin: 0;
+}
+
+/* ─── SECTION COMMON ─── */
+.section {
+  padding: 72px 0;
+}
+
+.section-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #14563F;
+  margin-bottom: 12px;
+}
+
+.section-h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.625rem, 3vw, 2.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: #12261D;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin-bottom: 48px;
+  line-height: 1.75;
+}
+
+/* ─── GLASS CARD ─── */
+.glass-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 16px rgba(18,38,29,0.06);
+  transition: all 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(20,86,63,0.25);
+  box-shadow: 0 4px 24px rgba(18,38,29,0.10);
+  transform: translateY(-2px);
+}
+
+/* ─── BUTTONS ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%);
+  box-shadow: 0 2px 12px rgba(11,61,46,0.30);
+  color: white;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: 0.01em;
+  padding: 11px 22px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { background: linear-gradient(135deg, #0F4A37 0%, #1B7A55 100%); box-shadow: 0 4px 20px rgba(11,61,46,0.40); transform: translateY(-1px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1.5px solid rgba(18,38,29,0.20);
+  color: #12261D;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 11px 22px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-ghost:hover {
+  border-color: rgba(20,86,63,0.40);
+  color: #14563F;
+}
+
+/* ─── LEARNING PATHS ─── */
+.paths-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.path-card {
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.path-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.path-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: #12261D;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.path-card p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+.path-recommended {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 8px;
+}
+
+.path-courses {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: #14563F;
+  margin-bottom: 28px;
+  line-height: 1.6;
+}
+
+/* ─── FILTER TABS ─── */
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.filter-tab {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #46564E;
+  background: #F6F8F5;
+  border: 1px solid rgba(18,38,29,0.12);
+  border-radius: 99px;
+  padding: 7px 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-tab:hover { color: #12261D; border-color: rgba(18,38,29,0.20); }
+.filter-tab.active {
+  color: white;
+  background: linear-gradient(135deg, #0B3D2E 0%, #14563F 100%);
+  border-color: transparent;
+}
+
+/* ─── COURSES GRID ─── */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.course-card {
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.course-card.hidden { display: none; }
+
+.course-card.coming-soon {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.level-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 99px;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+
+.level-beginner { background: rgba(31,127,82,0.08); color: #186A44; border: 1px solid rgba(31,127,82,0.20); }
+.level-intermediate { background: rgba(47,111,143,0.08); color: #2F6F8F; border: 1px solid rgba(47,111,143,0.20); }
+.level-advanced { background: rgba(20,86,63,0.08); color: #14563F; border: 1px solid rgba(20,86,63,0.20); }
+.level-soon { background: #F6F8F5; color: #63736A; border: 1px solid rgba(18,38,29,0.12); }
+
+.course-number {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.course-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #12261D;
+  letter-spacing: -0.015em;
+  margin-bottom: 10px;
+  line-height: 1.3;
+}
+
+.course-card p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.course-meta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.course-meta span { color: #1B7A55; }
+
+.topic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.topic-pill {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: #46564E;
+  background: #F6F8F5;
+  border: 1px solid rgba(18,38,29,0.10);
+  border-radius: 99px;
+  padding: 3px 10px;
+}
+
+/* ─── PROGRESS BAR ─── */
+.course-progress-wrap {
+  margin-bottom: 20px;
+}
+
+.course-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-bottom: 6px;
+}
+
+.course-progress-bar {
+  width: 100%;
+  height: 3px;
+  background: rgba(18,38,29,0.10);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.course-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0B3D2E, #1B7A55);
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* ─── COMING SOON LABEL ─── */
+.coming-soon-label {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-faint);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* ─── CERTIFICATIONS ─── */
+.cert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.cert-card {
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cert-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.cert-card h3 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #12261D;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.cert-card p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.75;
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+.cert-requirements {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--text-faint);
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.cert-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 99px;
+}
+
+.status-available { background: rgba(31,127,82,0.08); color: #186A44; border: 1px solid rgba(31,127,82,0.20); }
+.status-coming { background: rgba(217,119,6,0.08); color: #9A5200; border: 1px solid rgba(217,119,6,0.20); }
+
+/* ─── BOTTOM CTA ─── */
+.bottom-cta {
+  text-align: center;
+  padding: 80px 0;
+}
+
+.bottom-cta-inner {
+  padding: 60px 48px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.bottom-cta h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  letter-spacing: -0.025em;
+  color: #12261D;
+  margin-bottom: 32px;
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .paths-grid { grid-template-columns: 1fr; }
+  .courses-grid { grid-template-columns: 1fr 1fr; }
+  .cert-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .courses-grid { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="rk-demo">Demo site. Rochuk is a fictional company, and nothing you enter is sent anywhere.</div>
+<header class="rk-header">
+  <div class="rk-bar">
+    <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+    <button class="rk-menu" aria-label="Menu" aria-expanded="false"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    <nav class="rk-links" aria-label="Main">
+      <a href="start-here.html">Start Here</a>
+      <a href="features.html">Features</a>
+      <a href="academy.html" aria-current="page">Learn</a>
+      <a href="resources.html">Resources</a>
+      <a href="tools.html">Free Tools</a>
+      <a class="rk-cta" href="book-a-call.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="page-content">
+
+ <!-- HERO -->
+  <section class="hero">
+   <div class="eyebrow">Academy</div>
+   <h1>Get good at software reviews.</h1>
+   <p class="hero-sub">Short courses for people who look after software costs, from the first login to running it as a paid service.</p>
+ </section>
+</div>
+<div class="section-divider"></div>
+<!-- LEARNING PATHS -->
+<div class="page-content">
+ <section class="section">
+   <div class="section-label">Pick a route</div>
+   <h2 class="section-h2">Which one are you?</h2>
+
+   <div class="paths-grid">
+
+     <div class="glass-card path-card">
+       <div class="path-icon"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4" /><path d="M10 8h4" /><path d="M14 21v-3a2 2 0 0 0-4 0v3" /><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></svg></div>
+       <h3>I run a business</h3>
+       <p>Link your books, read your costs and decide what stays. Made for owners and finance teams.</p>
+       <div class="path-recommended">Recommended order</div>
+       <div class="path-courses">Rochuk Basics → Trimming a Software Stack</div>
+       <a href="#courses" class="btn-ghost">Start this path →</a>
+     </div>
+
+     <div class="glass-card path-card">
+       <div class="path-icon"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5" /><path d="M20 21a8 8 0 0 0-16 0" /></svg></div>
+       <h3>I advise clients</h3>
+       <p>Bring clients on, run reviews and turn the work into steady monthly income.</p>
+       <div class="path-recommended">Recommended order</div>
+       <div class="path-courses">Take all five, in order</div>
+       <a href="#courses" class="btn-ghost">Start this path →</a>
+     </div>
+
+   </div>
+ </section></div>
+<div class="section-divider"></div>
+<!-- COURSES -->
+<div class="page-content">
+ <section class="section" id="courses">
+   <div class="section-label">All courses</div>
+   <h2 class="section-h2">Five courses, easiest first.</h2>
+
+   <div class="filter-tabs">
+     <button class="filter-tab active" onclick="filterCourses('all', this)">All</button>
+     <button class="filter-tab" onclick="filterCourses('beginner', this)">Beginner</button>
+     <button class="filter-tab" onclick="filterCourses('intermediate', this)">Intermediate</button>
+     <button class="filter-tab" onclick="filterCourses('advanced', this)">Advanced</button>
+   </div>
+
+   <div class="courses-grid" id="coursesGrid">
+
+     <!-- Course 1 -->
+      <div class="glass-card course-card" data-level="beginner">
+       <span class="level-badge level-beginner">Beginner</span>
+       <div class="course-number">Course 01</div>
+       <h3>Software Reviews: The Basics</h3>
+       <p>Why software costs creep up, what a review involves, and where an advisor can help.</p>
+       <div class="course-meta"><span>5 modules</span> · ~45 min</div>
+       <div class="topic-pills">
+         <span class="topic-pill">SaaS management</span>
+         <span class="topic-pill">Advisory basics</span>
+         <span class="topic-pill">Client discovery</span>
+         <span class="topic-pill">ROI framing</span>
+       </div>
+       <div class="course-progress-wrap">
+         <div class="course-progress-meta">
+           <span>Progress</span>
+           <span id="prog-label-1">0%</span>
+         </div>
+         <div class="course-progress-bar">
+           <div class="course-progress-fill" id="prog-bar-1" style="width:0%"></div>
+         </div>
+       </div>
+       <a href="#" data-demo="Demo site: the course pages are not part of this demo." class="btn-primary">Start course →</a>
+     </div>
+
+     <!-- Course 2 -->
+      <div class="glass-card course-card" data-level="intermediate">
+       <span class="level-badge level-intermediate">Intermediate</span>
+       <div class="course-number">Course 02</div>
+       <h3>How to Run a Software Review</h3>
+       <p>A full review from the first call to the final recommendations, one stage at a time.</p>
+       <div class="course-meta"><span>4 modules</span> · ~35 min</div>
+       <div class="topic-pills">
+         <span class="topic-pill">Audit methodology</span>
+         <span class="topic-pill">Client interviews</span>
+         <span class="topic-pill">Stack analysis</span>
+         <span class="topic-pill">Findings presentation</span>
+       </div>
+       <div class="course-progress-wrap">
+         <div class="course-progress-meta">
+           <span>Progress</span>
+           <span id="prog-label-2">0%</span>
+         </div>
+         <div class="course-progress-bar">
+           <div class="course-progress-fill" id="prog-bar-2" style="width:0%"></div>
+         </div>
+       </div>
+       <a href="#" data-demo="Demo site: the course pages are not part of this demo." class="btn-primary">Start course →</a>
+     </div>
+
+     <!-- Course 3 -->
+      <div class="glass-card course-card" data-level="intermediate">
+       <span class="level-badge level-intermediate">Intermediate</span>
+       <div class="course-number">Course 03</div>
+       <h3>Trimming a Software Stack</h3>
+       <p>Find what is unused or doubled up, decide what to keep, and settle on the right number of seats.</p>
+       <div class="course-meta"><span>5 modules</span> · ~50 min</div>
+       <div class="topic-pills">
+         <span class="topic-pill">Overlap detection</span>
+         <span class="topic-pill">Licence management</span>
+         <span class="topic-pill">Vendor negotiation</span>
+         <span class="topic-pill">Cost reduction</span>
+       </div>
+       <div class="course-progress-wrap">
+         <div class="course-progress-meta">
+           <span>Progress</span>
+           <span id="prog-label-3">0%</span>
+         </div>
+         <div class="course-progress-bar">
+           <div class="course-progress-fill" id="prog-bar-3" style="width:0%"></div>
+         </div>
+       </div>
+       <a href="#" data-demo="Demo site: the course pages are not part of this demo." class="btn-primary">Start course →</a>
+     </div>
+
+     <!-- Course 4 -->
+      <div class="glass-card course-card" data-level="advanced">
+       <span class="level-badge level-advanced">Advanced</span>
+       <div class="course-number">Course 04</div>
+       <h3>Turning Reviews into a Monthly Service</h3>
+       <p>Decide what is included, what it costs and how to deliver it without adding hours.</p>
+       <div class="course-meta"><span>6 modules</span> · ~60 min</div>
+       <div class="topic-pills">
+         <span class="topic-pill">Service design</span>
+         <span class="topic-pill">Pricing models</span>
+         <span class="topic-pill">Client delivery</span>
+         <span class="topic-pill">Scaling</span>
+       </div>
+       <div class="course-progress-wrap">
+         <div class="course-progress-meta">
+           <span>Progress</span>
+           <span id="prog-label-4">0%</span>
+         </div>
+         <div class="course-progress-bar">
+           <div class="course-progress-fill" id="prog-bar-4" style="width:0%"></div>
+         </div>
+       </div>
+       <a href="#" data-demo="Demo site: the course pages are not part of this demo." class="btn-primary">Start course →</a>
+     </div>
+
+     <!-- Course 5 -->
+      <div class="glass-card course-card" data-level="advanced">
+       <span class="level-badge level-advanced">Advanced</span>
+       <div class="course-number">Course 05</div>
+       <h3>Pricing Your Service</h3>
+       <p>Set prices, build packages and answer the questions clients ask before they sign.</p>
+       <div class="course-meta"><span>4 modules</span> · ~40 min</div>
+       <div class="topic-pills">
+         <span class="topic-pill">Service tiers</span>
+         <span class="topic-pill">Pricing strategy</span>
+         <span class="topic-pill">Objection handling</span>
+         <span class="topic-pill">Proposals</span>
+       </div>
+       <div class="course-progress-wrap">
+         <div class="course-progress-meta">
+           <span>Progress</span>
+           <span id="prog-label-5">0%</span>
+         </div>
+         <div class="course-progress-bar">
+           <div class="course-progress-fill" id="prog-bar-5" style="width:0%"></div>
+         </div>
+       </div>
+       <a href="#" data-demo="Demo site: the course pages are not part of this demo." class="btn-primary">Start course →</a>
+     </div>
+
+     <!-- Coming Soon 1 -->
+      <div class="glass-card course-card coming-soon">
+       <span class="level-badge level-soon">Planned</span>
+       <div class="course-number">Course 06</div>
+       <h3>Rochuk Certificate: Exam Practice</h3>
+       <p>Practice questions and short recaps for the Rochuk Certified Advisor exam.</p>
+       <div class="course-meta">Planned</div>
+       <div class="topic-pills">
+         <span class="topic-pill">Certification</span>
+         <span class="topic-pill">Assessment prep</span>
+       </div>
+       <div class="coming-soon-label">Planned</div>
+     </div>
+
+     <!-- Coming Soon 2 -->
+      <div class="glass-card course-card coming-soon">
+       <span class="level-badge level-soon">Planned</span>
+       <div class="course-number">Course 07</div>
+       <h3>Reviews for Larger Companies</h3>
+       <p>Working with bigger organisations: several departments, more systems and a board to report to.</p>
+       <div class="course-meta">Planned</div>
+       <div class="topic-pills">
+         <span class="topic-pill">Enterprise</span>
+         <span class="topic-pill">Complex audits</span>
+       </div>
+       <div class="coming-soon-label">Planned</div>
+     </div>
+
+   </div>
+ </section></div>
+<div class="section-divider"></div>
+<!-- CERTIFICATIONS -->
+<div class="page-content">
+ <section class="section">
+   <div class="section-label">Certifications</div>
+   <h2 class="section-h2">Certificates for finished courses.</h2>
+   <p class="section-sub">Add them to your profile, proposals or email signature.</p>
+
+   <div class="cert-grid">
+
+     <div class="glass-card cert-card">
+       <div class="cert-icon"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg></div>
+       <h3>Rochuk Certified Advisor</h3>
+       <p>Finish the first three courses and pass a short exam. It covers setup, running a review and presenting what you found.</p>
+       <div class="cert-requirements">Courses 1 to 3 &nbsp;·&nbsp; 1 online exam &nbsp;·&nbsp; about 2.5 hours</div>
+       <div class="cert-status">
+         <span class="status-pill status-available">Open</span>
+       </div>
+       <a href="#courses" class="btn-primary">Start certification →</a>
+     </div>
+
+     <div class="glass-card cert-card">
+       <div class="cert-icon"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" /><circle cx="12" cy="8" r="6" /></svg></div>
+       <h3>Rochuk Senior Practitioner</h3>
+       <p>Finish all five courses and pass the longer exam, which is based on a full client case.</p>
+       <div class="cert-requirements">All 5 courses &nbsp;·&nbsp; Case exam &nbsp;·&nbsp; about 5 hours</div>
+       <div class="cert-status">
+         <span class="status-pill status-coming">Planned</span>
+       </div>
+       <a href="#" data-demo="Demo site: there is no waitlist to join." class="btn-ghost">Join waitlist →</a>
+     </div>
+
+   </div>
+ </section></div>
+<div class="section-divider"></div>
+<!-- BOTTOM CTA -->
+<div class="page-content">
+ <section class="bottom-cta">
+   <div class="glass-card bottom-cta-inner">
+     <h2>Can't decide where to begin? Talk it through in 30 minutes.</h2>
+     <a href="book-a-call.html" class="btn-primary">Book a call →</a>
+   </div>
+ </section></div>
+
+<script>
+// ─── COURSE FILTER ───
+function filterCourses(level, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.course-card').forEach(card => {
+    if (card.classList.contains('coming-soon')) {
+      // always show coming soon cards
+      card.classList.remove('hidden');
+      return;
+    }
+    if (level === 'all' || card.dataset.level === level) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+// ─── COURSE PROGRESS (localStorage) ───
+function loadProgress() {
+  for (let i = 1; i <= 5; i++) {
+    const pct = parseInt(localStorage.getItem('rk_course_prog_' + i) || '0');
+    const bar = document.getElementById('prog-bar-' + i);
+    const label = document.getElementById('prog-label-' + i);
+    if (bar) bar.style.width = pct + '%';
+    if (label) label.textContent = pct + '%';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', loadProgress);
+</script>
+</main>
+<footer class="rk-footer">
+  <div class="rk-foot">
+    <div>
+      <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+      <p>A demo customer success centre for a made-up software cost product, built for accountants, bookkeepers and the businesses they advise.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="start-here.html">Start Here</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="academy.html">Courses</a></li>
+        <li><a href="resources.html">Guides and templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do</h2>
+      <ul>
+        <li><a href="tools.html">Free tools</a></li>
+        <li><a href="book-a-call.html">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rk-legal">Demo project, 2026. Rochuk is not a real company. Product names mentioned belong to their owners.</div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>
