@@ -4,7 +4,7 @@ A demo customer success site for a made-up software cost product. It shows how a
 
 **[See it live](https://ishanuyangoda.github.io/rochuk-cs-centre/)** or **[take the two-minute tour with my notes](https://ishanuyangoda.github.io/rochuk-cs-centre/index.html?notes=on)**.
 
-**Rochuk is a fictional company.** Nothing on the site is a real product, and nothing you type is sent or stored on a server.
+**Rochuk is fictional. Its workflow is based on the kind of product I worked with in my last role. Not affiliated with any company.** Nothing you type is sent or stored on a server.
 
 ## Background
 
