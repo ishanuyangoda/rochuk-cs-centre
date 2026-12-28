@@ -2,7 +2,7 @@
 (function () {
   const menu = document.querySelector('.rk-menu');
   const links = document.querySelector('.rk-links');
-  menu.addEventListener('click', function () {
+  if (menu) menu.addEventListener('click', function () {
     menu.setAttribute('aria-expanded', links.classList.toggle('open'));
   });
 

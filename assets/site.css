@@ -86,3 +86,8 @@ a.help-card .rk-ico { color: #14563F; }
 .rk-note.beside::before { bottom: auto; top: 14px; left: -8px; }
 @media (max-width: 700px) { .rk-note { position: fixed; left: 12px; right: 12px; bottom: 80px; width: auto; z-index: 310; } .rk-note::before { display: none; } }
 @media print { .rk-think, .rk-pin, .rk-note { display: none !important; } }
+
+/* Slim header on the lead generator pages */
+.rk-demo a { color: #A9DCC0; }
+.rk-solo { background: var(--rk-mint); color: #0A2A20; font: 700 14px/1 'Plus Jakarta Sans', sans-serif; padding: 12px 18px; border-radius: 9px; text-decoration: none; }
+.rk-solo:hover { background: #C4EBD5; }

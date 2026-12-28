@@ -21,9 +21,11 @@ I built a customer success centre while leading customer success at a B2B SaaS c
 | Learn | Course outlines and certificates |
 | Resources | Searchable guides, templates, FAQ, release notes and a roadmap |
 | Book a Call | Three session types, each tied to a point in the customer's journey |
-| Free Tools | Seven working tools (below) |
+| Lead Generators | Seven working tools to share in outreach and ads, each with an opening line and a tagged link |
 
-## The tools
+## The lead generators
+
+Each one gives a useful answer before asking for a call. The copied links carry a tag, so you can tell which message or ad brought the visit.
 
 - **Software Stack Diagnostic:** six questions, a score out of 100 and a rough savings figure
 - **Stack Health Score:** grades from A to D for overlap, security, renewals and use
