@@ -12,7 +12,7 @@ I built a customer success centre while leading customer success at a B2B SaaS c
 
 | Page | What it does |
 |---|---|
-| Home | Sends people to the right place by task and by result |
+| Home | Shows how the product works on one interactive map, then sends people to the right place by task and by result |
 | Outcomes | Links each business result to the features that lead to it, and how to measure it |
 | Start Here | Five setup stages, with progress saved in the browser |
 | Features | Two views: one for businesses, one for advisors |

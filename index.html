@@ -47,7 +47,7 @@ section.alt { background: #F1F5F1; }
 .sh p { color: #46564E; font-size: 17px; }
 .seg { display: flex; width: max-content; margin: 26px auto 14px; padding: 4px; background: #E9EFEA; border-radius: 11px; }
 .seg button { border: 0; background: none; cursor: pointer; padding: 10px 22px; border-radius: 8px; font: 600 14px/1 'DM Sans', sans-serif; color: #46564E; }
-.seg button[aria-selected=true] { background: #fff; color: #0B3D2E; box-shadow: 0 1px 4px rgba(18,38,29,.16); }
+.seg button[aria-selected=true], .seg button[aria-pressed=true] { background: #fff; color: #0B3D2E; box-shadow: 0 1px 4px rgba(18,38,29,.16); }
 .sh .who { font-size: 15px; min-height: 26px; }
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .step { position: relative; display: flex; flex-direction: column; padding: 26px 22px 22px; border: 1px solid #DCE5DE; border-radius: 16px; background: #fff; overflow: hidden; }
@@ -70,10 +70,9 @@ section.alt { background: #F1F5F1; }
 .tiles a { display: flex; flex-direction: column; gap: 5px; padding: 18px; border: 1px solid #DFE7E1; border-radius: 12px; font-size: 14px; line-height: 1.5; color: #46564E; transition: border-color .18s; }
 .tiles a:hover { border-color: #1B7A55; }
 .tiles strong { font: 700 15px/1.3 'Plus Jakarta Sans', sans-serif; color: #12261D; margin-top: 8px; }
-.oz { padding-bottom: 0 !important; }
 .ocs { border-top: 1px solid #DCE5DE; }
 .ocs a { display: flex; align-items: center; gap: 18px; padding: 18px 10px; border-bottom: 1px solid #DCE5DE; }
-.ocs a:hover { background: #F1F5F1; }
+.ocs a:hover { background: #fff; }
 .ocs a > span:nth-child(2) { flex: 1; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 16px; }
 .ocs strong { font: 700 19px/1.3 'Plus Jakarta Sans', sans-serif; }
 .ocs a > span:nth-child(2) > span { color: #46564E; }
@@ -87,6 +86,51 @@ section.alt { background: #F1F5F1; }
 @media (max-width: 1080px) { .qcs { grid-template-columns: repeat(6, 1fr); } .qc { grid-column: span 2; } .qc:nth-child(n+4) { grid-column: span 3; } .steps { grid-template-columns: 1fr 1fr; } .grp { grid-template-columns: 1fr; gap: 20px; } }
 @media (max-width: 700px) { .hero { padding: 56px 0; } section.s { padding: 60px 0; } .qcs, .steps, .flows { grid-template-columns: 1fr; } .qc, .qc:nth-child(n+4) { grid-column: auto; } .step h3 { min-height: 0; } .tiles { grid-auto-flow: row; grid-template-columns: 1fr 1fr; } .tiles a { padding: 14px; } .grp { padding: 20px; } }
 @media (max-width: 420px) { .tiles { grid-template-columns: 1fr; } .seg button { padding: 10px 15px; } }
+
+.hw { padding-bottom: 76px !important; }
+.hw .sh { max-width: 780px; margin-bottom: 30px; }
+.ctl { display: flex; justify-content: space-between; align-items: center; gap: 18px 32px; flex-wrap: wrap; margin-bottom: 30px; }
+.ctl .seg { margin: 0; }
+.ask { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 15px; color: #46564E; }
+.ask button { border: 1px solid #BFCFC5; background: #fff; color: #12261D; border-radius: 9px; padding: 10px 14px; font: 600 14px/1 'DM Sans', sans-serif; cursor: pointer; }
+.ask button:hover { border-color: #14563F; }
+.ask button[aria-pressed=true] { background: #F2C14E; border-color: #F2C14E; }
+.mp { position: relative; }
+.mp svg.ln { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 2; }
+.mp svg.ln path { fill: none; stroke: #C98F12; stroke-width: 2.5; stroke-linecap: round; }
+.cols { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+.col { position: relative; }
+.col:not(:last-child)::before { content: ''; position: absolute; top: 19px; left: 46px; right: -14px; height: 2px; background: #A9C9B6; }
+.col:not(:last-child)::after { content: ''; position: absolute; top: 15px; right: -14px; width: 8px; height: 8px; border: solid #7FAE95; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.num2 { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #0B3D2E; color: #fff; font: 700 16px/1 'Plus Jakarta Sans', sans-serif; }
+.col h3 { font-size: 20px; margin: 12px 0 2px; }
+.col > p { font-size: 14px; color: #46564E; margin-bottom: 14px; }
+.nodes { display: flex; flex-direction: column; gap: 8px; }
+.nodes button { position: relative; text-align: left; border: 1px solid #D3DFD7; background: #fff; color: #12261D; border-radius: 10px; padding: 12px; font: 600 14px/1.3 'DM Sans', sans-serif; cursor: pointer; transition: opacity .15s, border-color .15s; }
+.nodes button:hover { border-color: #14563F; }
+.nodes button.adv { background: #E6F1EA; border-color: #C2DACC; }
+.nodes button[aria-pressed=true] { background: #0B3D2E; border-color: #0B3D2E; color: #fff; }
+.mp.path .nodes button { opacity: .38; }
+.mp.path .nodes button.lit { opacity: 1; background: #FFF6DC; border-color: #C98F12; }
+.mp:not(.advisor) .adv { display: none; }
+.loop { height: 22px; margin: 18px 8% 0 20px; border: 2px dashed #A9C9B6; border-top: 0; border-radius: 0 0 14px 14px; position: relative; }
+.loop::before { content: ''; position: absolute; left: -6px; top: -3px; width: 8px; height: 8px; border: solid #7FAE95; border-width: 2px 0 0 2px; transform: rotate(45deg); }
+.say { margin-top: 20px; padding: 18px 22px; background: #F1F5F1; border-radius: 12px; font-size: 17px; min-height: 64px; }
+.say strong { font-family: 'Plus Jakarta Sans', sans-serif; }
+.key { color: #46564E; font-size: 14px; margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+.key i { width: 16px; height: 16px; border-radius: 5px; background: #E6F1EA; border: 1px solid #C2DACC; }
+.hw:not(:has(.advisor)) .key { display: none; }
+@media (max-width: 900px) {
+  .cols { grid-template-columns: 1fr; gap: 26px; }
+  .col { padding-left: 58px; }
+  .col .num2 { position: absolute; left: 0; top: 0; }
+  .col h3 { margin-top: 0; }
+  .col:not(:last-child)::before { top: 46px; bottom: -20px; left: 19px; right: auto; width: 2px; height: auto; }
+  .col:not(:last-child)::after { top: auto; bottom: -20px; left: 16px; right: auto; transform: rotate(135deg); }
+  .nodes { flex-direction: row; flex-wrap: wrap; }
+  .loop, .mp svg.ln { display: none; }
+  .say { font-size: 16px; padding: 14px 16px; margin: 12px 0; min-height: 0; }
+}
 </style>
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -119,10 +163,31 @@ section.alt { background: #F1F5F1; }
       <a class="qc" href="resources.html"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></svg></span><strong>Write the report</strong><span>Turn what you found into one page the client will read.</span><em>Get report guides <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></em></a>
       <a class="qc" href="book-a-call.html"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="m4.93 4.93 4.24 4.24" /><path d="m14.83 9.17 4.24-4.24" /><path d="m14.83 14.83 4.24 4.24" /><path d="m9.17 14.83-4.24 4.24" /><circle cx="12" cy="12" r="4" /></svg></span><strong>Ask for help</strong><span>Spend half an hour with someone who knows the product.</span><em>Book a call <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></em></a>
     </div>
-    <div class="rows"><div class="chips"><span>Books</span><a href="features.html#integrations">Xero</a><a href="features.html#integrations">QuickBooks</a><a href="features.html#integrations">FreshBooks</a></div><div class="chips"><span>Logins</span><a href="features.html#integrations">Google Workspace</a><a href="features.html#integrations">Microsoft</a></div></div>
+    <div class="rows"><div class="chips"><span>Books</span><a href="features.html#integrations">Xero</a><a href="features.html#integrations">QuickBooks</a><a href="features.html#integrations">FreshBooks</a><a href="features.html#integrations">Dynamics 365</a></div><div class="chips"><span>Logins</span><a href="features.html#integrations">Google Workspace</a><a href="features.html#integrations">Entra ID</a><a href="features.html#integrations">Okta</a></div></div>
   </div></section>
 
-  <section class="s oz" id="outcomes"><div class="w">
+  <section class="s hw" id="how"><div class="w">
+    <div class="sh"><h2>How Rochuk works</h2><p>Rochuk shows a business every piece of software it pays for, finds what to cut, and turns that into reports and services an advisor can sell.</p></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="Choose a view"><button aria-pressed="true" data-v="business">For a business</button><button aria-pressed="false" data-v="advisor">For an advisor</button></div>
+      <div class="ask" role="group" aria-label="What each answer needs"><span>What do I need to see:</span><button aria-pressed="false" data-n="0">Total spend</button><button aria-pressed="false" data-n="1">Duplicate apps</button><button aria-pressed="false" data-n="2">True cost per app</button><button aria-pressed="false" data-n="3">Unused licences</button></div>
+    </div>
+    <div class="mp"><svg class="ln" aria-hidden="true"></svg>
+      <ol class="cols">
+        <li class="col"><span class="num2" aria-hidden="true">1</span><h3>Connect</h3><p>Bring the data in</p><div class="nodes"><button aria-pressed="false" data-id="acc" data-d="Xero, QuickBooks, FreshBooks or Dynamics 365 Business Central. Brings in the software bills.">Accounting</button><button aria-pressed="false" data-id="idp" data-d="Google Workspace, Microsoft Entra ID or Okta. Brings in people and the apps they have.">Identity provider</button><button aria-pressed="false" data-id="ext" data-d="Shows which apps are really used.">Browser extension</button><button aria-pressed="false" data-id="aib" data-d="Google Cloud Gemini. Brings in AI costs.">AI billing</button><button aria-pressed="false" data-id="prac" data-d="Xero Practice Manager. Brings in your client list." class="adv">Practice software</button><button aria-pressed="false" data-id="csv" data-d="The fallback when there is no connection.">CSV or manual entry</button></div></li>
+        <li class="col"><span class="num2" aria-hidden="true">2</span><h3>Organise</h3><p>Put it in order</p><div class="nodes"><button aria-pressed="false" data-id="led" data-d="Matches each bill to an app.">Spend Ledger</button><button aria-pressed="false" data-id="reg" data-d="Lists every app, its owner and its users.">App Register</button><button aria-pressed="false" data-id="use" data-d="Shows what is used and what sits idle.">Usage Tracker</button><button aria-pressed="false" data-id="aic" data-d="Shows what each AI tool costs.">AI Costs</button><button aria-pressed="false" data-id="hub" data-d="Puts all your clients in one view." class="adv">Client Hub</button></div></li>
+        <li class="col"><span class="num2" aria-hidden="true">3</span><h3>Find</h3><p>Spot what to fix</p><div class="nodes"><button aria-pressed="false" data-id="dup" data-d="Finds two tools doing the same job.">Duplicate Finder</button><button aria-pressed="false" data-id="wat" data-d="Apps that are costly, risky or poorly rated.">Watchlist</button><button aria-pressed="false" data-id="ren" data-d="What is due next, and the price.">Renewal Calendar</button><button aria-pressed="false" data-id="sav" data-d="Savings ranked by client." class="adv">Savings Board</button><button aria-pressed="false" data-id="sco" data-d="An AI agent that scans your clients on a schedule and sends alerts." class="adv">Rochuk Scout</button></div></li>
+        <li class="col"><span class="num2" aria-hidden="true">4</span><h3>Act</h3><p>Make the change</p><div class="nodes"><button aria-pressed="false" data-id="fix" data-d="Assign a task, cancel, merge, renegotiate or reclaim a licence.">Pick a fix</button><button aria-pressed="false" data-id="don" data-d="The saving moves from possible to achieved.">Mark it done</button></div></li>
+        <li class="col"><span class="num2" aria-hidden="true">5</span><h3>Deliver</h3><p>Share the result</p><div class="nodes"><button aria-pressed="false" data-id="biz" data-d="Finance Snapshot, Full Finance Review and Software Review.">Business reports</button><button aria-pressed="false" data-id="one" data-d="Spend, Security and AI Snapshots. Combine them into one Rochuk Assessment." class="adv">Client one-pagers</button><button aria-pressed="false" data-id="ful" data-d="Finance Review and Software Review." class="adv">Client full reports</button><button aria-pressed="false" data-id="svc" data-d="Software Audit, Quarterly Cost Review, Renewal Management, Software Consolidation, AI Cost Review and Security Check." class="adv">Services to sell</button><button aria-pressed="false" data-id="reb" data-d="Re-charge software to clients with a margin, and invoice it." class="adv">Rebill</button><button aria-pressed="false" data-id="ema" data-d="Sends it all from your own domain, through SendGrid or Mailchimp.">Email</button></div></li>
+        <li class="col"><span class="num2" aria-hidden="true">6</span><h3>Repeat</h3><p>Keep it current</p><div class="nodes"><button aria-pressed="false" data-id="mon" data-d="Match new bills and check renewals.">Every month</button><button aria-pressed="false" data-id="qua" data-d="Re-run the reports and review savings with the client." data-b="Re-run the reports and review the savings.">Every quarter</button></div></li>
+      </ol>
+      <div class="loop" aria-hidden="true"></div>
+    </div>
+    <div class="say" role="status">Pick any part of the map to see what it does.</div>
+    <p class="key"><i></i>Advisors only</p>
+  </div></section>
+
+  <section class="s alt" id="outcomes"><div class="w">
     <div class="sh"><h2>What do you want to change?</h2><p>Pick a result and see what gets you there.</p></div>
     <div class="ocs"><a href="outcomes.html#waste"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3" /><path d="M8.12 8.12 12 12" /><path d="M20 4 8.12 15.88" /><circle cx="6" cy="18" r="3" /><path d="M14.8 14.8 20 20" /></svg></span><span><strong>Spend less on software</strong><span>Money saved in a year</span></span><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a><a href="outcomes.html#renewals"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v3" /><path d="M17 15.5v1.7l1 .625" /><path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935" /><path d="M3 9h9.873" /><path d="M8 2v3" /><circle cx="17" cy="17" r="5" /></svg></span><span><strong>No surprise renewals</strong><span>Renewals reviewed before the date</span></span><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a><a href="outcomes.html#budget"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg></span><span><strong>Budgets that hold</strong><span>Actual spend against budget</span></span><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a><a href="outcomes.html#access"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg></span><span><strong>Safer access</strong><span>Seats still held by leavers</span></span><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a><a href="outcomes.html#clients"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></svg></span><span><strong>Clients who stay</strong><span>Reviews held and savings delivered</span></span><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
     </div>
@@ -186,10 +251,80 @@ const WHO = {
   clients: "Begin with one client whose books you know well. Add the others once you have done a full review.",
   both: "Set up your own firm first, then add a client. You will know what to expect when they ask."
 };
-document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-selected', x === b));
+document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-t]').forEach(x => x.setAttribute('aria-selected', x === b));
   document.getElementById('who').textContent = WHO[b.dataset.t];
 }));
+
+// ─── How it works map ───
+(function () {
+  const NEEDS = [[["acc", "led"], "Total spend needs accounting only."], [["reg", "dup"], "Duplicates need the app list only."], [["acc", "led", "reg"], "An accurate cost per app needs accounting, with every bill matched."], [["idp", "ext", "use"], "Unused licences need the identity provider plus the browser extension."]];
+  const map = document.querySelector('.mp'), say = document.querySelector('.say'), svg = map.querySelector('.ln');
+  const nodes = [...map.querySelectorAll('.nodes button')];
+  const views = [...document.querySelectorAll('.hw .seg button')], asks = [...document.querySelectorAll('.ask button')];
+  const home = say.nextElementSibling, START = say.textContent;
+  let path = null;
+  const press = (list, on) => list.forEach(b => b.setAttribute('aria-pressed', b === on));
+
+  // On a phone the answer opens under the stage that was tapped.
+  function put(near) {
+    if (innerWidth <= 900) near ? near.closest('.col').appendChild(say) : document.querySelector('.ctl').after(say);
+    else home.before(say);
+  }
+  function tell(title, text) {
+    say.replaceChildren();
+    if (title) { const s = document.createElement('strong'); s.textContent = title + '. '; say.append(s); }
+    say.append(text);
+  }
+  function clear() {
+    path = null;
+    press(nodes); press(asks);
+    nodes.forEach(n => n.classList.remove('lit'));
+    map.classList.remove('path');
+    svg.replaceChildren();
+    put(); tell('', START);
+  }
+  function draw() {
+    svg.replaceChildren();
+    if (!path) return;
+    const base = map.getBoundingClientRect();
+    const box = id => nodes.find(n => n.dataset.id === id).getBoundingClientRect();
+    const end = path[path.length - 1];
+    const links = path.includes('idp') ? [['idp', 'use'], ['ext', 'use']] : path.slice(1).map((id, i) => [path[i], id]);
+    links.forEach(([a, b]) => {
+      const p = box(a), q = box(b), line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      const y1 = p.top + p.height / 2 - base.top, y2 = q.top + q.height / 2 - base.top;
+      const x1 = p.right - base.left, x2 = q.left - base.left;
+      line.setAttribute('d', x2 > x1
+        ? `M${x1} ${y1} C${x1 + 14} ${y1} ${x2 - 14} ${y2} ${x2} ${y2}`
+        : `M${x2 + p.width / 2} ${p.bottom - base.top} V${q.top - base.top}`);
+      svg.append(line);
+    });
+  }
+  nodes.forEach(n => n.addEventListener('click', () => {
+    if (n.getAttribute('aria-pressed') === 'true') return clear();
+    clear(); press(nodes, n); put(n);
+    tell(n.textContent, !map.classList.contains('advisor') && n.dataset.b || n.dataset.d);
+  }));
+  asks.forEach(b => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-pressed') === 'true') return clear();
+    clear(); press(asks, b);
+    const [ids, text] = NEEDS[b.dataset.n];
+    path = ids;
+    map.classList.add('path');
+    nodes.forEach(n => n.classList.toggle('lit', ids.includes(n.dataset.id)));
+    tell('', text);
+    if (innerWidth <= 900) b.parentElement.after(say);
+    draw();
+  }));
+  views.forEach(b => b.addEventListener('click', () => {
+    press(views, b);
+    map.classList.toggle('advisor', b.dataset.v === 'advisor');
+    clear();
+  }));
+  addEventListener('resize', draw);
+  put();
+})();
 </script>
 </body>
 </html>
