@@ -2,6 +2,8 @@
 
 A demo customer success site for a made-up software cost product. It shows how a customer success team can put onboarding, product education, support content and lead-generating tools in one place.
 
+**[See it live](https://ishanuyangoda.github.io/rochuk-cs-centre/)** or **[take the two-minute tour with my notes](https://ishanuyangoda.github.io/rochuk-cs-centre/index.html?notes=on)**.
+
 **Rochuk is a fictional company.** Nothing on the site is a real product, and nothing you type is sent or stored on a server.
 
 ## Background
