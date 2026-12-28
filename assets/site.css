@@ -68,3 +68,21 @@ a.help-card { color: #12261D; }
 a.help-card .rk-ico { color: #14563F; }
 .video-ph-inner { padding-top: 34% !important; }
 .video-placeholder { background: #EAF1EC; }
+
+/* "See my thinking" notes */
+.rk-think { position: fixed; right: 20px; bottom: 20px; z-index: 300; background: #0A2A20; color: #fff; border: 1px solid rgba(169,220,192,.5); border-radius: 10px; padding: 13px 18px; font: 600 15px/1 'DM Sans', sans-serif; cursor: pointer; box-shadow: 0 8px 24px rgba(7,29,22,.24); }
+.rk-think:hover { background: #14563F; }
+.rk-pin { position: absolute; z-index: 150; width: 32px; height: 32px; border-radius: 50%; border: 3px solid #fff; background: #F2C14E; color: #12261D; font: 700 14px/1 'DM Sans', sans-serif; cursor: pointer; padding: 0; box-shadow: 0 3px 12px rgba(7,29,22,.35); }
+.rk-pin.on { outline: 3px solid #12261D; outline-offset: 1px; }
+.rk-note { position: absolute; z-index: 160; width: 340px; background: #FFF6DC; color: #12261D; border-radius: 12px; padding: 18px 18px 12px; box-shadow: 0 16px 44px rgba(7,29,22,.28); }
+.rk-note[hidden] { display: none; }
+.rk-note::before { content: ''; position: absolute; bottom: -8px; left: 10px; width: 16px; height: 16px; background: inherit; transform: rotate(45deg); }
+.rk-note p { position: relative; margin: 0 0 12px; font: 500 16px/1.55 'DM Sans', sans-serif; color: #12261D; }
+.rk-note div { display: flex; align-items: center; gap: 4px; font: 400 14px/1 'DM Sans', sans-serif; }
+.rk-note span { margin-right: auto; color: #5B5330; }
+.rk-note button { background: none; border: 0; padding: 10px 8px; font: 600 14px/1 'DM Sans', sans-serif; color: #0B3D2E; cursor: pointer; }
+.rk-note button:hover { text-decoration: underline; }
+.rk-note button:disabled { opacity: .35; cursor: default; text-decoration: none; }
+.rk-note.beside::before { bottom: auto; top: 14px; left: -8px; }
+@media (max-width: 700px) { .rk-note { position: fixed; left: 12px; right: 12px; bottom: 80px; width: auto; z-index: 310; } .rk-note::before { display: none; } }
+@media print { .rk-think, .rk-pin, .rk-note { display: none !important; } }
