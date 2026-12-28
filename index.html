@@ -120,7 +120,19 @@ section.alt { background: #F1F5F1; }
 .key { color: #46564E; font-size: 14px; margin-top: 12px; display: flex; align-items: center; gap: 8px; }
 .key i { width: 16px; height: 16px; border-radius: 5px; background: #E6F1EA; border: 1px solid #C2DACC; }
 .hw:not(:has(.advisor)) .key { display: none; }
+.play { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 10px; background: #0B3D2E; color: #fff; padding: 13px 18px; font: 600 15px/1 'DM Sans', sans-serif; cursor: pointer; }
+.play:hover { background: #14563F; }
+.lead2 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.num2 { position: relative; z-index: 1; transition: background .25s, color .25s, box-shadow .25s; }
+.col.now .num2 { background: #F2C14E; color: #12261D; box-shadow: 0 0 0 6px rgba(242,193,78,.3); transition-delay: .55s; }
+.nodes button.lit { transition: opacity .3s, background .3s, border-color .3s; }
+.mp.story .nodes button.lit { transition-delay: .5s; }
+.token { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #F2C14E; border: 3px solid #fff; box-shadow: 0 0 0 2px #C98F12; opacity: 0; transition: transform .7s cubic-bezier(.5,0,.3,1), opacity .2s; pointer-events: none; }
+.token.on { opacity: 1; }
+.mp svg.ln path { stroke-dasharray: 1; animation: drawln .6s ease-out both; }
+@keyframes drawln { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (max-width: 900px) {
+  .hw.playing .say { position: fixed; left: 12px; right: 12px; bottom: 80px; z-index: 290; margin: 0; background: #FFF6DC; box-shadow: 0 14px 40px rgba(7,29,22,.28); }
   .cols { grid-template-columns: 1fr; gap: 26px; }
   .col { padding-left: 58px; }
   .col .num2 { position: absolute; left: 0; top: 0; }
@@ -169,7 +181,7 @@ section.alt { background: #F1F5F1; }
   <section class="s hw" id="how"><div class="w">
     <div class="sh"><h2>How Rochuk works</h2><p>Rochuk shows a business every piece of software it pays for, finds what to cut, and turns that into reports and services an advisor can sell.</p></div>
     <div class="ctl">
-      <div class="seg" role="group" aria-label="Choose a view"><button aria-pressed="true" data-v="business">For a business</button><button aria-pressed="false" data-v="advisor">For an advisor</button></div>
+      <div class="lead2"><button class="play"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg><span>Watch it work</span></button><div class="seg" role="group" aria-label="Choose a view"><button aria-pressed="true" data-v="business">For a business</button><button aria-pressed="false" data-v="advisor">For an advisor</button></div></div>
       <div class="ask" role="group" aria-label="What each answer needs"><span>What do I need to see:</span><button aria-pressed="false" data-n="0">Total spend</button><button aria-pressed="false" data-n="1">Duplicate apps</button><button aria-pressed="false" data-n="2">True cost per app</button><button aria-pressed="false" data-n="3">Unused licences</button></div>
     </div>
     <div class="mp"><svg class="ln" aria-hidden="true"></svg>
@@ -181,7 +193,7 @@ section.alt { background: #F1F5F1; }
         <li class="col"><span class="num2" aria-hidden="true">5</span><h3>Deliver</h3><p>Share the result</p><div class="nodes"><button aria-pressed="false" data-id="biz" data-d="Finance Snapshot, Full Finance Review and Software Review.">Business reports</button><button aria-pressed="false" data-id="one" data-d="Spend, Security and AI Snapshots. Combine them into one Rochuk Assessment." class="adv">Client one-pagers</button><button aria-pressed="false" data-id="ful" data-d="Finance Review and Software Review." class="adv">Client full reports</button><button aria-pressed="false" data-id="svc" data-d="Software Audit, Quarterly Cost Review, Renewal Management, Software Consolidation, AI Cost Review and Security Check." class="adv">Services to sell</button><button aria-pressed="false" data-id="reb" data-d="Re-charge software to clients with a margin, and invoice it." class="adv">Rebill</button><button aria-pressed="false" data-id="ema" data-d="Sends it all from your own domain, through SendGrid or Mailchimp.">Email</button></div></li>
         <li class="col"><span class="num2" aria-hidden="true">6</span><h3>Repeat</h3><p>Keep it current</p><div class="nodes"><button aria-pressed="false" data-id="mon" data-d="Match new bills and check renewals.">Every month</button><button aria-pressed="false" data-id="qua" data-d="Re-run the reports and review savings with the client." data-b="Re-run the reports and review the savings.">Every quarter</button></div></li>
       </ol>
-      <div class="loop" aria-hidden="true"></div>
+      <div class="loop" aria-hidden="true"></div><span class="token" aria-hidden="true"></span>
     </div>
     <div class="say" role="status">Pick any part of the map to see what it does.</div>
     <p class="key"><i></i>Advisors only</p>
@@ -259,11 +271,15 @@ document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', (
 // ─── How it works map ───
 (function () {
   const NEEDS = [[["acc", "led"], "Total spend needs accounting only."], [["reg", "dup"], "Duplicates need the app list only."], [["acc", "led", "reg"], "An accurate cost per app needs accounting, with every bill matched."], [["idp", "ext", "use"], "Unused licences need the identity provider plus the browser extension."]];
+  const STORY = [[["acc"], "A $40 bill for a project app comes in from accounting."], [["led", "reg"], "Rochuk matches it to the app and adds it to the register."], [["dup"], "It finds a second app doing the same job."], [["fix", "don"], "The team keeps one and cancels the other."], [["biz"], "The saving goes into the next report: $480 a year."], [["mon"], "Next month's bills go through the same check."]];
+  const PLAY = "<svg class=\"rk-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" /></svg>", PAUSE = "<svg class=\"rk-ico\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" /></svg>";
   const map = document.querySelector('.mp'), say = document.querySelector('.say'), svg = map.querySelector('.ln');
   const nodes = [...map.querySelectorAll('.nodes button')];
   const views = [...document.querySelectorAll('.hw .seg button')], asks = [...document.querySelectorAll('.ask button')];
   const home = say.nextElementSibling, START = say.textContent;
-  let path = null;
+  const hw = document.querySelector('.hw'), playBtn = hw.querySelector('.play'), token = map.querySelector('.token'), cols = [...map.querySelectorAll('.col')];
+  const small = () => innerWidth <= 900;
+  let path = null, step = -1, timer = null, seen = false;
   const press = (list, on) => list.forEach(b => b.setAttribute('aria-pressed', b === on));
 
   // On a phone the answer opens under the stage that was tapped.
@@ -276,7 +292,72 @@ document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', (
     if (title) { const s = document.createElement('strong'); s.textContent = title + '. '; say.append(s); }
     say.append(text);
   }
+  // ─── The story: one bill moves through all six stages ───
+  function label(text, icon) { playBtn.innerHTML = icon + '<span>' + text + '</span>'; }
+  function move(x, y) { token.style.transform = `translate(${x}px, ${y}px)`; }
+  function centre(i) {
+    const c = cols[i].querySelector('.num2').getBoundingClientRect(), b = map.getBoundingClientRect();
+    return [c.left + c.width / 2 - b.left, c.top + c.height / 2 - b.top];
+  }
+  function reset() {
+    clearTimeout(timer); timer = null; step = -1;
+    hw.classList.remove('playing');
+    map.classList.remove('story');
+    cols.forEach(c => c.classList.remove('now'));
+    token.classList.remove('on');
+  }
+  function next() {
+    step++;
+    if (step === STORY.length) return finish();
+    const [ids, text] = STORY[step];
+    cols.forEach((c, i) => c.classList.toggle('now', i === step));
+    nodes.forEach(n => n.classList.toggle('lit', ids.includes(n.dataset.id)));
+    move(...centre(step));
+    token.classList.add('on');
+    tell(cols[step].querySelector('h3').textContent, text);
+    if (small()) cols[step].scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    timer = setTimeout(next, step ? 3000 : 2600);
+  }
+  // Back round the loop to the start.
+  function finish() {
+    cols.forEach(c => c.classList.remove('now'));
+    const end = () => { clear(); label('Watch it again', PLAY); };
+    if (small()) return end();
+    const l = map.querySelector('.loop').getBoundingClientRect(), b = map.getBoundingClientRect(), y = l.bottom - b.top;
+    const stops = [[l.right - b.left, y], [l.left - b.left, y], centre(0)];
+    (function hop() {
+      const s = stops.shift();
+      if (!s) return end();
+      move(...s);
+      timer = setTimeout(hop, 720);
+    })();
+  }
+  function start() {
+    clear();
+    seen = true;
+    hw.classList.add('playing');
+    map.classList.add('path', 'story');
+    label('Pause', PAUSE);
+    next();
+  }
+  playBtn.addEventListener('click', () => {
+    if (timer) { clearTimeout(timer); timer = null; label('Carry on', PLAY); }
+    else if (step >= 0 && step < STORY.length) { label('Pause', PAUSE); next(); }
+    else start();
+  });
+  // Plays once by itself on larger screens, unless the visitor prefers less motion.
+  new IntersectionObserver((seenNow, watcher) => {
+    if (seen) return watcher.disconnect();
+    const note = document.querySelector('.rk-note');
+    if (!seenNow[0].isIntersecting || small() || matchMedia('(prefers-reduced-motion: reduce)').matches || (note && !note.hidden)) return;
+    watcher.disconnect();
+    start();
+  }, { threshold: .75 }).observe(map);
+
   function clear() {
+    seen = true;
+    if (step >= 0) label('Watch it work', PLAY);
+    reset();
     path = null;
     press(nodes); press(asks);
     nodes.forEach(n => n.classList.remove('lit'));
@@ -298,6 +379,7 @@ document.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', (
       line.setAttribute('d', x2 > x1
         ? `M${x1} ${y1} C${x1 + 14} ${y1} ${x2 - 14} ${y2} ${x2} ${y2}`
         : `M${x2 + p.width / 2} ${p.bottom - base.top} V${q.top - base.top}`);
+      line.setAttribute('pathLength', 1);
       svg.append(line);
     });
   }
