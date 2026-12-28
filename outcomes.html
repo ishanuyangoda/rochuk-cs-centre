@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Outcomes | Rochuk</title>
+<meta name="description" content="Pick a business result and see which features lead to it.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; color: #12261D; background: #fff; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -.025em; line-height: 1.2; text-wrap: balance; }
+a { color: inherit; text-decoration: none; }
+.w { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.ib { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 10px; background: #E6F1EA; color: #14563F; flex-shrink: 0; font-size: 16px; }
+
+
+.top { padding: 64px 0 36px; }
+.top h1 { font-size: clamp(32px, 4.4vw, 48px); font-weight: 800; margin-bottom: 12px; }
+.top p { color: #46564E; font-size: 18px; max-width: 56ch; }
+.oc { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; }
+.pick { display: flex; flex-direction: column; gap: 6px; }
+.pick button { display: flex; align-items: center; gap: 14px; padding: 13px 14px; border: 1px solid transparent; border-radius: 12px; background: none; cursor: pointer; text-align: left; font: 600 16px/1.3 'Plus Jakarta Sans', sans-serif; color: #12261D; }
+.pick button:hover { background: #F1F5F1; }
+.pick button[aria-selected=true] { background: #0B3D2E; color: #fff; }
+.pick button[aria-selected=true] .ib { background: rgba(169,220,192,.16); color: #A9DCC0; }
+.pn { background: #F1F5F1; border-radius: 20px; padding: 34px; }
+.pn[hidden] { display: none; }
+.pw { color: #46564E; font-size: 15px; margin-bottom: 6px; }
+.pn h2 { font-size: clamp(23px, 2.6vw, 31px); margin-bottom: 26px; }
+.path { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.path li { background: #fff; border-radius: 14px; padding: 20px; }
+.path small, .res small { display: block; font-size: 14px; color: #46564E; margin-bottom: 4px; }
+.path a { font: 700 17px/1.3 'Plus Jakarta Sans', sans-serif; color: #0B3D2E; text-decoration: underline; text-decoration-color: #A9DCC0; text-underline-offset: 4px; }
+.path a:hover { text-decoration-color: #0B3D2E; }
+.path p { font-size: 15px; color: #46564E; margin-top: 8px; }
+.res { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 26px; }
+.res strong { font: 700 20px/1.3 'Plus Jakarta Sans', sans-serif; }
+.tb { background: #0B3D2E; color: #fff; font-weight: 600; padding: 13px 20px; border-radius: 10px; }
+.tb:hover { background: #14563F; }
+.map { padding: 76px 0 88px; }
+.map h2 { font-size: clamp(25px, 3vw, 34px); margin-bottom: 8px; }
+.map > .w > p { color: #46564E; font-size: 17px; margin-bottom: 26px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; min-width: 700px; font-size: 16px; }
+th, td { text-align: left; padding: 16px 16px 16px 0; border-bottom: 1px solid #DCE5DE; vertical-align: top; }
+thead th { font-size: 14px; font-weight: 600; color: #46564E; }
+tbody th { font: 700 16px/1.4 'Plus Jakarta Sans', sans-serif; }
+td a { color: #14563F; text-decoration: underline; text-decoration-color: #A9DCC0; text-underline-offset: 4px; }
+@media (max-width: 860px) { .oc { grid-template-columns: 1fr; } .path { grid-template-columns: 1fr; } .pn { padding: 24px 20px; } .top { padding: 44px 0 26px; } }
+</style>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="rk-demo">Demo site. Rochuk is a fictional company, and nothing you enter is sent anywhere.</div>
+<header class="rk-header">
+  <div class="rk-bar">
+    <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+    <button class="rk-menu" aria-label="Menu" aria-expanded="false"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></svg></button>
+    <nav class="rk-links" aria-label="Main">
+      <a href="outcomes.html" aria-current="page">Outcomes</a>
+      <a href="start-here.html">Start Here</a>
+      <a href="features.html">Features</a>
+      <a href="academy.html">Learn</a>
+      <a href="resources.html">Resources</a>
+      <a href="tools.html">Free Tools</a>
+      <a class="rk-cta" href="book-a-call.html">Book a call</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="top"><div class="w"><h1>What do you want to change?</h1><p>Pick a result. You'll see which parts of Rochuk get you there, and how you'll know it worked.</p></div></section>
+  <div class="w oc">
+    <div class="pick" role="tablist" aria-label="Business outcomes" aria-orientation="vertical">
+      <button role="tab" id="t-waste" aria-controls="waste" aria-selected="true"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3" /><path d="M8.12 8.12 12 12" /><path d="M20 4 8.12 15.88" /><circle cx="6" cy="18" r="3" /><path d="M14.8 14.8 20 20" /></svg></span>Spend less on software</button>
+      <button role="tab" id="t-renewals" aria-controls="renewals" aria-selected="false"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 2v3" /><path d="M17 15.5v1.7l1 .625" /><path d="M21 8.936V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.935" /><path d="M3 9h9.873" /><path d="M8 2v3" /><circle cx="17" cy="17" r="5" /></svg></span>No surprise renewals</button>
+      <button role="tab" id="t-budget" aria-controls="budget" aria-selected="false"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg></span>Budgets that hold</button>
+      <button role="tab" id="t-access" aria-controls="access" aria-selected="false"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg></span>Safer access</button>
+      <button role="tab" id="t-clients" aria-controls="clients" aria-selected="false"><span class="ib"><svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></svg></span>Clients who stay</button>
+    </div>
+    <div>
+      <section class="pn" id="waste" role="tabpanel" aria-labelledby="t-waste">
+        <p class="pw">Finance leads and owners</p>
+        <h2>"What are we paying for that nobody needs?"</h2>
+        <ol class="path"><li><small>See</small><a href="features.html#apps">App List</a><p>Every app, its cost and its owner</p></li><li><small>Act</small><a href="stack-overlap-detector.html">Overlap check</a><p>Pick one app where two do the same job</p></li><li><small>Prove</small><a href="features.html#report">Savings Log</a><p>Money saved in a year</p></li></ol>
+        <div class="res"><div><small>You'll know it worked by</small><strong>Money saved in a year</strong></div><a class="tb" href="stack-overlap-detector.html">Try the Stack Overlap Detector <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
+      </section>
+      <section class="pn" id="renewals" role="tabpanel" aria-labelledby="t-renewals" hidden>
+        <p class="pw">Finance and app owners</p>
+        <h2>"What renews next, and do we still want it?"</h2>
+        <ol class="path"><li><small>See</small><a href="features.html#renewals">Renewal calendar</a><p>The next 12 months on one page</p></li><li><small>Act</small><a href="features.html#renewals">Renewal alerts</a><p>Decide at 90, 60 or 30 days</p></li><li><small>Prove</small><a href="features.html#report">Business Reports</a><p>Renewals reviewed before the date</p></li></ol>
+        <div class="res"><div><small>You'll know it worked by</small><strong>Renewals reviewed before the date</strong></div><a class="tb" href="renewal-risk-calendar.html">Try the Renewal Risk Calendar <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
+      </section>
+      <section class="pn" id="budget" role="tabpanel" aria-labelledby="t-budget" hidden>
+        <p class="pw">Finance and team leads</p>
+        <h2>"Which team is about to overspend?"</h2>
+        <ol class="path"><li><small>See</small><a href="features.html#spend">Spend Overview</a><p>Cost by team, supplier and month</p></li><li><small>Act</small><a href="features.html#organise">Budgets</a><p>Set a limit and get an early nudge</p></li><li><small>Prove</small><a href="features.html#monitor">Dashboard</a><p>Actual spend against budget</p></li></ol>
+        <div class="res"><div><small>You'll know it worked by</small><strong>Actual spend against budget</strong></div><a class="tb" href="lead-magnet.html">Try the Software Stack Diagnostic <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
+      </section>
+      <section class="pn" id="access" role="tabpanel" aria-labelledby="t-access" hidden>
+        <p class="pw">Operations and IT</p>
+        <h2>"Can someone who left still log in?"</h2>
+        <ol class="path"><li><small>See</small><a href="features.html#organise">Users</a><p>Who has a seat in which app</p></li><li><small>Act</small><a href="features.html#apps">App Page</a><p>Give each app an owner to remove leavers</p></li><li><small>Prove</small><a href="features.html#organise">Users</a><p>Seats still held by leavers</p></li></ol>
+        <div class="res"><div><small>You'll know it worked by</small><strong>Seats still held by leavers</strong></div><a class="tb" href="saas-health-score.html">Try the Stack Health Score <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
+      </section>
+      <section class="pn" id="clients" role="tabpanel" aria-labelledby="t-clients" hidden>
+        <p class="pw">Accountants and advisors</p>
+        <h2>"What have we done for this client lately?"</h2>
+        <ol class="path"><li><small>See</small><a href="features.html?view=advisor#clients">Practice View</a><p>Every client, with cost and risk</p></li><li><small>Act</small><a href="features.html?view=advisor#reporting">One-Client Reports</a><p>Bring one page to each review</p></li><li><small>Prove</small><a href="features.html?view=advisor#reporting">Client Page</a><p>Reviews held and savings delivered</p></li></ol>
+        <div class="res"><div><small>You'll know it worked by</small><strong>Reviews held and savings delivered</strong></div><a class="tb" href="conversation-starter.html">Try the Conversation Starter <svg class="rk-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a></div>
+      </section>
+    </div>
+  </div>
+  <section class="map"><div class="w"><h2>Where everything fits</h2><p>The whole product, by the result it leads to.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Outcome map"><table><thead><tr><th scope="col">Result</th><th scope="col">See</th><th scope="col">Act</th><th scope="col">Prove</th><th scope="col">What to measure</th></tr></thead><tbody><tr><th scope="row">Spend less on software</th><td><a href="features.html#apps">App List</a></td><td><a href="stack-overlap-detector.html">Overlap check</a></td><td><a href="features.html#report">Savings Log</a></td><td>Money saved in a year</td></tr><tr><th scope="row">No surprise renewals</th><td><a href="features.html#renewals">Renewal calendar</a></td><td><a href="features.html#renewals">Renewal alerts</a></td><td><a href="features.html#report">Business Reports</a></td><td>Renewals reviewed before the date</td></tr><tr><th scope="row">Budgets that hold</th><td><a href="features.html#spend">Spend Overview</a></td><td><a href="features.html#organise">Budgets</a></td><td><a href="features.html#monitor">Dashboard</a></td><td>Actual spend against budget</td></tr><tr><th scope="row">Safer access</th><td><a href="features.html#organise">Users</a></td><td><a href="features.html#apps">App Page</a></td><td><a href="features.html#organise">Users</a></td><td>Seats still held by leavers</td></tr><tr><th scope="row">Clients who stay</th><td><a href="features.html?view=advisor#clients">Practice View</a></td><td><a href="features.html?view=advisor#reporting">One-Client Reports</a></td><td><a href="features.html?view=advisor#reporting">Client Page</a></td><td>Reviews held and savings delivered</td></tr></tbody></table></div>
+  </div></section>
+</main>
+<footer class="rk-footer">
+  <div class="rk-foot">
+    <div>
+      <a class="rk-brand" href="index.html"><img src="assets/logo.svg" alt="">Rochuk</a>
+      <p>A demo customer success centre for a made-up software cost product, built for accountants, bookkeepers and the businesses they advise.</p>
+    </div>
+    <div>
+      <h2>Learn</h2>
+      <ul>
+        <li><a href="outcomes.html">Outcomes</a></li>
+        <li><a href="start-here.html">Start Here</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="academy.html">Courses</a></li>
+        <li><a href="resources.html">Guides and templates</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Do</h2>
+      <ul>
+        <li><a href="tools.html">Free tools</a></li>
+        <li><a href="book-a-call.html">Book a call</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rk-legal">Demo project, 2026. Rochuk is not a real company. Product names mentioned belong to their owners.</div>
+</footer>
+<script src="assets/site.js"></script>
+<script>
+const tabs = [...document.querySelectorAll('.pick button')];
+function show(id) {
+  if (!tabs.some(t => t.getAttribute('aria-controls') === id)) return;
+  tabs.forEach(t => {
+    const on = t.getAttribute('aria-controls') === id;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+  });
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => show(t.getAttribute('aria-controls')));
+  t.addEventListener('keydown', e => {
+    const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    next.focus();
+    show(next.getAttribute('aria-controls'));
+  });
+});
+show(location.hash.slice(1) || tabs[0].getAttribute('aria-controls'));
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+</script>
+</body>
+</html>
