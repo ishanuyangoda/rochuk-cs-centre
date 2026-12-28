@@ -9,7 +9,7 @@
     { page: 'features', at: '#btn-advisor', text: 'Businesses and advisors get separate views, so nobody has to read past features meant for someone else.' },
     { page: 'features', at: '.feature-why', text: 'One line on why each feature matters. If a client only reads this line, that is enough.' },
     { page: 'tools', at: '.tool-card', text: 'Trying something for two minutes shows more than a page of text. On the original site, sales used the free tools to bring in leads.' },
-    { page: 'resources', at: '.hero-search', text: 'What I would do differently: make the whole site more compact. This is the longest page, so I would start here.' }
+    { page: 'resources', at: '.hero-search', text: 'If I built the original again, I would make it more compact. So this page is short: six guides, four downloads and a few answers.' }
   ];
   const here = (location.pathname.split('/').pop() || 'index.html').replace('.html', '') || 'index';
   const params = new URLSearchParams(location.search);

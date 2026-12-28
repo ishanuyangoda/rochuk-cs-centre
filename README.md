@@ -17,9 +17,8 @@ I built a customer success centre while leading customer success at a B2B SaaS c
 | Home | Shows how the product works on one interactive map, then sends people to the right place by task and by result |
 | Outcomes | Links each business result to the features that lead to it, and how to measure it |
 | Start Here | Five setup stages, with progress saved in the browser |
-| Features | Two views: one for businesses, one for advisors |
-| Learn | Course outlines and certificates |
-| Resources | Searchable guides, templates, FAQ, release notes and a roadmap |
+| Features | Every part of the product in six stages, with a view for businesses and one for advisors |
+| Resources | Six guides, four downloads, quick answers, and release notes that point to the right guide |
 | Book a Call | Three session types, each tied to a point in the customer's journey |
 | Lead Generators | Seven working tools to share in outreach and ads, each with an opening line and a tagged link |
 
